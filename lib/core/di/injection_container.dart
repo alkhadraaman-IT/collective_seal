@@ -1,0 +1,107 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:drift_flutter/drift_flutter.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:get_it/get_it.dart';
+
+import '../../features/home/data/firestore_home_data_source.dart';
+import '../../features/home/data/home_local_data_source.dart';
+import '../../features/home/data/home_remote_data_source.dart';
+import '../../features/home/data/home_repository_impl.dart';
+import '../../features/home/domain/home_use_cases.dart';
+import '../../features/khatma/data/khatma_database.dart';
+import '../../features/khatma/data/khatma_local_data_source.dart';
+import '../../features/khatma/data/khatma_remote_data_source.dart';
+import '../../features/khatma/data/khatma_repository_impl.dart';
+import '../../features/khatma/domain/khatma_repository.dart';
+import '../../features/khatma/domain/khatma_use_cases.dart';
+import '../auth/sign_in_for_khatma.dart';
+import '../utils/app_logger.dart';
+import 'prayer_dependencies.dart';
+
+final services = GetIt.instance;
+
+Future<void> configureDependencies() async {
+  configurePrayerDependencies(services);
+  await _initializeFirebase();
+  services.registerLazySingleton(
+    () => KhatmaDatabase(
+      driftDatabase(
+        name: 'collective_seal',
+        web: DriftWebOptions(
+          sqlite3Wasm: Uri.parse('sqlite3.wasm'),
+          driftWorker: Uri.parse('drift_worker.dart.js'),
+        ),
+      ),
+    ),
+    dispose: (db) => db.close(),
+  );
+  services.registerLazySingleton(() => KhatmaLocalDataSource(services()));
+  if (Firebase.apps.isNotEmpty) {
+    services.registerLazySingleton(
+      () => SignInForKhatma(FirebaseAuth.instance),
+    );
+    services.registerLazySingleton<KhatmaRemoteDataSource>(
+      () => FirestoreKhatmaDataSource(
+        FirebaseFirestore.instance,
+        FirebaseAuth.instance,
+      ),
+    );
+  }
+  final repository = KhatmaRepositoryImpl(
+    services(),
+    services.isRegistered<KhatmaRemoteDataSource>()
+        ? services<KhatmaRemoteDataSource>()
+        : null,
+  )..start();
+  services.registerSingleton<KhatmaRepository>(
+    repository,
+    dispose: (_) => repository.close(),
+  );
+  services.registerLazySingleton(() => CreateKhatmaUseCase(services()));
+  services.registerLazySingleton(() => WatchKhatmaUseCase(services()));
+  services.registerLazySingleton(() => HomeLocalDataSource(services()));
+  if (services.isRegistered<KhatmaRemoteDataSource>()) {
+    services.registerLazySingleton<HomeRemoteDataSource>(
+      () => FirestoreHomeDataSource(FirebaseFirestore.instance, services()),
+    );
+  }
+  services.registerLazySingleton<HomeRepository>(
+    () => HomeRepositoryImpl(
+      services(),
+      services.isRegistered<HomeRemoteDataSource>()
+          ? services<HomeRemoteDataSource>()
+          : null,
+    ),
+  );
+  services.registerLazySingleton(() => WatchHomeUseCase(services()));
+  services.registerLazySingleton(() => MarkReadingUseCase(services()));
+}
+
+Future<void> _initializeFirebase() async {
+  const apiKey = String.fromEnvironment('FIREBASE_API_KEY');
+  const appId = String.fromEnvironment('FIREBASE_APP_ID');
+  const senderId = String.fromEnvironment('FIREBASE_MESSAGING_SENDER_ID');
+  const projectId = String.fromEnvironment('FIREBASE_PROJECT_ID');
+  try {
+    await Firebase.initializeApp(
+      options:
+          apiKey.isEmpty ||
+              appId.isEmpty ||
+              senderId.isEmpty ||
+              projectId.isEmpty
+          ? null
+          : const FirebaseOptions(
+              apiKey: apiKey,
+              appId: appId,
+              messagingSenderId: senderId,
+              projectId: projectId,
+              authDomain: bool.hasEnvironment('FIREBASE_AUTH_DOMAIN')
+                  ? String.fromEnvironment('FIREBASE_AUTH_DOMAIN')
+                  : null,
+            ),
+    );
+  } on Exception {
+    AppLogger.log('configureDependencies: Firebase configuration unavailable');
+  }
+}

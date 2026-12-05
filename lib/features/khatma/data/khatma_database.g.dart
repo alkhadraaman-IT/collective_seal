@@ -1,0 +1,4118 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'khatma_database.dart';
+
+// ignore_for_file: type=lint
+class $KhatmasTableTable extends KhatmasTable
+    with TableInfo<$KhatmasTableTable, KhatmasTableData> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $KhatmasTableTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<KhatmaType, String> type =
+      GeneratedColumn<String>(
+        'type',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      ).withConverter<KhatmaType>($KhatmasTableTable.$convertertype);
+  @override
+  late final GeneratedColumnWithTypeConverter<KhatmaGender, String> gender =
+      GeneratedColumn<String>(
+        'gender',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      ).withConverter<KhatmaGender>($KhatmasTableTable.$convertergender);
+  static const VerificationMeta _adminIdMeta = const VerificationMeta(
+    'adminId',
+  );
+  @override
+  late final GeneratedColumn<String> adminId = GeneratedColumn<String>(
+    'admin_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _startDateMeta = const VerificationMeta(
+    'startDate',
+  );
+  @override
+  late final GeneratedColumn<DateTime> startDate = GeneratedColumn<DateTime>(
+    'start_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _joinCodeMeta = const VerificationMeta(
+    'joinCode',
+  );
+  @override
+  late final GeneratedColumn<String> joinCode = GeneratedColumn<String>(
+    'join_code',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _pinnedNoteMeta = const VerificationMeta(
+    'pinnedNote',
+  );
+  @override
+  late final GeneratedColumn<String> pinnedNote = GeneratedColumn<String>(
+    'pinned_note',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _maxMembersMeta = const VerificationMeta(
+    'maxMembers',
+  );
+  @override
+  late final GeneratedColumn<int> maxMembers = GeneratedColumn<int>(
+    'max_members',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+    $customConstraints: 'NOT NULL CHECK (max_members = 30)',
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<KhatmaSync, String> sync =
+      GeneratedColumn<String>(
+        'sync',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      ).withConverter<KhatmaSync>($KhatmasTableTable.$convertersync);
+  static const VerificationMeta _syncErrorMeta = const VerificationMeta(
+    'syncError',
+  );
+  @override
+  late final GeneratedColumn<String> syncError = GeneratedColumn<String>(
+    'sync_error',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    name,
+    type,
+    gender,
+    adminId,
+    startDate,
+    joinCode,
+    pinnedNote,
+    maxMembers,
+    sync,
+    syncError,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'khatmas_table';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<KhatmasTableData> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('admin_id')) {
+      context.handle(
+        _adminIdMeta,
+        adminId.isAcceptableOrUnknown(data['admin_id']!, _adminIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_adminIdMeta);
+    }
+    if (data.containsKey('start_date')) {
+      context.handle(
+        _startDateMeta,
+        startDate.isAcceptableOrUnknown(data['start_date']!, _startDateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_startDateMeta);
+    }
+    if (data.containsKey('join_code')) {
+      context.handle(
+        _joinCodeMeta,
+        joinCode.isAcceptableOrUnknown(data['join_code']!, _joinCodeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_joinCodeMeta);
+    }
+    if (data.containsKey('pinned_note')) {
+      context.handle(
+        _pinnedNoteMeta,
+        pinnedNote.isAcceptableOrUnknown(data['pinned_note']!, _pinnedNoteMeta),
+      );
+    }
+    if (data.containsKey('max_members')) {
+      context.handle(
+        _maxMembersMeta,
+        maxMembers.isAcceptableOrUnknown(data['max_members']!, _maxMembersMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_maxMembersMeta);
+    }
+    if (data.containsKey('sync_error')) {
+      context.handle(
+        _syncErrorMeta,
+        syncError.isAcceptableOrUnknown(data['sync_error']!, _syncErrorMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  KhatmasTableData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return KhatmasTableData(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      type: $KhatmasTableTable.$convertertype.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}type'],
+        )!,
+      ),
+      gender: $KhatmasTableTable.$convertergender.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}gender'],
+        )!,
+      ),
+      adminId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}admin_id'],
+      )!,
+      startDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}start_date'],
+      )!,
+      joinCode: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}join_code'],
+      )!,
+      pinnedNote: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}pinned_note'],
+      ),
+      maxMembers: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}max_members'],
+      )!,
+      sync: $KhatmasTableTable.$convertersync.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}sync'],
+        )!,
+      ),
+      syncError: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}sync_error'],
+      ),
+    );
+  }
+
+  @override
+  $KhatmasTableTable createAlias(String alias) {
+    return $KhatmasTableTable(attachedDatabase, alias);
+  }
+
+  static JsonTypeConverter2<KhatmaType, String, String> $convertertype =
+      const EnumNameConverter<KhatmaType>(KhatmaType.values);
+  static JsonTypeConverter2<KhatmaGender, String, String> $convertergender =
+      const EnumNameConverter<KhatmaGender>(KhatmaGender.values);
+  static JsonTypeConverter2<KhatmaSync, String, String> $convertersync =
+      const EnumNameConverter<KhatmaSync>(KhatmaSync.values);
+}
+
+class KhatmasTableData extends DataClass
+    implements Insertable<KhatmasTableData> {
+  final String id;
+  final String name;
+  final KhatmaType type;
+  final KhatmaGender gender;
+  final String adminId;
+  final DateTime startDate;
+  final String joinCode;
+  final String? pinnedNote;
+  final int maxMembers;
+  final KhatmaSync sync;
+  final String? syncError;
+  const KhatmasTableData({
+    required this.id,
+    required this.name,
+    required this.type,
+    required this.gender,
+    required this.adminId,
+    required this.startDate,
+    required this.joinCode,
+    this.pinnedNote,
+    required this.maxMembers,
+    required this.sync,
+    this.syncError,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['name'] = Variable<String>(name);
+    {
+      map['type'] = Variable<String>(
+        $KhatmasTableTable.$convertertype.toSql(type),
+      );
+    }
+    {
+      map['gender'] = Variable<String>(
+        $KhatmasTableTable.$convertergender.toSql(gender),
+      );
+    }
+    map['admin_id'] = Variable<String>(adminId);
+    map['start_date'] = Variable<DateTime>(startDate);
+    map['join_code'] = Variable<String>(joinCode);
+    if (!nullToAbsent || pinnedNote != null) {
+      map['pinned_note'] = Variable<String>(pinnedNote);
+    }
+    map['max_members'] = Variable<int>(maxMembers);
+    {
+      map['sync'] = Variable<String>(
+        $KhatmasTableTable.$convertersync.toSql(sync),
+      );
+    }
+    if (!nullToAbsent || syncError != null) {
+      map['sync_error'] = Variable<String>(syncError);
+    }
+    return map;
+  }
+
+  KhatmasTableCompanion toCompanion(bool nullToAbsent) {
+    return KhatmasTableCompanion(
+      id: Value(id),
+      name: Value(name),
+      type: Value(type),
+      gender: Value(gender),
+      adminId: Value(adminId),
+      startDate: Value(startDate),
+      joinCode: Value(joinCode),
+      pinnedNote: pinnedNote == null && nullToAbsent
+          ? const Value.absent()
+          : Value(pinnedNote),
+      maxMembers: Value(maxMembers),
+      sync: Value(sync),
+      syncError: syncError == null && nullToAbsent
+          ? const Value.absent()
+          : Value(syncError),
+    );
+  }
+
+  factory KhatmasTableData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return KhatmasTableData(
+      id: serializer.fromJson<String>(json['id']),
+      name: serializer.fromJson<String>(json['name']),
+      type: $KhatmasTableTable.$convertertype.fromJson(
+        serializer.fromJson<String>(json['type']),
+      ),
+      gender: $KhatmasTableTable.$convertergender.fromJson(
+        serializer.fromJson<String>(json['gender']),
+      ),
+      adminId: serializer.fromJson<String>(json['adminId']),
+      startDate: serializer.fromJson<DateTime>(json['startDate']),
+      joinCode: serializer.fromJson<String>(json['joinCode']),
+      pinnedNote: serializer.fromJson<String?>(json['pinnedNote']),
+      maxMembers: serializer.fromJson<int>(json['maxMembers']),
+      sync: $KhatmasTableTable.$convertersync.fromJson(
+        serializer.fromJson<String>(json['sync']),
+      ),
+      syncError: serializer.fromJson<String?>(json['syncError']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'name': serializer.toJson<String>(name),
+      'type': serializer.toJson<String>(
+        $KhatmasTableTable.$convertertype.toJson(type),
+      ),
+      'gender': serializer.toJson<String>(
+        $KhatmasTableTable.$convertergender.toJson(gender),
+      ),
+      'adminId': serializer.toJson<String>(adminId),
+      'startDate': serializer.toJson<DateTime>(startDate),
+      'joinCode': serializer.toJson<String>(joinCode),
+      'pinnedNote': serializer.toJson<String?>(pinnedNote),
+      'maxMembers': serializer.toJson<int>(maxMembers),
+      'sync': serializer.toJson<String>(
+        $KhatmasTableTable.$convertersync.toJson(sync),
+      ),
+      'syncError': serializer.toJson<String?>(syncError),
+    };
+  }
+
+  KhatmasTableData copyWith({
+    String? id,
+    String? name,
+    KhatmaType? type,
+    KhatmaGender? gender,
+    String? adminId,
+    DateTime? startDate,
+    String? joinCode,
+    Value<String?> pinnedNote = const Value.absent(),
+    int? maxMembers,
+    KhatmaSync? sync,
+    Value<String?> syncError = const Value.absent(),
+  }) => KhatmasTableData(
+    id: id ?? this.id,
+    name: name ?? this.name,
+    type: type ?? this.type,
+    gender: gender ?? this.gender,
+    adminId: adminId ?? this.adminId,
+    startDate: startDate ?? this.startDate,
+    joinCode: joinCode ?? this.joinCode,
+    pinnedNote: pinnedNote.present ? pinnedNote.value : this.pinnedNote,
+    maxMembers: maxMembers ?? this.maxMembers,
+    sync: sync ?? this.sync,
+    syncError: syncError.present ? syncError.value : this.syncError,
+  );
+  KhatmasTableData copyWithCompanion(KhatmasTableCompanion data) {
+    return KhatmasTableData(
+      id: data.id.present ? data.id.value : this.id,
+      name: data.name.present ? data.name.value : this.name,
+      type: data.type.present ? data.type.value : this.type,
+      gender: data.gender.present ? data.gender.value : this.gender,
+      adminId: data.adminId.present ? data.adminId.value : this.adminId,
+      startDate: data.startDate.present ? data.startDate.value : this.startDate,
+      joinCode: data.joinCode.present ? data.joinCode.value : this.joinCode,
+      pinnedNote: data.pinnedNote.present
+          ? data.pinnedNote.value
+          : this.pinnedNote,
+      maxMembers: data.maxMembers.present
+          ? data.maxMembers.value
+          : this.maxMembers,
+      sync: data.sync.present ? data.sync.value : this.sync,
+      syncError: data.syncError.present ? data.syncError.value : this.syncError,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('KhatmasTableData(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('type: $type, ')
+          ..write('gender: $gender, ')
+          ..write('adminId: $adminId, ')
+          ..write('startDate: $startDate, ')
+          ..write('joinCode: $joinCode, ')
+          ..write('pinnedNote: $pinnedNote, ')
+          ..write('maxMembers: $maxMembers, ')
+          ..write('sync: $sync, ')
+          ..write('syncError: $syncError')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    name,
+    type,
+    gender,
+    adminId,
+    startDate,
+    joinCode,
+    pinnedNote,
+    maxMembers,
+    sync,
+    syncError,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is KhatmasTableData &&
+          other.id == this.id &&
+          other.name == this.name &&
+          other.type == this.type &&
+          other.gender == this.gender &&
+          other.adminId == this.adminId &&
+          other.startDate == this.startDate &&
+          other.joinCode == this.joinCode &&
+          other.pinnedNote == this.pinnedNote &&
+          other.maxMembers == this.maxMembers &&
+          other.sync == this.sync &&
+          other.syncError == this.syncError);
+}
+
+class KhatmasTableCompanion extends UpdateCompanion<KhatmasTableData> {
+  final Value<String> id;
+  final Value<String> name;
+  final Value<KhatmaType> type;
+  final Value<KhatmaGender> gender;
+  final Value<String> adminId;
+  final Value<DateTime> startDate;
+  final Value<String> joinCode;
+  final Value<String?> pinnedNote;
+  final Value<int> maxMembers;
+  final Value<KhatmaSync> sync;
+  final Value<String?> syncError;
+  final Value<int> rowid;
+  const KhatmasTableCompanion({
+    this.id = const Value.absent(),
+    this.name = const Value.absent(),
+    this.type = const Value.absent(),
+    this.gender = const Value.absent(),
+    this.adminId = const Value.absent(),
+    this.startDate = const Value.absent(),
+    this.joinCode = const Value.absent(),
+    this.pinnedNote = const Value.absent(),
+    this.maxMembers = const Value.absent(),
+    this.sync = const Value.absent(),
+    this.syncError = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  KhatmasTableCompanion.insert({
+    required String id,
+    required String name,
+    required KhatmaType type,
+    required KhatmaGender gender,
+    required String adminId,
+    required DateTime startDate,
+    required String joinCode,
+    this.pinnedNote = const Value.absent(),
+    required int maxMembers,
+    required KhatmaSync sync,
+    this.syncError = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       name = Value(name),
+       type = Value(type),
+       gender = Value(gender),
+       adminId = Value(adminId),
+       startDate = Value(startDate),
+       joinCode = Value(joinCode),
+       maxMembers = Value(maxMembers),
+       sync = Value(sync);
+  static Insertable<KhatmasTableData> custom({
+    Expression<String>? id,
+    Expression<String>? name,
+    Expression<String>? type,
+    Expression<String>? gender,
+    Expression<String>? adminId,
+    Expression<DateTime>? startDate,
+    Expression<String>? joinCode,
+    Expression<String>? pinnedNote,
+    Expression<int>? maxMembers,
+    Expression<String>? sync,
+    Expression<String>? syncError,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (type != null) 'type': type,
+      if (gender != null) 'gender': gender,
+      if (adminId != null) 'admin_id': adminId,
+      if (startDate != null) 'start_date': startDate,
+      if (joinCode != null) 'join_code': joinCode,
+      if (pinnedNote != null) 'pinned_note': pinnedNote,
+      if (maxMembers != null) 'max_members': maxMembers,
+      if (sync != null) 'sync': sync,
+      if (syncError != null) 'sync_error': syncError,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  KhatmasTableCompanion copyWith({
+    Value<String>? id,
+    Value<String>? name,
+    Value<KhatmaType>? type,
+    Value<KhatmaGender>? gender,
+    Value<String>? adminId,
+    Value<DateTime>? startDate,
+    Value<String>? joinCode,
+    Value<String?>? pinnedNote,
+    Value<int>? maxMembers,
+    Value<KhatmaSync>? sync,
+    Value<String?>? syncError,
+    Value<int>? rowid,
+  }) {
+    return KhatmasTableCompanion(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      type: type ?? this.type,
+      gender: gender ?? this.gender,
+      adminId: adminId ?? this.adminId,
+      startDate: startDate ?? this.startDate,
+      joinCode: joinCode ?? this.joinCode,
+      pinnedNote: pinnedNote ?? this.pinnedNote,
+      maxMembers: maxMembers ?? this.maxMembers,
+      sync: sync ?? this.sync,
+      syncError: syncError ?? this.syncError,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (type.present) {
+      map['type'] = Variable<String>(
+        $KhatmasTableTable.$convertertype.toSql(type.value),
+      );
+    }
+    if (gender.present) {
+      map['gender'] = Variable<String>(
+        $KhatmasTableTable.$convertergender.toSql(gender.value),
+      );
+    }
+    if (adminId.present) {
+      map['admin_id'] = Variable<String>(adminId.value);
+    }
+    if (startDate.present) {
+      map['start_date'] = Variable<DateTime>(startDate.value);
+    }
+    if (joinCode.present) {
+      map['join_code'] = Variable<String>(joinCode.value);
+    }
+    if (pinnedNote.present) {
+      map['pinned_note'] = Variable<String>(pinnedNote.value);
+    }
+    if (maxMembers.present) {
+      map['max_members'] = Variable<int>(maxMembers.value);
+    }
+    if (sync.present) {
+      map['sync'] = Variable<String>(
+        $KhatmasTableTable.$convertersync.toSql(sync.value),
+      );
+    }
+    if (syncError.present) {
+      map['sync_error'] = Variable<String>(syncError.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('KhatmasTableCompanion(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('type: $type, ')
+          ..write('gender: $gender, ')
+          ..write('adminId: $adminId, ')
+          ..write('startDate: $startDate, ')
+          ..write('joinCode: $joinCode, ')
+          ..write('pinnedNote: $pinnedNote, ')
+          ..write('maxMembers: $maxMembers, ')
+          ..write('sync: $sync, ')
+          ..write('syncError: $syncError, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $KhatmaSlotsTable extends KhatmaSlots
+    with TableInfo<$KhatmaSlotsTable, KhatmaSlot> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $KhatmaSlotsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _khatmaIdMeta = const VerificationMeta(
+    'khatmaId',
+  );
+  @override
+  late final GeneratedColumn<String> khatmaId = GeneratedColumn<String>(
+    'khatma_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES khatmas_table (id)',
+    ),
+  );
+  static const VerificationMeta _slotMeta = const VerificationMeta('slot');
+  @override
+  late final GeneratedColumn<int> slot = GeneratedColumn<int>(
+    'slot',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _uidMeta = const VerificationMeta('uid');
+  @override
+  late final GeneratedColumn<String> uid = GeneratedColumn<String>(
+    'uid',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [khatmaId, slot, uid];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'khatma_slots';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<KhatmaSlot> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('khatma_id')) {
+      context.handle(
+        _khatmaIdMeta,
+        khatmaId.isAcceptableOrUnknown(data['khatma_id']!, _khatmaIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_khatmaIdMeta);
+    }
+    if (data.containsKey('slot')) {
+      context.handle(
+        _slotMeta,
+        slot.isAcceptableOrUnknown(data['slot']!, _slotMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_slotMeta);
+    }
+    if (data.containsKey('uid')) {
+      context.handle(
+        _uidMeta,
+        uid.isAcceptableOrUnknown(data['uid']!, _uidMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_uidMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {khatmaId, slot};
+  @override
+  KhatmaSlot map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return KhatmaSlot(
+      khatmaId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}khatma_id'],
+      )!,
+      slot: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}slot'],
+      )!,
+      uid: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}uid'],
+      )!,
+    );
+  }
+
+  @override
+  $KhatmaSlotsTable createAlias(String alias) {
+    return $KhatmaSlotsTable(attachedDatabase, alias);
+  }
+}
+
+class KhatmaSlot extends DataClass implements Insertable<KhatmaSlot> {
+  final String khatmaId;
+  final int slot;
+  final String uid;
+  const KhatmaSlot({
+    required this.khatmaId,
+    required this.slot,
+    required this.uid,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['khatma_id'] = Variable<String>(khatmaId);
+    map['slot'] = Variable<int>(slot);
+    map['uid'] = Variable<String>(uid);
+    return map;
+  }
+
+  KhatmaSlotsCompanion toCompanion(bool nullToAbsent) {
+    return KhatmaSlotsCompanion(
+      khatmaId: Value(khatmaId),
+      slot: Value(slot),
+      uid: Value(uid),
+    );
+  }
+
+  factory KhatmaSlot.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return KhatmaSlot(
+      khatmaId: serializer.fromJson<String>(json['khatmaId']),
+      slot: serializer.fromJson<int>(json['slot']),
+      uid: serializer.fromJson<String>(json['uid']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'khatmaId': serializer.toJson<String>(khatmaId),
+      'slot': serializer.toJson<int>(slot),
+      'uid': serializer.toJson<String>(uid),
+    };
+  }
+
+  KhatmaSlot copyWith({String? khatmaId, int? slot, String? uid}) => KhatmaSlot(
+    khatmaId: khatmaId ?? this.khatmaId,
+    slot: slot ?? this.slot,
+    uid: uid ?? this.uid,
+  );
+  KhatmaSlot copyWithCompanion(KhatmaSlotsCompanion data) {
+    return KhatmaSlot(
+      khatmaId: data.khatmaId.present ? data.khatmaId.value : this.khatmaId,
+      slot: data.slot.present ? data.slot.value : this.slot,
+      uid: data.uid.present ? data.uid.value : this.uid,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('KhatmaSlot(')
+          ..write('khatmaId: $khatmaId, ')
+          ..write('slot: $slot, ')
+          ..write('uid: $uid')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(khatmaId, slot, uid);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is KhatmaSlot &&
+          other.khatmaId == this.khatmaId &&
+          other.slot == this.slot &&
+          other.uid == this.uid);
+}
+
+class KhatmaSlotsCompanion extends UpdateCompanion<KhatmaSlot> {
+  final Value<String> khatmaId;
+  final Value<int> slot;
+  final Value<String> uid;
+  final Value<int> rowid;
+  const KhatmaSlotsCompanion({
+    this.khatmaId = const Value.absent(),
+    this.slot = const Value.absent(),
+    this.uid = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  KhatmaSlotsCompanion.insert({
+    required String khatmaId,
+    required int slot,
+    required String uid,
+    this.rowid = const Value.absent(),
+  }) : khatmaId = Value(khatmaId),
+       slot = Value(slot),
+       uid = Value(uid);
+  static Insertable<KhatmaSlot> custom({
+    Expression<String>? khatmaId,
+    Expression<int>? slot,
+    Expression<String>? uid,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (khatmaId != null) 'khatma_id': khatmaId,
+      if (slot != null) 'slot': slot,
+      if (uid != null) 'uid': uid,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  KhatmaSlotsCompanion copyWith({
+    Value<String>? khatmaId,
+    Value<int>? slot,
+    Value<String>? uid,
+    Value<int>? rowid,
+  }) {
+    return KhatmaSlotsCompanion(
+      khatmaId: khatmaId ?? this.khatmaId,
+      slot: slot ?? this.slot,
+      uid: uid ?? this.uid,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (khatmaId.present) {
+      map['khatma_id'] = Variable<String>(khatmaId.value);
+    }
+    if (slot.present) {
+      map['slot'] = Variable<int>(slot.value);
+    }
+    if (uid.present) {
+      map['uid'] = Variable<String>(uid.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('KhatmaSlotsCompanion(')
+          ..write('khatmaId: $khatmaId, ')
+          ..write('slot: $slot, ')
+          ..write('uid: $uid, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $KhatmaMembersTable extends KhatmaMembers
+    with TableInfo<$KhatmaMembersTable, KhatmaMember> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $KhatmaMembersTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _khatmaIdMeta = const VerificationMeta(
+    'khatmaId',
+  );
+  @override
+  late final GeneratedColumn<String> khatmaId = GeneratedColumn<String>(
+    'khatma_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES khatmas_table (id)',
+    ),
+  );
+  static const VerificationMeta _uidMeta = const VerificationMeta('uid');
+  @override
+  late final GeneratedColumn<String> uid = GeneratedColumn<String>(
+    'uid',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _slotMeta = const VerificationMeta('slot');
+  @override
+  late final GeneratedColumn<int> slot = GeneratedColumn<int>(
+    'slot',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _displayNameMeta = const VerificationMeta(
+    'displayName',
+  );
+  @override
+  late final GeneratedColumn<String> displayName = GeneratedColumn<String>(
+    'display_name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _roleMeta = const VerificationMeta('role');
+  @override
+  late final GeneratedColumn<String> role = GeneratedColumn<String>(
+    'role',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _standbyMeta = const VerificationMeta(
+    'standby',
+  );
+  @override
+  late final GeneratedColumn<bool> standby = GeneratedColumn<bool>(
+    'standby',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("standby" IN (0, 1))',
+    ),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    khatmaId,
+    uid,
+    slot,
+    displayName,
+    role,
+    standby,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'khatma_members';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<KhatmaMember> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('khatma_id')) {
+      context.handle(
+        _khatmaIdMeta,
+        khatmaId.isAcceptableOrUnknown(data['khatma_id']!, _khatmaIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_khatmaIdMeta);
+    }
+    if (data.containsKey('uid')) {
+      context.handle(
+        _uidMeta,
+        uid.isAcceptableOrUnknown(data['uid']!, _uidMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_uidMeta);
+    }
+    if (data.containsKey('slot')) {
+      context.handle(
+        _slotMeta,
+        slot.isAcceptableOrUnknown(data['slot']!, _slotMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_slotMeta);
+    }
+    if (data.containsKey('display_name')) {
+      context.handle(
+        _displayNameMeta,
+        displayName.isAcceptableOrUnknown(
+          data['display_name']!,
+          _displayNameMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_displayNameMeta);
+    }
+    if (data.containsKey('role')) {
+      context.handle(
+        _roleMeta,
+        role.isAcceptableOrUnknown(data['role']!, _roleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_roleMeta);
+    }
+    if (data.containsKey('standby')) {
+      context.handle(
+        _standbyMeta,
+        standby.isAcceptableOrUnknown(data['standby']!, _standbyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_standbyMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {khatmaId, uid};
+  @override
+  KhatmaMember map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return KhatmaMember(
+      khatmaId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}khatma_id'],
+      )!,
+      uid: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}uid'],
+      )!,
+      slot: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}slot'],
+      )!,
+      displayName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}display_name'],
+      )!,
+      role: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}role'],
+      )!,
+      standby: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}standby'],
+      )!,
+    );
+  }
+
+  @override
+  $KhatmaMembersTable createAlias(String alias) {
+    return $KhatmaMembersTable(attachedDatabase, alias);
+  }
+}
+
+class KhatmaMember extends DataClass implements Insertable<KhatmaMember> {
+  final String khatmaId;
+  final String uid;
+  final int slot;
+  final String displayName;
+  final String role;
+  final bool standby;
+  const KhatmaMember({
+    required this.khatmaId,
+    required this.uid,
+    required this.slot,
+    required this.displayName,
+    required this.role,
+    required this.standby,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['khatma_id'] = Variable<String>(khatmaId);
+    map['uid'] = Variable<String>(uid);
+    map['slot'] = Variable<int>(slot);
+    map['display_name'] = Variable<String>(displayName);
+    map['role'] = Variable<String>(role);
+    map['standby'] = Variable<bool>(standby);
+    return map;
+  }
+
+  KhatmaMembersCompanion toCompanion(bool nullToAbsent) {
+    return KhatmaMembersCompanion(
+      khatmaId: Value(khatmaId),
+      uid: Value(uid),
+      slot: Value(slot),
+      displayName: Value(displayName),
+      role: Value(role),
+      standby: Value(standby),
+    );
+  }
+
+  factory KhatmaMember.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return KhatmaMember(
+      khatmaId: serializer.fromJson<String>(json['khatmaId']),
+      uid: serializer.fromJson<String>(json['uid']),
+      slot: serializer.fromJson<int>(json['slot']),
+      displayName: serializer.fromJson<String>(json['displayName']),
+      role: serializer.fromJson<String>(json['role']),
+      standby: serializer.fromJson<bool>(json['standby']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'khatmaId': serializer.toJson<String>(khatmaId),
+      'uid': serializer.toJson<String>(uid),
+      'slot': serializer.toJson<int>(slot),
+      'displayName': serializer.toJson<String>(displayName),
+      'role': serializer.toJson<String>(role),
+      'standby': serializer.toJson<bool>(standby),
+    };
+  }
+
+  KhatmaMember copyWith({
+    String? khatmaId,
+    String? uid,
+    int? slot,
+    String? displayName,
+    String? role,
+    bool? standby,
+  }) => KhatmaMember(
+    khatmaId: khatmaId ?? this.khatmaId,
+    uid: uid ?? this.uid,
+    slot: slot ?? this.slot,
+    displayName: displayName ?? this.displayName,
+    role: role ?? this.role,
+    standby: standby ?? this.standby,
+  );
+  KhatmaMember copyWithCompanion(KhatmaMembersCompanion data) {
+    return KhatmaMember(
+      khatmaId: data.khatmaId.present ? data.khatmaId.value : this.khatmaId,
+      uid: data.uid.present ? data.uid.value : this.uid,
+      slot: data.slot.present ? data.slot.value : this.slot,
+      displayName: data.displayName.present
+          ? data.displayName.value
+          : this.displayName,
+      role: data.role.present ? data.role.value : this.role,
+      standby: data.standby.present ? data.standby.value : this.standby,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('KhatmaMember(')
+          ..write('khatmaId: $khatmaId, ')
+          ..write('uid: $uid, ')
+          ..write('slot: $slot, ')
+          ..write('displayName: $displayName, ')
+          ..write('role: $role, ')
+          ..write('standby: $standby')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(khatmaId, uid, slot, displayName, role, standby);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is KhatmaMember &&
+          other.khatmaId == this.khatmaId &&
+          other.uid == this.uid &&
+          other.slot == this.slot &&
+          other.displayName == this.displayName &&
+          other.role == this.role &&
+          other.standby == this.standby);
+}
+
+class KhatmaMembersCompanion extends UpdateCompanion<KhatmaMember> {
+  final Value<String> khatmaId;
+  final Value<String> uid;
+  final Value<int> slot;
+  final Value<String> displayName;
+  final Value<String> role;
+  final Value<bool> standby;
+  final Value<int> rowid;
+  const KhatmaMembersCompanion({
+    this.khatmaId = const Value.absent(),
+    this.uid = const Value.absent(),
+    this.slot = const Value.absent(),
+    this.displayName = const Value.absent(),
+    this.role = const Value.absent(),
+    this.standby = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  KhatmaMembersCompanion.insert({
+    required String khatmaId,
+    required String uid,
+    required int slot,
+    required String displayName,
+    required String role,
+    required bool standby,
+    this.rowid = const Value.absent(),
+  }) : khatmaId = Value(khatmaId),
+       uid = Value(uid),
+       slot = Value(slot),
+       displayName = Value(displayName),
+       role = Value(role),
+       standby = Value(standby);
+  static Insertable<KhatmaMember> custom({
+    Expression<String>? khatmaId,
+    Expression<String>? uid,
+    Expression<int>? slot,
+    Expression<String>? displayName,
+    Expression<String>? role,
+    Expression<bool>? standby,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (khatmaId != null) 'khatma_id': khatmaId,
+      if (uid != null) 'uid': uid,
+      if (slot != null) 'slot': slot,
+      if (displayName != null) 'display_name': displayName,
+      if (role != null) 'role': role,
+      if (standby != null) 'standby': standby,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  KhatmaMembersCompanion copyWith({
+    Value<String>? khatmaId,
+    Value<String>? uid,
+    Value<int>? slot,
+    Value<String>? displayName,
+    Value<String>? role,
+    Value<bool>? standby,
+    Value<int>? rowid,
+  }) {
+    return KhatmaMembersCompanion(
+      khatmaId: khatmaId ?? this.khatmaId,
+      uid: uid ?? this.uid,
+      slot: slot ?? this.slot,
+      displayName: displayName ?? this.displayName,
+      role: role ?? this.role,
+      standby: standby ?? this.standby,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (khatmaId.present) {
+      map['khatma_id'] = Variable<String>(khatmaId.value);
+    }
+    if (uid.present) {
+      map['uid'] = Variable<String>(uid.value);
+    }
+    if (slot.present) {
+      map['slot'] = Variable<int>(slot.value);
+    }
+    if (displayName.present) {
+      map['display_name'] = Variable<String>(displayName.value);
+    }
+    if (role.present) {
+      map['role'] = Variable<String>(role.value);
+    }
+    if (standby.present) {
+      map['standby'] = Variable<bool>(standby.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('KhatmaMembersCompanion(')
+          ..write('khatmaId: $khatmaId, ')
+          ..write('uid: $uid, ')
+          ..write('slot: $slot, ')
+          ..write('displayName: $displayName, ')
+          ..write('role: $role, ')
+          ..write('standby: $standby, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $KhatmaProfilesTable extends KhatmaProfiles
+    with TableInfo<$KhatmaProfilesTable, KhatmaProfile> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $KhatmaProfilesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _uidMeta = const VerificationMeta('uid');
+  @override
+  late final GeneratedColumn<String> uid = GeneratedColumn<String>(
+    'uid',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<KhatmaGender, String> gender =
+      GeneratedColumn<String>(
+        'gender',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      ).withConverter<KhatmaGender>($KhatmaProfilesTable.$convertergender);
+  @override
+  List<GeneratedColumn> get $columns => [uid, name, gender];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'khatma_profiles';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<KhatmaProfile> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('uid')) {
+      context.handle(
+        _uidMeta,
+        uid.isAcceptableOrUnknown(data['uid']!, _uidMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_uidMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {uid};
+  @override
+  KhatmaProfile map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return KhatmaProfile(
+      uid: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}uid'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      gender: $KhatmaProfilesTable.$convertergender.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}gender'],
+        )!,
+      ),
+    );
+  }
+
+  @override
+  $KhatmaProfilesTable createAlias(String alias) {
+    return $KhatmaProfilesTable(attachedDatabase, alias);
+  }
+
+  static JsonTypeConverter2<KhatmaGender, String, String> $convertergender =
+      const EnumNameConverter<KhatmaGender>(KhatmaGender.values);
+}
+
+class KhatmaProfile extends DataClass implements Insertable<KhatmaProfile> {
+  final String uid;
+  final String name;
+  final KhatmaGender gender;
+  const KhatmaProfile({
+    required this.uid,
+    required this.name,
+    required this.gender,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['uid'] = Variable<String>(uid);
+    map['name'] = Variable<String>(name);
+    {
+      map['gender'] = Variable<String>(
+        $KhatmaProfilesTable.$convertergender.toSql(gender),
+      );
+    }
+    return map;
+  }
+
+  KhatmaProfilesCompanion toCompanion(bool nullToAbsent) {
+    return KhatmaProfilesCompanion(
+      uid: Value(uid),
+      name: Value(name),
+      gender: Value(gender),
+    );
+  }
+
+  factory KhatmaProfile.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return KhatmaProfile(
+      uid: serializer.fromJson<String>(json['uid']),
+      name: serializer.fromJson<String>(json['name']),
+      gender: $KhatmaProfilesTable.$convertergender.fromJson(
+        serializer.fromJson<String>(json['gender']),
+      ),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'uid': serializer.toJson<String>(uid),
+      'name': serializer.toJson<String>(name),
+      'gender': serializer.toJson<String>(
+        $KhatmaProfilesTable.$convertergender.toJson(gender),
+      ),
+    };
+  }
+
+  KhatmaProfile copyWith({String? uid, String? name, KhatmaGender? gender}) =>
+      KhatmaProfile(
+        uid: uid ?? this.uid,
+        name: name ?? this.name,
+        gender: gender ?? this.gender,
+      );
+  KhatmaProfile copyWithCompanion(KhatmaProfilesCompanion data) {
+    return KhatmaProfile(
+      uid: data.uid.present ? data.uid.value : this.uid,
+      name: data.name.present ? data.name.value : this.name,
+      gender: data.gender.present ? data.gender.value : this.gender,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('KhatmaProfile(')
+          ..write('uid: $uid, ')
+          ..write('name: $name, ')
+          ..write('gender: $gender')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(uid, name, gender);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is KhatmaProfile &&
+          other.uid == this.uid &&
+          other.name == this.name &&
+          other.gender == this.gender);
+}
+
+class KhatmaProfilesCompanion extends UpdateCompanion<KhatmaProfile> {
+  final Value<String> uid;
+  final Value<String> name;
+  final Value<KhatmaGender> gender;
+  final Value<int> rowid;
+  const KhatmaProfilesCompanion({
+    this.uid = const Value.absent(),
+    this.name = const Value.absent(),
+    this.gender = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  KhatmaProfilesCompanion.insert({
+    required String uid,
+    required String name,
+    required KhatmaGender gender,
+    this.rowid = const Value.absent(),
+  }) : uid = Value(uid),
+       name = Value(name),
+       gender = Value(gender);
+  static Insertable<KhatmaProfile> custom({
+    Expression<String>? uid,
+    Expression<String>? name,
+    Expression<String>? gender,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (uid != null) 'uid': uid,
+      if (name != null) 'name': name,
+      if (gender != null) 'gender': gender,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  KhatmaProfilesCompanion copyWith({
+    Value<String>? uid,
+    Value<String>? name,
+    Value<KhatmaGender>? gender,
+    Value<int>? rowid,
+  }) {
+    return KhatmaProfilesCompanion(
+      uid: uid ?? this.uid,
+      name: name ?? this.name,
+      gender: gender ?? this.gender,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (uid.present) {
+      map['uid'] = Variable<String>(uid.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (gender.present) {
+      map['gender'] = Variable<String>(
+        $KhatmaProfilesTable.$convertergender.toSql(gender.value),
+      );
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('KhatmaProfilesCompanion(')
+          ..write('uid: $uid, ')
+          ..write('name: $name, ')
+          ..write('gender: $gender, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $HomeReadingsTable extends HomeReadings
+    with TableInfo<$HomeReadingsTable, HomeReading> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $HomeReadingsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _khatmaIdMeta = const VerificationMeta(
+    'khatmaId',
+  );
+  @override
+  late final GeneratedColumn<String> khatmaId = GeneratedColumn<String>(
+    'khatma_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES khatmas_table (id)',
+    ),
+  );
+  static const VerificationMeta _cycleMeta = const VerificationMeta('cycle');
+  @override
+  late final GeneratedColumn<int> cycle = GeneratedColumn<int>(
+    'cycle',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _uidMeta = const VerificationMeta('uid');
+  @override
+  late final GeneratedColumn<String> uid = GeneratedColumn<String>(
+    'uid',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _slotMeta = const VerificationMeta('slot');
+  @override
+  late final GeneratedColumn<int> slot = GeneratedColumn<int>(
+    'slot',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _juzMeta = const VerificationMeta('juz');
+  @override
+  late final GeneratedColumn<int> juz = GeneratedColumn<int>(
+    'juz',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _doneAtMeta = const VerificationMeta('doneAt');
+  @override
+  late final GeneratedColumn<DateTime> doneAt = GeneratedColumn<DateTime>(
+    'done_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _noteMeta = const VerificationMeta('note');
+  @override
+  late final GeneratedColumn<String> note = GeneratedColumn<String>(
+    'note',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _substituteForMeta = const VerificationMeta(
+    'substituteFor',
+  );
+  @override
+  late final GeneratedColumn<String> substituteFor = GeneratedColumn<String>(
+    'substitute_for',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _pendingSyncMeta = const VerificationMeta(
+    'pendingSync',
+  );
+  @override
+  late final GeneratedColumn<bool> pendingSync = GeneratedColumn<bool>(
+    'pending_sync',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("pending_sync" IN (0, 1))',
+    ),
+  );
+  static const VerificationMeta _syncErrorMeta = const VerificationMeta(
+    'syncError',
+  );
+  @override
+  late final GeneratedColumn<String> syncError = GeneratedColumn<String>(
+    'sync_error',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    khatmaId,
+    cycle,
+    uid,
+    slot,
+    juz,
+    doneAt,
+    note,
+    substituteFor,
+    pendingSync,
+    syncError,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'home_readings';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<HomeReading> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('khatma_id')) {
+      context.handle(
+        _khatmaIdMeta,
+        khatmaId.isAcceptableOrUnknown(data['khatma_id']!, _khatmaIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_khatmaIdMeta);
+    }
+    if (data.containsKey('cycle')) {
+      context.handle(
+        _cycleMeta,
+        cycle.isAcceptableOrUnknown(data['cycle']!, _cycleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_cycleMeta);
+    }
+    if (data.containsKey('uid')) {
+      context.handle(
+        _uidMeta,
+        uid.isAcceptableOrUnknown(data['uid']!, _uidMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_uidMeta);
+    }
+    if (data.containsKey('slot')) {
+      context.handle(
+        _slotMeta,
+        slot.isAcceptableOrUnknown(data['slot']!, _slotMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_slotMeta);
+    }
+    if (data.containsKey('juz')) {
+      context.handle(
+        _juzMeta,
+        juz.isAcceptableOrUnknown(data['juz']!, _juzMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_juzMeta);
+    }
+    if (data.containsKey('done_at')) {
+      context.handle(
+        _doneAtMeta,
+        doneAt.isAcceptableOrUnknown(data['done_at']!, _doneAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_doneAtMeta);
+    }
+    if (data.containsKey('note')) {
+      context.handle(
+        _noteMeta,
+        note.isAcceptableOrUnknown(data['note']!, _noteMeta),
+      );
+    }
+    if (data.containsKey('substitute_for')) {
+      context.handle(
+        _substituteForMeta,
+        substituteFor.isAcceptableOrUnknown(
+          data['substitute_for']!,
+          _substituteForMeta,
+        ),
+      );
+    }
+    if (data.containsKey('pending_sync')) {
+      context.handle(
+        _pendingSyncMeta,
+        pendingSync.isAcceptableOrUnknown(
+          data['pending_sync']!,
+          _pendingSyncMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_pendingSyncMeta);
+    }
+    if (data.containsKey('sync_error')) {
+      context.handle(
+        _syncErrorMeta,
+        syncError.isAcceptableOrUnknown(data['sync_error']!, _syncErrorMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {khatmaId, cycle, uid};
+  @override
+  HomeReading map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return HomeReading(
+      khatmaId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}khatma_id'],
+      )!,
+      cycle: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}cycle'],
+      )!,
+      uid: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}uid'],
+      )!,
+      slot: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}slot'],
+      )!,
+      juz: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}juz'],
+      )!,
+      doneAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}done_at'],
+      )!,
+      note: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}note'],
+      ),
+      substituteFor: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}substitute_for'],
+      ),
+      pendingSync: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}pending_sync'],
+      )!,
+      syncError: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}sync_error'],
+      ),
+    );
+  }
+
+  @override
+  $HomeReadingsTable createAlias(String alias) {
+    return $HomeReadingsTable(attachedDatabase, alias);
+  }
+}
+
+class HomeReading extends DataClass implements Insertable<HomeReading> {
+  final String khatmaId;
+  final int cycle;
+  final String uid;
+  final int slot;
+  final int juz;
+  final DateTime doneAt;
+  final String? note;
+  final String? substituteFor;
+  final bool pendingSync;
+  final String? syncError;
+  const HomeReading({
+    required this.khatmaId,
+    required this.cycle,
+    required this.uid,
+    required this.slot,
+    required this.juz,
+    required this.doneAt,
+    this.note,
+    this.substituteFor,
+    required this.pendingSync,
+    this.syncError,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['khatma_id'] = Variable<String>(khatmaId);
+    map['cycle'] = Variable<int>(cycle);
+    map['uid'] = Variable<String>(uid);
+    map['slot'] = Variable<int>(slot);
+    map['juz'] = Variable<int>(juz);
+    map['done_at'] = Variable<DateTime>(doneAt);
+    if (!nullToAbsent || note != null) {
+      map['note'] = Variable<String>(note);
+    }
+    if (!nullToAbsent || substituteFor != null) {
+      map['substitute_for'] = Variable<String>(substituteFor);
+    }
+    map['pending_sync'] = Variable<bool>(pendingSync);
+    if (!nullToAbsent || syncError != null) {
+      map['sync_error'] = Variable<String>(syncError);
+    }
+    return map;
+  }
+
+  HomeReadingsCompanion toCompanion(bool nullToAbsent) {
+    return HomeReadingsCompanion(
+      khatmaId: Value(khatmaId),
+      cycle: Value(cycle),
+      uid: Value(uid),
+      slot: Value(slot),
+      juz: Value(juz),
+      doneAt: Value(doneAt),
+      note: note == null && nullToAbsent ? const Value.absent() : Value(note),
+      substituteFor: substituteFor == null && nullToAbsent
+          ? const Value.absent()
+          : Value(substituteFor),
+      pendingSync: Value(pendingSync),
+      syncError: syncError == null && nullToAbsent
+          ? const Value.absent()
+          : Value(syncError),
+    );
+  }
+
+  factory HomeReading.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return HomeReading(
+      khatmaId: serializer.fromJson<String>(json['khatmaId']),
+      cycle: serializer.fromJson<int>(json['cycle']),
+      uid: serializer.fromJson<String>(json['uid']),
+      slot: serializer.fromJson<int>(json['slot']),
+      juz: serializer.fromJson<int>(json['juz']),
+      doneAt: serializer.fromJson<DateTime>(json['doneAt']),
+      note: serializer.fromJson<String?>(json['note']),
+      substituteFor: serializer.fromJson<String?>(json['substituteFor']),
+      pendingSync: serializer.fromJson<bool>(json['pendingSync']),
+      syncError: serializer.fromJson<String?>(json['syncError']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'khatmaId': serializer.toJson<String>(khatmaId),
+      'cycle': serializer.toJson<int>(cycle),
+      'uid': serializer.toJson<String>(uid),
+      'slot': serializer.toJson<int>(slot),
+      'juz': serializer.toJson<int>(juz),
+      'doneAt': serializer.toJson<DateTime>(doneAt),
+      'note': serializer.toJson<String?>(note),
+      'substituteFor': serializer.toJson<String?>(substituteFor),
+      'pendingSync': serializer.toJson<bool>(pendingSync),
+      'syncError': serializer.toJson<String?>(syncError),
+    };
+  }
+
+  HomeReading copyWith({
+    String? khatmaId,
+    int? cycle,
+    String? uid,
+    int? slot,
+    int? juz,
+    DateTime? doneAt,
+    Value<String?> note = const Value.absent(),
+    Value<String?> substituteFor = const Value.absent(),
+    bool? pendingSync,
+    Value<String?> syncError = const Value.absent(),
+  }) => HomeReading(
+    khatmaId: khatmaId ?? this.khatmaId,
+    cycle: cycle ?? this.cycle,
+    uid: uid ?? this.uid,
+    slot: slot ?? this.slot,
+    juz: juz ?? this.juz,
+    doneAt: doneAt ?? this.doneAt,
+    note: note.present ? note.value : this.note,
+    substituteFor: substituteFor.present
+        ? substituteFor.value
+        : this.substituteFor,
+    pendingSync: pendingSync ?? this.pendingSync,
+    syncError: syncError.present ? syncError.value : this.syncError,
+  );
+  HomeReading copyWithCompanion(HomeReadingsCompanion data) {
+    return HomeReading(
+      khatmaId: data.khatmaId.present ? data.khatmaId.value : this.khatmaId,
+      cycle: data.cycle.present ? data.cycle.value : this.cycle,
+      uid: data.uid.present ? data.uid.value : this.uid,
+      slot: data.slot.present ? data.slot.value : this.slot,
+      juz: data.juz.present ? data.juz.value : this.juz,
+      doneAt: data.doneAt.present ? data.doneAt.value : this.doneAt,
+      note: data.note.present ? data.note.value : this.note,
+      substituteFor: data.substituteFor.present
+          ? data.substituteFor.value
+          : this.substituteFor,
+      pendingSync: data.pendingSync.present
+          ? data.pendingSync.value
+          : this.pendingSync,
+      syncError: data.syncError.present ? data.syncError.value : this.syncError,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('HomeReading(')
+          ..write('khatmaId: $khatmaId, ')
+          ..write('cycle: $cycle, ')
+          ..write('uid: $uid, ')
+          ..write('slot: $slot, ')
+          ..write('juz: $juz, ')
+          ..write('doneAt: $doneAt, ')
+          ..write('note: $note, ')
+          ..write('substituteFor: $substituteFor, ')
+          ..write('pendingSync: $pendingSync, ')
+          ..write('syncError: $syncError')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    khatmaId,
+    cycle,
+    uid,
+    slot,
+    juz,
+    doneAt,
+    note,
+    substituteFor,
+    pendingSync,
+    syncError,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is HomeReading &&
+          other.khatmaId == this.khatmaId &&
+          other.cycle == this.cycle &&
+          other.uid == this.uid &&
+          other.slot == this.slot &&
+          other.juz == this.juz &&
+          other.doneAt == this.doneAt &&
+          other.note == this.note &&
+          other.substituteFor == this.substituteFor &&
+          other.pendingSync == this.pendingSync &&
+          other.syncError == this.syncError);
+}
+
+class HomeReadingsCompanion extends UpdateCompanion<HomeReading> {
+  final Value<String> khatmaId;
+  final Value<int> cycle;
+  final Value<String> uid;
+  final Value<int> slot;
+  final Value<int> juz;
+  final Value<DateTime> doneAt;
+  final Value<String?> note;
+  final Value<String?> substituteFor;
+  final Value<bool> pendingSync;
+  final Value<String?> syncError;
+  final Value<int> rowid;
+  const HomeReadingsCompanion({
+    this.khatmaId = const Value.absent(),
+    this.cycle = const Value.absent(),
+    this.uid = const Value.absent(),
+    this.slot = const Value.absent(),
+    this.juz = const Value.absent(),
+    this.doneAt = const Value.absent(),
+    this.note = const Value.absent(),
+    this.substituteFor = const Value.absent(),
+    this.pendingSync = const Value.absent(),
+    this.syncError = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  HomeReadingsCompanion.insert({
+    required String khatmaId,
+    required int cycle,
+    required String uid,
+    required int slot,
+    required int juz,
+    required DateTime doneAt,
+    this.note = const Value.absent(),
+    this.substituteFor = const Value.absent(),
+    required bool pendingSync,
+    this.syncError = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : khatmaId = Value(khatmaId),
+       cycle = Value(cycle),
+       uid = Value(uid),
+       slot = Value(slot),
+       juz = Value(juz),
+       doneAt = Value(doneAt),
+       pendingSync = Value(pendingSync);
+  static Insertable<HomeReading> custom({
+    Expression<String>? khatmaId,
+    Expression<int>? cycle,
+    Expression<String>? uid,
+    Expression<int>? slot,
+    Expression<int>? juz,
+    Expression<DateTime>? doneAt,
+    Expression<String>? note,
+    Expression<String>? substituteFor,
+    Expression<bool>? pendingSync,
+    Expression<String>? syncError,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (khatmaId != null) 'khatma_id': khatmaId,
+      if (cycle != null) 'cycle': cycle,
+      if (uid != null) 'uid': uid,
+      if (slot != null) 'slot': slot,
+      if (juz != null) 'juz': juz,
+      if (doneAt != null) 'done_at': doneAt,
+      if (note != null) 'note': note,
+      if (substituteFor != null) 'substitute_for': substituteFor,
+      if (pendingSync != null) 'pending_sync': pendingSync,
+      if (syncError != null) 'sync_error': syncError,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  HomeReadingsCompanion copyWith({
+    Value<String>? khatmaId,
+    Value<int>? cycle,
+    Value<String>? uid,
+    Value<int>? slot,
+    Value<int>? juz,
+    Value<DateTime>? doneAt,
+    Value<String?>? note,
+    Value<String?>? substituteFor,
+    Value<bool>? pendingSync,
+    Value<String?>? syncError,
+    Value<int>? rowid,
+  }) {
+    return HomeReadingsCompanion(
+      khatmaId: khatmaId ?? this.khatmaId,
+      cycle: cycle ?? this.cycle,
+      uid: uid ?? this.uid,
+      slot: slot ?? this.slot,
+      juz: juz ?? this.juz,
+      doneAt: doneAt ?? this.doneAt,
+      note: note ?? this.note,
+      substituteFor: substituteFor ?? this.substituteFor,
+      pendingSync: pendingSync ?? this.pendingSync,
+      syncError: syncError ?? this.syncError,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (khatmaId.present) {
+      map['khatma_id'] = Variable<String>(khatmaId.value);
+    }
+    if (cycle.present) {
+      map['cycle'] = Variable<int>(cycle.value);
+    }
+    if (uid.present) {
+      map['uid'] = Variable<String>(uid.value);
+    }
+    if (slot.present) {
+      map['slot'] = Variable<int>(slot.value);
+    }
+    if (juz.present) {
+      map['juz'] = Variable<int>(juz.value);
+    }
+    if (doneAt.present) {
+      map['done_at'] = Variable<DateTime>(doneAt.value);
+    }
+    if (note.present) {
+      map['note'] = Variable<String>(note.value);
+    }
+    if (substituteFor.present) {
+      map['substitute_for'] = Variable<String>(substituteFor.value);
+    }
+    if (pendingSync.present) {
+      map['pending_sync'] = Variable<bool>(pendingSync.value);
+    }
+    if (syncError.present) {
+      map['sync_error'] = Variable<String>(syncError.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('HomeReadingsCompanion(')
+          ..write('khatmaId: $khatmaId, ')
+          ..write('cycle: $cycle, ')
+          ..write('uid: $uid, ')
+          ..write('slot: $slot, ')
+          ..write('juz: $juz, ')
+          ..write('doneAt: $doneAt, ')
+          ..write('note: $note, ')
+          ..write('substituteFor: $substituteFor, ')
+          ..write('pendingSync: $pendingSync, ')
+          ..write('syncError: $syncError, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+abstract class _$KhatmaDatabase extends GeneratedDatabase {
+  _$KhatmaDatabase(QueryExecutor e) : super(e);
+  $KhatmaDatabaseManager get managers => $KhatmaDatabaseManager(this);
+  late final $KhatmasTableTable khatmasTable = $KhatmasTableTable(this);
+  late final $KhatmaSlotsTable khatmaSlots = $KhatmaSlotsTable(this);
+  late final $KhatmaMembersTable khatmaMembers = $KhatmaMembersTable(this);
+  late final $KhatmaProfilesTable khatmaProfiles = $KhatmaProfilesTable(this);
+  late final $HomeReadingsTable homeReadings = $HomeReadingsTable(this);
+  @override
+  Iterable<TableInfo<Table, Object?>> get allTables =>
+      allSchemaEntities.whereType<TableInfo<Table, Object?>>();
+  @override
+  List<DatabaseSchemaEntity> get allSchemaEntities => [
+    khatmasTable,
+    khatmaSlots,
+    khatmaMembers,
+    khatmaProfiles,
+    homeReadings,
+  ];
+}
+
+typedef $$KhatmasTableTableCreateCompanionBuilder =
+    KhatmasTableCompanion Function({
+      required String id,
+      required String name,
+      required KhatmaType type,
+      required KhatmaGender gender,
+      required String adminId,
+      required DateTime startDate,
+      required String joinCode,
+      Value<String?> pinnedNote,
+      required int maxMembers,
+      required KhatmaSync sync,
+      Value<String?> syncError,
+      Value<int> rowid,
+    });
+typedef $$KhatmasTableTableUpdateCompanionBuilder =
+    KhatmasTableCompanion Function({
+      Value<String> id,
+      Value<String> name,
+      Value<KhatmaType> type,
+      Value<KhatmaGender> gender,
+      Value<String> adminId,
+      Value<DateTime> startDate,
+      Value<String> joinCode,
+      Value<String?> pinnedNote,
+      Value<int> maxMembers,
+      Value<KhatmaSync> sync,
+      Value<String?> syncError,
+      Value<int> rowid,
+    });
+
+final class $$KhatmasTableTableReferences
+    extends
+        BaseReferences<_$KhatmaDatabase, $KhatmasTableTable, KhatmasTableData> {
+  $$KhatmasTableTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static MultiTypedResultKey<$KhatmaSlotsTable, List<KhatmaSlot>>
+  _khatmaSlotsRefsTable(_$KhatmaDatabase db) => MultiTypedResultKey.fromTable(
+    db.khatmaSlots,
+    aliasName: 'khatmas_table__id__khatma_slots__khatma_id',
+  );
+
+  $$KhatmaSlotsTableProcessedTableManager get khatmaSlotsRefs {
+    final manager = $$KhatmaSlotsTableTableManager(
+      $_db,
+      $_db.khatmaSlots,
+    ).filter((f) => f.khatmaId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_khatmaSlotsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$KhatmaMembersTable, List<KhatmaMember>>
+  _khatmaMembersRefsTable(_$KhatmaDatabase db) => MultiTypedResultKey.fromTable(
+    db.khatmaMembers,
+    aliasName: 'khatmas_table__id__khatma_members__khatma_id',
+  );
+
+  $$KhatmaMembersTableProcessedTableManager get khatmaMembersRefs {
+    final manager = $$KhatmaMembersTableTableManager(
+      $_db,
+      $_db.khatmaMembers,
+    ).filter((f) => f.khatmaId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_khatmaMembersRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$HomeReadingsTable, List<HomeReading>>
+  _homeReadingsRefsTable(_$KhatmaDatabase db) => MultiTypedResultKey.fromTable(
+    db.homeReadings,
+    aliasName: 'khatmas_table__id__home_readings__khatma_id',
+  );
+
+  $$HomeReadingsTableProcessedTableManager get homeReadingsRefs {
+    final manager = $$HomeReadingsTableTableManager(
+      $_db,
+      $_db.homeReadings,
+    ).filter((f) => f.khatmaId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_homeReadingsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$KhatmasTableTableFilterComposer
+    extends Composer<_$KhatmaDatabase, $KhatmasTableTable> {
+  $$KhatmasTableTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<KhatmaType, KhatmaType, String> get type =>
+      $composableBuilder(
+        column: $table.type,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnWithTypeConverterFilters<KhatmaGender, KhatmaGender, String>
+  get gender => $composableBuilder(
+    column: $table.gender,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnFilters<String> get adminId => $composableBuilder(
+    column: $table.adminId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get startDate => $composableBuilder(
+    column: $table.startDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get joinCode => $composableBuilder(
+    column: $table.joinCode,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get pinnedNote => $composableBuilder(
+    column: $table.pinnedNote,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get maxMembers => $composableBuilder(
+    column: $table.maxMembers,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<KhatmaSync, KhatmaSync, String> get sync =>
+      $composableBuilder(
+        column: $table.sync,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnFilters<String> get syncError => $composableBuilder(
+    column: $table.syncError,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  Expression<bool> khatmaSlotsRefs(
+    Expression<bool> Function($$KhatmaSlotsTableFilterComposer f) f,
+  ) {
+    final $$KhatmaSlotsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.khatmaSlots,
+      getReferencedColumn: (t) => t.khatmaId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$KhatmaSlotsTableFilterComposer(
+            $db: $db,
+            $table: $db.khatmaSlots,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> khatmaMembersRefs(
+    Expression<bool> Function($$KhatmaMembersTableFilterComposer f) f,
+  ) {
+    final $$KhatmaMembersTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.khatmaMembers,
+      getReferencedColumn: (t) => t.khatmaId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$KhatmaMembersTableFilterComposer(
+            $db: $db,
+            $table: $db.khatmaMembers,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> homeReadingsRefs(
+    Expression<bool> Function($$HomeReadingsTableFilterComposer f) f,
+  ) {
+    final $$HomeReadingsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.homeReadings,
+      getReferencedColumn: (t) => t.khatmaId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$HomeReadingsTableFilterComposer(
+            $db: $db,
+            $table: $db.homeReadings,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$KhatmasTableTableOrderingComposer
+    extends Composer<_$KhatmaDatabase, $KhatmasTableTable> {
+  $$KhatmasTableTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get type => $composableBuilder(
+    column: $table.type,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get gender => $composableBuilder(
+    column: $table.gender,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get adminId => $composableBuilder(
+    column: $table.adminId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get startDate => $composableBuilder(
+    column: $table.startDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get joinCode => $composableBuilder(
+    column: $table.joinCode,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get pinnedNote => $composableBuilder(
+    column: $table.pinnedNote,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get maxMembers => $composableBuilder(
+    column: $table.maxMembers,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get sync => $composableBuilder(
+    column: $table.sync,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get syncError => $composableBuilder(
+    column: $table.syncError,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$KhatmasTableTableAnnotationComposer
+    extends Composer<_$KhatmaDatabase, $KhatmasTableTable> {
+  $$KhatmasTableTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<KhatmaType, String> get type =>
+      $composableBuilder(column: $table.type, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<KhatmaGender, String> get gender =>
+      $composableBuilder(column: $table.gender, builder: (column) => column);
+
+  GeneratedColumn<String> get adminId =>
+      $composableBuilder(column: $table.adminId, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get startDate =>
+      $composableBuilder(column: $table.startDate, builder: (column) => column);
+
+  GeneratedColumn<String> get joinCode =>
+      $composableBuilder(column: $table.joinCode, builder: (column) => column);
+
+  GeneratedColumn<String> get pinnedNote => $composableBuilder(
+    column: $table.pinnedNote,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get maxMembers => $composableBuilder(
+    column: $table.maxMembers,
+    builder: (column) => column,
+  );
+
+  GeneratedColumnWithTypeConverter<KhatmaSync, String> get sync =>
+      $composableBuilder(column: $table.sync, builder: (column) => column);
+
+  GeneratedColumn<String> get syncError =>
+      $composableBuilder(column: $table.syncError, builder: (column) => column);
+
+  Expression<T> khatmaSlotsRefs<T extends Object>(
+    Expression<T> Function($$KhatmaSlotsTableAnnotationComposer a) f,
+  ) {
+    final $$KhatmaSlotsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.khatmaSlots,
+      getReferencedColumn: (t) => t.khatmaId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$KhatmaSlotsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.khatmaSlots,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<T> khatmaMembersRefs<T extends Object>(
+    Expression<T> Function($$KhatmaMembersTableAnnotationComposer a) f,
+  ) {
+    final $$KhatmaMembersTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.khatmaMembers,
+      getReferencedColumn: (t) => t.khatmaId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$KhatmaMembersTableAnnotationComposer(
+            $db: $db,
+            $table: $db.khatmaMembers,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<T> homeReadingsRefs<T extends Object>(
+    Expression<T> Function($$HomeReadingsTableAnnotationComposer a) f,
+  ) {
+    final $$HomeReadingsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.homeReadings,
+      getReferencedColumn: (t) => t.khatmaId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$HomeReadingsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.homeReadings,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$KhatmasTableTableTableManager
+    extends
+        RootTableManager<
+          _$KhatmaDatabase,
+          $KhatmasTableTable,
+          KhatmasTableData,
+          $$KhatmasTableTableFilterComposer,
+          $$KhatmasTableTableOrderingComposer,
+          $$KhatmasTableTableAnnotationComposer,
+          $$KhatmasTableTableCreateCompanionBuilder,
+          $$KhatmasTableTableUpdateCompanionBuilder,
+          (KhatmasTableData, $$KhatmasTableTableReferences),
+          KhatmasTableData,
+          PrefetchHooks Function({
+            bool khatmaSlotsRefs,
+            bool khatmaMembersRefs,
+            bool homeReadingsRefs,
+          })
+        > {
+  $$KhatmasTableTableTableManager(_$KhatmaDatabase db, $KhatmasTableTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$KhatmasTableTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$KhatmasTableTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$KhatmasTableTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<KhatmaType> type = const Value.absent(),
+                Value<KhatmaGender> gender = const Value.absent(),
+                Value<String> adminId = const Value.absent(),
+                Value<DateTime> startDate = const Value.absent(),
+                Value<String> joinCode = const Value.absent(),
+                Value<String?> pinnedNote = const Value.absent(),
+                Value<int> maxMembers = const Value.absent(),
+                Value<KhatmaSync> sync = const Value.absent(),
+                Value<String?> syncError = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => KhatmasTableCompanion(
+                id: id,
+                name: name,
+                type: type,
+                gender: gender,
+                adminId: adminId,
+                startDate: startDate,
+                joinCode: joinCode,
+                pinnedNote: pinnedNote,
+                maxMembers: maxMembers,
+                sync: sync,
+                syncError: syncError,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String name,
+                required KhatmaType type,
+                required KhatmaGender gender,
+                required String adminId,
+                required DateTime startDate,
+                required String joinCode,
+                Value<String?> pinnedNote = const Value.absent(),
+                required int maxMembers,
+                required KhatmaSync sync,
+                Value<String?> syncError = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => KhatmasTableCompanion.insert(
+                id: id,
+                name: name,
+                type: type,
+                gender: gender,
+                adminId: adminId,
+                startDate: startDate,
+                joinCode: joinCode,
+                pinnedNote: pinnedNote,
+                maxMembers: maxMembers,
+                sync: sync,
+                syncError: syncError,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$KhatmasTableTable, KhatmasTableData>(table),
+                  $$KhatmasTableTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback:
+              ({
+                khatmaSlotsRefs = false,
+                khatmaMembersRefs = false,
+                homeReadingsRefs = false,
+              }) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [
+                    if (khatmaSlotsRefs) db.khatmaSlots,
+                    if (khatmaMembersRefs) db.khatmaMembers,
+                    if (homeReadingsRefs) db.homeReadings,
+                  ],
+                  addJoins: null,
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (khatmaSlotsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          KhatmasTableData,
+                          $KhatmasTableTable,
+                          KhatmaSlot,
+                          $KhatmaSlotsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$KhatmasTableTableReferences
+                              ._khatmaSlotsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$KhatmasTableTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).khatmaSlotsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'khatma_id',
+                          typedResults: items,
+                        ),
+                      if (khatmaMembersRefs)
+                        await $_getPrefetchedDataByColumns<
+                          KhatmasTableData,
+                          $KhatmasTableTable,
+                          KhatmaMember,
+                          $KhatmaMembersTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$KhatmasTableTableReferences
+                              ._khatmaMembersRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$KhatmasTableTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).khatmaMembersRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'khatma_id',
+                          typedResults: items,
+                        ),
+                      if (homeReadingsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          KhatmasTableData,
+                          $KhatmasTableTable,
+                          HomeReading,
+                          $HomeReadingsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$KhatmasTableTableReferences
+                              ._homeReadingsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$KhatmasTableTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).homeReadingsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'khatma_id',
+                          typedResults: items,
+                        ),
+                    ];
+                  },
+                );
+              },
+        ),
+      );
+}
+
+typedef $$KhatmasTableTableProcessedTableManager =
+    ProcessedTableManager<
+      _$KhatmaDatabase,
+      $KhatmasTableTable,
+      KhatmasTableData,
+      $$KhatmasTableTableFilterComposer,
+      $$KhatmasTableTableOrderingComposer,
+      $$KhatmasTableTableAnnotationComposer,
+      $$KhatmasTableTableCreateCompanionBuilder,
+      $$KhatmasTableTableUpdateCompanionBuilder,
+      (KhatmasTableData, $$KhatmasTableTableReferences),
+      KhatmasTableData,
+      PrefetchHooks Function({
+        bool khatmaSlotsRefs,
+        bool khatmaMembersRefs,
+        bool homeReadingsRefs,
+      })
+    >;
+typedef $$KhatmaSlotsTableCreateCompanionBuilder =
+    KhatmaSlotsCompanion Function({
+      required String khatmaId,
+      required int slot,
+      required String uid,
+      Value<int> rowid,
+    });
+typedef $$KhatmaSlotsTableUpdateCompanionBuilder =
+    KhatmaSlotsCompanion Function({
+      Value<String> khatmaId,
+      Value<int> slot,
+      Value<String> uid,
+      Value<int> rowid,
+    });
+
+final class $$KhatmaSlotsTableReferences
+    extends BaseReferences<_$KhatmaDatabase, $KhatmaSlotsTable, KhatmaSlot> {
+  $$KhatmaSlotsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $KhatmasTableTable _khatmaIdTable(_$KhatmaDatabase db) =>
+      db.khatmasTable.createAlias('khatma_slots__khatma_id__khatmas_table__id');
+
+  $$KhatmasTableTableProcessedTableManager get khatmaId {
+    final $_column = $_itemColumn<String>('khatma_id')!;
+
+    final manager = $$KhatmasTableTableTableManager(
+      $_db,
+      $_db.khatmasTable,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_khatmaIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$KhatmaSlotsTableFilterComposer
+    extends Composer<_$KhatmaDatabase, $KhatmaSlotsTable> {
+  $$KhatmaSlotsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get slot => $composableBuilder(
+    column: $table.slot,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get uid => $composableBuilder(
+    column: $table.uid,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$KhatmasTableTableFilterComposer get khatmaId {
+    final $$KhatmasTableTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.khatmaId,
+      referencedTable: $db.khatmasTable,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$KhatmasTableTableFilterComposer(
+            $db: $db,
+            $table: $db.khatmasTable,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$KhatmaSlotsTableOrderingComposer
+    extends Composer<_$KhatmaDatabase, $KhatmaSlotsTable> {
+  $$KhatmaSlotsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get slot => $composableBuilder(
+    column: $table.slot,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get uid => $composableBuilder(
+    column: $table.uid,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$KhatmasTableTableOrderingComposer get khatmaId {
+    final $$KhatmasTableTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.khatmaId,
+      referencedTable: $db.khatmasTable,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$KhatmasTableTableOrderingComposer(
+            $db: $db,
+            $table: $db.khatmasTable,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$KhatmaSlotsTableAnnotationComposer
+    extends Composer<_$KhatmaDatabase, $KhatmaSlotsTable> {
+  $$KhatmaSlotsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get slot =>
+      $composableBuilder(column: $table.slot, builder: (column) => column);
+
+  GeneratedColumn<String> get uid =>
+      $composableBuilder(column: $table.uid, builder: (column) => column);
+
+  $$KhatmasTableTableAnnotationComposer get khatmaId {
+    final $$KhatmasTableTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.khatmaId,
+      referencedTable: $db.khatmasTable,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$KhatmasTableTableAnnotationComposer(
+            $db: $db,
+            $table: $db.khatmasTable,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$KhatmaSlotsTableTableManager
+    extends
+        RootTableManager<
+          _$KhatmaDatabase,
+          $KhatmaSlotsTable,
+          KhatmaSlot,
+          $$KhatmaSlotsTableFilterComposer,
+          $$KhatmaSlotsTableOrderingComposer,
+          $$KhatmaSlotsTableAnnotationComposer,
+          $$KhatmaSlotsTableCreateCompanionBuilder,
+          $$KhatmaSlotsTableUpdateCompanionBuilder,
+          (KhatmaSlot, $$KhatmaSlotsTableReferences),
+          KhatmaSlot,
+          PrefetchHooks Function({bool khatmaId})
+        > {
+  $$KhatmaSlotsTableTableManager(_$KhatmaDatabase db, $KhatmaSlotsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$KhatmaSlotsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$KhatmaSlotsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$KhatmaSlotsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> khatmaId = const Value.absent(),
+                Value<int> slot = const Value.absent(),
+                Value<String> uid = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => KhatmaSlotsCompanion(
+                khatmaId: khatmaId,
+                slot: slot,
+                uid: uid,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String khatmaId,
+                required int slot,
+                required String uid,
+                Value<int> rowid = const Value.absent(),
+              }) => KhatmaSlotsCompanion.insert(
+                khatmaId: khatmaId,
+                slot: slot,
+                uid: uid,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$KhatmaSlotsTable, KhatmaSlot>(table),
+                  $$KhatmaSlotsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({khatmaId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (khatmaId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.khatmaId,
+                        referencedTable: $$KhatmaSlotsTableReferences
+                            ._khatmaIdTable(db),
+                        referencedColumn: $$KhatmaSlotsTableReferences
+                            ._khatmaIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$KhatmaSlotsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$KhatmaDatabase,
+      $KhatmaSlotsTable,
+      KhatmaSlot,
+      $$KhatmaSlotsTableFilterComposer,
+      $$KhatmaSlotsTableOrderingComposer,
+      $$KhatmaSlotsTableAnnotationComposer,
+      $$KhatmaSlotsTableCreateCompanionBuilder,
+      $$KhatmaSlotsTableUpdateCompanionBuilder,
+      (KhatmaSlot, $$KhatmaSlotsTableReferences),
+      KhatmaSlot,
+      PrefetchHooks Function({bool khatmaId})
+    >;
+typedef $$KhatmaMembersTableCreateCompanionBuilder =
+    KhatmaMembersCompanion Function({
+      required String khatmaId,
+      required String uid,
+      required int slot,
+      required String displayName,
+      required String role,
+      required bool standby,
+      Value<int> rowid,
+    });
+typedef $$KhatmaMembersTableUpdateCompanionBuilder =
+    KhatmaMembersCompanion Function({
+      Value<String> khatmaId,
+      Value<String> uid,
+      Value<int> slot,
+      Value<String> displayName,
+      Value<String> role,
+      Value<bool> standby,
+      Value<int> rowid,
+    });
+
+final class $$KhatmaMembersTableReferences
+    extends
+        BaseReferences<_$KhatmaDatabase, $KhatmaMembersTable, KhatmaMember> {
+  $$KhatmaMembersTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $KhatmasTableTable _khatmaIdTable(_$KhatmaDatabase db) => db
+      .khatmasTable
+      .createAlias('khatma_members__khatma_id__khatmas_table__id');
+
+  $$KhatmasTableTableProcessedTableManager get khatmaId {
+    final $_column = $_itemColumn<String>('khatma_id')!;
+
+    final manager = $$KhatmasTableTableTableManager(
+      $_db,
+      $_db.khatmasTable,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_khatmaIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$KhatmaMembersTableFilterComposer
+    extends Composer<_$KhatmaDatabase, $KhatmaMembersTable> {
+  $$KhatmaMembersTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get uid => $composableBuilder(
+    column: $table.uid,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get slot => $composableBuilder(
+    column: $table.slot,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get displayName => $composableBuilder(
+    column: $table.displayName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get role => $composableBuilder(
+    column: $table.role,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get standby => $composableBuilder(
+    column: $table.standby,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$KhatmasTableTableFilterComposer get khatmaId {
+    final $$KhatmasTableTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.khatmaId,
+      referencedTable: $db.khatmasTable,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$KhatmasTableTableFilterComposer(
+            $db: $db,
+            $table: $db.khatmasTable,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$KhatmaMembersTableOrderingComposer
+    extends Composer<_$KhatmaDatabase, $KhatmaMembersTable> {
+  $$KhatmaMembersTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get uid => $composableBuilder(
+    column: $table.uid,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get slot => $composableBuilder(
+    column: $table.slot,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get displayName => $composableBuilder(
+    column: $table.displayName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get role => $composableBuilder(
+    column: $table.role,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get standby => $composableBuilder(
+    column: $table.standby,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$KhatmasTableTableOrderingComposer get khatmaId {
+    final $$KhatmasTableTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.khatmaId,
+      referencedTable: $db.khatmasTable,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$KhatmasTableTableOrderingComposer(
+            $db: $db,
+            $table: $db.khatmasTable,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$KhatmaMembersTableAnnotationComposer
+    extends Composer<_$KhatmaDatabase, $KhatmaMembersTable> {
+  $$KhatmaMembersTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get uid =>
+      $composableBuilder(column: $table.uid, builder: (column) => column);
+
+  GeneratedColumn<int> get slot =>
+      $composableBuilder(column: $table.slot, builder: (column) => column);
+
+  GeneratedColumn<String> get displayName => $composableBuilder(
+    column: $table.displayName,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get role =>
+      $composableBuilder(column: $table.role, builder: (column) => column);
+
+  GeneratedColumn<bool> get standby =>
+      $composableBuilder(column: $table.standby, builder: (column) => column);
+
+  $$KhatmasTableTableAnnotationComposer get khatmaId {
+    final $$KhatmasTableTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.khatmaId,
+      referencedTable: $db.khatmasTable,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$KhatmasTableTableAnnotationComposer(
+            $db: $db,
+            $table: $db.khatmasTable,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$KhatmaMembersTableTableManager
+    extends
+        RootTableManager<
+          _$KhatmaDatabase,
+          $KhatmaMembersTable,
+          KhatmaMember,
+          $$KhatmaMembersTableFilterComposer,
+          $$KhatmaMembersTableOrderingComposer,
+          $$KhatmaMembersTableAnnotationComposer,
+          $$KhatmaMembersTableCreateCompanionBuilder,
+          $$KhatmaMembersTableUpdateCompanionBuilder,
+          (KhatmaMember, $$KhatmaMembersTableReferences),
+          KhatmaMember,
+          PrefetchHooks Function({bool khatmaId})
+        > {
+  $$KhatmaMembersTableTableManager(
+    _$KhatmaDatabase db,
+    $KhatmaMembersTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$KhatmaMembersTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$KhatmaMembersTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$KhatmaMembersTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> khatmaId = const Value.absent(),
+                Value<String> uid = const Value.absent(),
+                Value<int> slot = const Value.absent(),
+                Value<String> displayName = const Value.absent(),
+                Value<String> role = const Value.absent(),
+                Value<bool> standby = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => KhatmaMembersCompanion(
+                khatmaId: khatmaId,
+                uid: uid,
+                slot: slot,
+                displayName: displayName,
+                role: role,
+                standby: standby,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String khatmaId,
+                required String uid,
+                required int slot,
+                required String displayName,
+                required String role,
+                required bool standby,
+                Value<int> rowid = const Value.absent(),
+              }) => KhatmaMembersCompanion.insert(
+                khatmaId: khatmaId,
+                uid: uid,
+                slot: slot,
+                displayName: displayName,
+                role: role,
+                standby: standby,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$KhatmaMembersTable, KhatmaMember>(table),
+                  $$KhatmaMembersTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({khatmaId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (khatmaId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.khatmaId,
+                        referencedTable: $$KhatmaMembersTableReferences
+                            ._khatmaIdTable(db),
+                        referencedColumn: $$KhatmaMembersTableReferences
+                            ._khatmaIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$KhatmaMembersTableProcessedTableManager =
+    ProcessedTableManager<
+      _$KhatmaDatabase,
+      $KhatmaMembersTable,
+      KhatmaMember,
+      $$KhatmaMembersTableFilterComposer,
+      $$KhatmaMembersTableOrderingComposer,
+      $$KhatmaMembersTableAnnotationComposer,
+      $$KhatmaMembersTableCreateCompanionBuilder,
+      $$KhatmaMembersTableUpdateCompanionBuilder,
+      (KhatmaMember, $$KhatmaMembersTableReferences),
+      KhatmaMember,
+      PrefetchHooks Function({bool khatmaId})
+    >;
+typedef $$KhatmaProfilesTableCreateCompanionBuilder =
+    KhatmaProfilesCompanion Function({
+      required String uid,
+      required String name,
+      required KhatmaGender gender,
+      Value<int> rowid,
+    });
+typedef $$KhatmaProfilesTableUpdateCompanionBuilder =
+    KhatmaProfilesCompanion Function({
+      Value<String> uid,
+      Value<String> name,
+      Value<KhatmaGender> gender,
+      Value<int> rowid,
+    });
+
+class $$KhatmaProfilesTableFilterComposer
+    extends Composer<_$KhatmaDatabase, $KhatmaProfilesTable> {
+  $$KhatmaProfilesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get uid => $composableBuilder(
+    column: $table.uid,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<KhatmaGender, KhatmaGender, String>
+  get gender => $composableBuilder(
+    column: $table.gender,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+}
+
+class $$KhatmaProfilesTableOrderingComposer
+    extends Composer<_$KhatmaDatabase, $KhatmaProfilesTable> {
+  $$KhatmaProfilesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get uid => $composableBuilder(
+    column: $table.uid,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get gender => $composableBuilder(
+    column: $table.gender,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$KhatmaProfilesTableAnnotationComposer
+    extends Composer<_$KhatmaDatabase, $KhatmaProfilesTable> {
+  $$KhatmaProfilesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get uid =>
+      $composableBuilder(column: $table.uid, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<KhatmaGender, String> get gender =>
+      $composableBuilder(column: $table.gender, builder: (column) => column);
+}
+
+class $$KhatmaProfilesTableTableManager
+    extends
+        RootTableManager<
+          _$KhatmaDatabase,
+          $KhatmaProfilesTable,
+          KhatmaProfile,
+          $$KhatmaProfilesTableFilterComposer,
+          $$KhatmaProfilesTableOrderingComposer,
+          $$KhatmaProfilesTableAnnotationComposer,
+          $$KhatmaProfilesTableCreateCompanionBuilder,
+          $$KhatmaProfilesTableUpdateCompanionBuilder,
+          (
+            KhatmaProfile,
+            BaseReferences<
+              _$KhatmaDatabase,
+              $KhatmaProfilesTable,
+              KhatmaProfile
+            >,
+          ),
+          KhatmaProfile,
+          PrefetchHooks Function()
+        > {
+  $$KhatmaProfilesTableTableManager(
+    _$KhatmaDatabase db,
+    $KhatmaProfilesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$KhatmaProfilesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$KhatmaProfilesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$KhatmaProfilesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> uid = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<KhatmaGender> gender = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => KhatmaProfilesCompanion(
+                uid: uid,
+                name: name,
+                gender: gender,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String uid,
+                required String name,
+                required KhatmaGender gender,
+                Value<int> rowid = const Value.absent(),
+              }) => KhatmaProfilesCompanion.insert(
+                uid: uid,
+                name: name,
+                gender: gender,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$KhatmaProfilesTable, KhatmaProfile>(table),
+                  BaseReferences<
+                    _$KhatmaDatabase,
+                    $KhatmaProfilesTable,
+                    KhatmaProfile
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$KhatmaProfilesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$KhatmaDatabase,
+      $KhatmaProfilesTable,
+      KhatmaProfile,
+      $$KhatmaProfilesTableFilterComposer,
+      $$KhatmaProfilesTableOrderingComposer,
+      $$KhatmaProfilesTableAnnotationComposer,
+      $$KhatmaProfilesTableCreateCompanionBuilder,
+      $$KhatmaProfilesTableUpdateCompanionBuilder,
+      (
+        KhatmaProfile,
+        BaseReferences<_$KhatmaDatabase, $KhatmaProfilesTable, KhatmaProfile>,
+      ),
+      KhatmaProfile,
+      PrefetchHooks Function()
+    >;
+typedef $$HomeReadingsTableCreateCompanionBuilder =
+    HomeReadingsCompanion Function({
+      required String khatmaId,
+      required int cycle,
+      required String uid,
+      required int slot,
+      required int juz,
+      required DateTime doneAt,
+      Value<String?> note,
+      Value<String?> substituteFor,
+      required bool pendingSync,
+      Value<String?> syncError,
+      Value<int> rowid,
+    });
+typedef $$HomeReadingsTableUpdateCompanionBuilder =
+    HomeReadingsCompanion Function({
+      Value<String> khatmaId,
+      Value<int> cycle,
+      Value<String> uid,
+      Value<int> slot,
+      Value<int> juz,
+      Value<DateTime> doneAt,
+      Value<String?> note,
+      Value<String?> substituteFor,
+      Value<bool> pendingSync,
+      Value<String?> syncError,
+      Value<int> rowid,
+    });
+
+final class $$HomeReadingsTableReferences
+    extends BaseReferences<_$KhatmaDatabase, $HomeReadingsTable, HomeReading> {
+  $$HomeReadingsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $KhatmasTableTable _khatmaIdTable(_$KhatmaDatabase db) => db
+      .khatmasTable
+      .createAlias('home_readings__khatma_id__khatmas_table__id');
+
+  $$KhatmasTableTableProcessedTableManager get khatmaId {
+    final $_column = $_itemColumn<String>('khatma_id')!;
+
+    final manager = $$KhatmasTableTableTableManager(
+      $_db,
+      $_db.khatmasTable,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_khatmaIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$HomeReadingsTableFilterComposer
+    extends Composer<_$KhatmaDatabase, $HomeReadingsTable> {
+  $$HomeReadingsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get cycle => $composableBuilder(
+    column: $table.cycle,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get uid => $composableBuilder(
+    column: $table.uid,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get slot => $composableBuilder(
+    column: $table.slot,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get juz => $composableBuilder(
+    column: $table.juz,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get doneAt => $composableBuilder(
+    column: $table.doneAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get substituteFor => $composableBuilder(
+    column: $table.substituteFor,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get pendingSync => $composableBuilder(
+    column: $table.pendingSync,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get syncError => $composableBuilder(
+    column: $table.syncError,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$KhatmasTableTableFilterComposer get khatmaId {
+    final $$KhatmasTableTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.khatmaId,
+      referencedTable: $db.khatmasTable,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$KhatmasTableTableFilterComposer(
+            $db: $db,
+            $table: $db.khatmasTable,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$HomeReadingsTableOrderingComposer
+    extends Composer<_$KhatmaDatabase, $HomeReadingsTable> {
+  $$HomeReadingsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get cycle => $composableBuilder(
+    column: $table.cycle,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get uid => $composableBuilder(
+    column: $table.uid,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get slot => $composableBuilder(
+    column: $table.slot,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get juz => $composableBuilder(
+    column: $table.juz,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get doneAt => $composableBuilder(
+    column: $table.doneAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get substituteFor => $composableBuilder(
+    column: $table.substituteFor,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get pendingSync => $composableBuilder(
+    column: $table.pendingSync,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get syncError => $composableBuilder(
+    column: $table.syncError,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$KhatmasTableTableOrderingComposer get khatmaId {
+    final $$KhatmasTableTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.khatmaId,
+      referencedTable: $db.khatmasTable,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$KhatmasTableTableOrderingComposer(
+            $db: $db,
+            $table: $db.khatmasTable,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$HomeReadingsTableAnnotationComposer
+    extends Composer<_$KhatmaDatabase, $HomeReadingsTable> {
+  $$HomeReadingsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get cycle =>
+      $composableBuilder(column: $table.cycle, builder: (column) => column);
+
+  GeneratedColumn<String> get uid =>
+      $composableBuilder(column: $table.uid, builder: (column) => column);
+
+  GeneratedColumn<int> get slot =>
+      $composableBuilder(column: $table.slot, builder: (column) => column);
+
+  GeneratedColumn<int> get juz =>
+      $composableBuilder(column: $table.juz, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get doneAt =>
+      $composableBuilder(column: $table.doneAt, builder: (column) => column);
+
+  GeneratedColumn<String> get note =>
+      $composableBuilder(column: $table.note, builder: (column) => column);
+
+  GeneratedColumn<String> get substituteFor => $composableBuilder(
+    column: $table.substituteFor,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get pendingSync => $composableBuilder(
+    column: $table.pendingSync,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get syncError =>
+      $composableBuilder(column: $table.syncError, builder: (column) => column);
+
+  $$KhatmasTableTableAnnotationComposer get khatmaId {
+    final $$KhatmasTableTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.khatmaId,
+      referencedTable: $db.khatmasTable,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$KhatmasTableTableAnnotationComposer(
+            $db: $db,
+            $table: $db.khatmasTable,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$HomeReadingsTableTableManager
+    extends
+        RootTableManager<
+          _$KhatmaDatabase,
+          $HomeReadingsTable,
+          HomeReading,
+          $$HomeReadingsTableFilterComposer,
+          $$HomeReadingsTableOrderingComposer,
+          $$HomeReadingsTableAnnotationComposer,
+          $$HomeReadingsTableCreateCompanionBuilder,
+          $$HomeReadingsTableUpdateCompanionBuilder,
+          (HomeReading, $$HomeReadingsTableReferences),
+          HomeReading,
+          PrefetchHooks Function({bool khatmaId})
+        > {
+  $$HomeReadingsTableTableManager(_$KhatmaDatabase db, $HomeReadingsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$HomeReadingsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$HomeReadingsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$HomeReadingsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> khatmaId = const Value.absent(),
+                Value<int> cycle = const Value.absent(),
+                Value<String> uid = const Value.absent(),
+                Value<int> slot = const Value.absent(),
+                Value<int> juz = const Value.absent(),
+                Value<DateTime> doneAt = const Value.absent(),
+                Value<String?> note = const Value.absent(),
+                Value<String?> substituteFor = const Value.absent(),
+                Value<bool> pendingSync = const Value.absent(),
+                Value<String?> syncError = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => HomeReadingsCompanion(
+                khatmaId: khatmaId,
+                cycle: cycle,
+                uid: uid,
+                slot: slot,
+                juz: juz,
+                doneAt: doneAt,
+                note: note,
+                substituteFor: substituteFor,
+                pendingSync: pendingSync,
+                syncError: syncError,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String khatmaId,
+                required int cycle,
+                required String uid,
+                required int slot,
+                required int juz,
+                required DateTime doneAt,
+                Value<String?> note = const Value.absent(),
+                Value<String?> substituteFor = const Value.absent(),
+                required bool pendingSync,
+                Value<String?> syncError = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => HomeReadingsCompanion.insert(
+                khatmaId: khatmaId,
+                cycle: cycle,
+                uid: uid,
+                slot: slot,
+                juz: juz,
+                doneAt: doneAt,
+                note: note,
+                substituteFor: substituteFor,
+                pendingSync: pendingSync,
+                syncError: syncError,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$HomeReadingsTable, HomeReading>(table),
+                  $$HomeReadingsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({khatmaId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (khatmaId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.khatmaId,
+                        referencedTable: $$HomeReadingsTableReferences
+                            ._khatmaIdTable(db),
+                        referencedColumn: $$HomeReadingsTableReferences
+                            ._khatmaIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$HomeReadingsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$KhatmaDatabase,
+      $HomeReadingsTable,
+      HomeReading,
+      $$HomeReadingsTableFilterComposer,
+      $$HomeReadingsTableOrderingComposer,
+      $$HomeReadingsTableAnnotationComposer,
+      $$HomeReadingsTableCreateCompanionBuilder,
+      $$HomeReadingsTableUpdateCompanionBuilder,
+      (HomeReading, $$HomeReadingsTableReferences),
+      HomeReading,
+      PrefetchHooks Function({bool khatmaId})
+    >;
+
+class $KhatmaDatabaseManager {
+  final _$KhatmaDatabase _db;
+  $KhatmaDatabaseManager(this._db);
+  $$KhatmasTableTableTableManager get khatmasTable =>
+      $$KhatmasTableTableTableManager(_db, _db.khatmasTable);
+  $$KhatmaSlotsTableTableManager get khatmaSlots =>
+      $$KhatmaSlotsTableTableManager(_db, _db.khatmaSlots);
+  $$KhatmaMembersTableTableManager get khatmaMembers =>
+      $$KhatmaMembersTableTableManager(_db, _db.khatmaMembers);
+  $$KhatmaProfilesTableTableManager get khatmaProfiles =>
+      $$KhatmaProfilesTableTableManager(_db, _db.khatmaProfiles);
+  $$HomeReadingsTableTableManager get homeReadings =>
+      $$HomeReadingsTableTableManager(_db, _db.homeReadings);
+}
