@@ -15,6 +15,8 @@ import '../../features/khatma/data/khatma_remote_data_source.dart';
 import '../../features/khatma/data/khatma_repository_impl.dart';
 import '../../features/khatma/domain/khatma_repository.dart';
 import '../../features/khatma/domain/khatma_use_cases.dart';
+import '../../features/wird/data/drift_wird_repository.dart';
+import '../../features/wird/domain/wird_use_cases.dart';
 import '../auth/sign_in_for_khatma.dart';
 import '../utils/app_logger.dart';
 import 'prayer_dependencies.dart';
@@ -76,6 +78,16 @@ Future<void> configureDependencies() async {
   );
   services.registerLazySingleton(() => WatchHomeUseCase(services()));
   services.registerLazySingleton(() => MarkReadingUseCase(services()));
+  services.registerLazySingleton<WirdRepository>(
+    () => DriftWirdRepository(
+      services(),
+      () =>
+          Firebase.apps.isEmpty ? null : FirebaseAuth.instance.currentUser?.uid,
+    ),
+  );
+  services.registerLazySingleton(() => WatchWirdJournalUseCase(services()));
+  services.registerLazySingleton(() => SaveWirdNoteUseCase(services()));
+  services.registerLazySingleton(() => QueueWirdHelpUseCase(services()));
 }
 
 Future<void> _initializeFirebase() async {

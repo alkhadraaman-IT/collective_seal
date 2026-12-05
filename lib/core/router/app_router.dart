@@ -4,6 +4,7 @@ import '../../features/home/presentation/home_page.dart';
 import '../../features/home/presentation/widgets/home_navigation.dart';
 import '../../features/khatma/presentation/create_khatma_page.dart';
 import '../../features/prayer_reminder/presentation/prayer_reminder_page.dart';
+import '../../features/wird/presentation/wird_page.dart';
 import '../auth/sign_in_for_khatma.dart';
 import '../di/injection_container.dart';
 import '../widgets/khatma_sign_in_dialog.dart';
@@ -46,8 +47,15 @@ abstract final class AppRouter {
     }
   }
 
-  static void _openKhatmaDetails(BuildContext context, String _) =>
-      _unavailable(context);
+  static void _openKhatmaDetails(BuildContext context, String khatmaId) {
+    Navigator.push<void>(
+      context,
+      MaterialPageRoute(
+        settings: const RouteSettings(name: '/wird'),
+        builder: (_) => WirdPage(khatmaId: khatmaId),
+      ),
+    );
+  }
 
   static void _unavailable(BuildContext context) => ScaffoldMessenger.of(
     context,

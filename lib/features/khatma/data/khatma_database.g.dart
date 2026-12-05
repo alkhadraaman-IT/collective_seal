@@ -2249,6 +2249,420 @@ class HomeReadingsCompanion extends UpdateCompanion<HomeReading> {
   }
 }
 
+class $WirdJournalsTable extends WirdJournals
+    with TableInfo<$WirdJournalsTable, WirdJournal> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $WirdJournalsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _khatmaIdMeta = const VerificationMeta(
+    'khatmaId',
+  );
+  @override
+  late final GeneratedColumn<String> khatmaId = GeneratedColumn<String>(
+    'khatma_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _cycleMeta = const VerificationMeta('cycle');
+  @override
+  late final GeneratedColumn<int> cycle = GeneratedColumn<int>(
+    'cycle',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _uidMeta = const VerificationMeta('uid');
+  @override
+  late final GeneratedColumn<String> uid = GeneratedColumn<String>(
+    'uid',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _noteMeta = const VerificationMeta('note');
+  @override
+  late final GeneratedColumn<String> note = GeneratedColumn<String>(
+    'note',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _helpJuzMeta = const VerificationMeta(
+    'helpJuz',
+  );
+  @override
+  late final GeneratedColumn<int> helpJuz = GeneratedColumn<int>(
+    'help_juz',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _pendingSyncMeta = const VerificationMeta(
+    'pendingSync',
+  );
+  @override
+  late final GeneratedColumn<bool> pendingSync = GeneratedColumn<bool>(
+    'pending_sync',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("pending_sync" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    khatmaId,
+    cycle,
+    uid,
+    note,
+    helpJuz,
+    pendingSync,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'wird_journals';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<WirdJournal> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('khatma_id')) {
+      context.handle(
+        _khatmaIdMeta,
+        khatmaId.isAcceptableOrUnknown(data['khatma_id']!, _khatmaIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_khatmaIdMeta);
+    }
+    if (data.containsKey('cycle')) {
+      context.handle(
+        _cycleMeta,
+        cycle.isAcceptableOrUnknown(data['cycle']!, _cycleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_cycleMeta);
+    }
+    if (data.containsKey('uid')) {
+      context.handle(
+        _uidMeta,
+        uid.isAcceptableOrUnknown(data['uid']!, _uidMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_uidMeta);
+    }
+    if (data.containsKey('note')) {
+      context.handle(
+        _noteMeta,
+        note.isAcceptableOrUnknown(data['note']!, _noteMeta),
+      );
+    }
+    if (data.containsKey('help_juz')) {
+      context.handle(
+        _helpJuzMeta,
+        helpJuz.isAcceptableOrUnknown(data['help_juz']!, _helpJuzMeta),
+      );
+    }
+    if (data.containsKey('pending_sync')) {
+      context.handle(
+        _pendingSyncMeta,
+        pendingSync.isAcceptableOrUnknown(
+          data['pending_sync']!,
+          _pendingSyncMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {khatmaId, cycle, uid};
+  @override
+  WirdJournal map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return WirdJournal(
+      khatmaId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}khatma_id'],
+      )!,
+      cycle: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}cycle'],
+      )!,
+      uid: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}uid'],
+      )!,
+      note: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}note'],
+      )!,
+      helpJuz: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}help_juz'],
+      ),
+      pendingSync: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}pending_sync'],
+      )!,
+    );
+  }
+
+  @override
+  $WirdJournalsTable createAlias(String alias) {
+    return $WirdJournalsTable(attachedDatabase, alias);
+  }
+}
+
+class WirdJournal extends DataClass implements Insertable<WirdJournal> {
+  final String khatmaId;
+  final int cycle;
+  final String uid;
+  final String note;
+  final int? helpJuz;
+  final bool pendingSync;
+  const WirdJournal({
+    required this.khatmaId,
+    required this.cycle,
+    required this.uid,
+    required this.note,
+    this.helpJuz,
+    required this.pendingSync,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['khatma_id'] = Variable<String>(khatmaId);
+    map['cycle'] = Variable<int>(cycle);
+    map['uid'] = Variable<String>(uid);
+    map['note'] = Variable<String>(note);
+    if (!nullToAbsent || helpJuz != null) {
+      map['help_juz'] = Variable<int>(helpJuz);
+    }
+    map['pending_sync'] = Variable<bool>(pendingSync);
+    return map;
+  }
+
+  WirdJournalsCompanion toCompanion(bool nullToAbsent) {
+    return WirdJournalsCompanion(
+      khatmaId: Value(khatmaId),
+      cycle: Value(cycle),
+      uid: Value(uid),
+      note: Value(note),
+      helpJuz: helpJuz == null && nullToAbsent
+          ? const Value.absent()
+          : Value(helpJuz),
+      pendingSync: Value(pendingSync),
+    );
+  }
+
+  factory WirdJournal.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return WirdJournal(
+      khatmaId: serializer.fromJson<String>(json['khatmaId']),
+      cycle: serializer.fromJson<int>(json['cycle']),
+      uid: serializer.fromJson<String>(json['uid']),
+      note: serializer.fromJson<String>(json['note']),
+      helpJuz: serializer.fromJson<int?>(json['helpJuz']),
+      pendingSync: serializer.fromJson<bool>(json['pendingSync']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'khatmaId': serializer.toJson<String>(khatmaId),
+      'cycle': serializer.toJson<int>(cycle),
+      'uid': serializer.toJson<String>(uid),
+      'note': serializer.toJson<String>(note),
+      'helpJuz': serializer.toJson<int?>(helpJuz),
+      'pendingSync': serializer.toJson<bool>(pendingSync),
+    };
+  }
+
+  WirdJournal copyWith({
+    String? khatmaId,
+    int? cycle,
+    String? uid,
+    String? note,
+    Value<int?> helpJuz = const Value.absent(),
+    bool? pendingSync,
+  }) => WirdJournal(
+    khatmaId: khatmaId ?? this.khatmaId,
+    cycle: cycle ?? this.cycle,
+    uid: uid ?? this.uid,
+    note: note ?? this.note,
+    helpJuz: helpJuz.present ? helpJuz.value : this.helpJuz,
+    pendingSync: pendingSync ?? this.pendingSync,
+  );
+  WirdJournal copyWithCompanion(WirdJournalsCompanion data) {
+    return WirdJournal(
+      khatmaId: data.khatmaId.present ? data.khatmaId.value : this.khatmaId,
+      cycle: data.cycle.present ? data.cycle.value : this.cycle,
+      uid: data.uid.present ? data.uid.value : this.uid,
+      note: data.note.present ? data.note.value : this.note,
+      helpJuz: data.helpJuz.present ? data.helpJuz.value : this.helpJuz,
+      pendingSync: data.pendingSync.present
+          ? data.pendingSync.value
+          : this.pendingSync,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WirdJournal(')
+          ..write('khatmaId: $khatmaId, ')
+          ..write('cycle: $cycle, ')
+          ..write('uid: $uid, ')
+          ..write('note: $note, ')
+          ..write('helpJuz: $helpJuz, ')
+          ..write('pendingSync: $pendingSync')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(khatmaId, cycle, uid, note, helpJuz, pendingSync);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is WirdJournal &&
+          other.khatmaId == this.khatmaId &&
+          other.cycle == this.cycle &&
+          other.uid == this.uid &&
+          other.note == this.note &&
+          other.helpJuz == this.helpJuz &&
+          other.pendingSync == this.pendingSync);
+}
+
+class WirdJournalsCompanion extends UpdateCompanion<WirdJournal> {
+  final Value<String> khatmaId;
+  final Value<int> cycle;
+  final Value<String> uid;
+  final Value<String> note;
+  final Value<int?> helpJuz;
+  final Value<bool> pendingSync;
+  final Value<int> rowid;
+  const WirdJournalsCompanion({
+    this.khatmaId = const Value.absent(),
+    this.cycle = const Value.absent(),
+    this.uid = const Value.absent(),
+    this.note = const Value.absent(),
+    this.helpJuz = const Value.absent(),
+    this.pendingSync = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  WirdJournalsCompanion.insert({
+    required String khatmaId,
+    required int cycle,
+    required String uid,
+    this.note = const Value.absent(),
+    this.helpJuz = const Value.absent(),
+    this.pendingSync = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : khatmaId = Value(khatmaId),
+       cycle = Value(cycle),
+       uid = Value(uid);
+  static Insertable<WirdJournal> custom({
+    Expression<String>? khatmaId,
+    Expression<int>? cycle,
+    Expression<String>? uid,
+    Expression<String>? note,
+    Expression<int>? helpJuz,
+    Expression<bool>? pendingSync,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (khatmaId != null) 'khatma_id': khatmaId,
+      if (cycle != null) 'cycle': cycle,
+      if (uid != null) 'uid': uid,
+      if (note != null) 'note': note,
+      if (helpJuz != null) 'help_juz': helpJuz,
+      if (pendingSync != null) 'pending_sync': pendingSync,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  WirdJournalsCompanion copyWith({
+    Value<String>? khatmaId,
+    Value<int>? cycle,
+    Value<String>? uid,
+    Value<String>? note,
+    Value<int?>? helpJuz,
+    Value<bool>? pendingSync,
+    Value<int>? rowid,
+  }) {
+    return WirdJournalsCompanion(
+      khatmaId: khatmaId ?? this.khatmaId,
+      cycle: cycle ?? this.cycle,
+      uid: uid ?? this.uid,
+      note: note ?? this.note,
+      helpJuz: helpJuz ?? this.helpJuz,
+      pendingSync: pendingSync ?? this.pendingSync,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (khatmaId.present) {
+      map['khatma_id'] = Variable<String>(khatmaId.value);
+    }
+    if (cycle.present) {
+      map['cycle'] = Variable<int>(cycle.value);
+    }
+    if (uid.present) {
+      map['uid'] = Variable<String>(uid.value);
+    }
+    if (note.present) {
+      map['note'] = Variable<String>(note.value);
+    }
+    if (helpJuz.present) {
+      map['help_juz'] = Variable<int>(helpJuz.value);
+    }
+    if (pendingSync.present) {
+      map['pending_sync'] = Variable<bool>(pendingSync.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WirdJournalsCompanion(')
+          ..write('khatmaId: $khatmaId, ')
+          ..write('cycle: $cycle, ')
+          ..write('uid: $uid, ')
+          ..write('note: $note, ')
+          ..write('helpJuz: $helpJuz, ')
+          ..write('pendingSync: $pendingSync, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$KhatmaDatabase extends GeneratedDatabase {
   _$KhatmaDatabase(QueryExecutor e) : super(e);
   $KhatmaDatabaseManager get managers => $KhatmaDatabaseManager(this);
@@ -2257,6 +2671,7 @@ abstract class _$KhatmaDatabase extends GeneratedDatabase {
   late final $KhatmaMembersTable khatmaMembers = $KhatmaMembersTable(this);
   late final $KhatmaProfilesTable khatmaProfiles = $KhatmaProfilesTable(this);
   late final $HomeReadingsTable homeReadings = $HomeReadingsTable(this);
+  late final $WirdJournalsTable wirdJournals = $WirdJournalsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -2267,6 +2682,7 @@ abstract class _$KhatmaDatabase extends GeneratedDatabase {
     khatmaMembers,
     khatmaProfiles,
     homeReadings,
+    wirdJournals,
   ];
 }
 
@@ -4101,6 +4517,236 @@ typedef $$HomeReadingsTableProcessedTableManager =
       HomeReading,
       PrefetchHooks Function({bool khatmaId})
     >;
+typedef $$WirdJournalsTableCreateCompanionBuilder =
+    WirdJournalsCompanion Function({
+      required String khatmaId,
+      required int cycle,
+      required String uid,
+      Value<String> note,
+      Value<int?> helpJuz,
+      Value<bool> pendingSync,
+      Value<int> rowid,
+    });
+typedef $$WirdJournalsTableUpdateCompanionBuilder =
+    WirdJournalsCompanion Function({
+      Value<String> khatmaId,
+      Value<int> cycle,
+      Value<String> uid,
+      Value<String> note,
+      Value<int?> helpJuz,
+      Value<bool> pendingSync,
+      Value<int> rowid,
+    });
+
+class $$WirdJournalsTableFilterComposer
+    extends Composer<_$KhatmaDatabase, $WirdJournalsTable> {
+  $$WirdJournalsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get khatmaId => $composableBuilder(
+    column: $table.khatmaId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get cycle => $composableBuilder(
+    column: $table.cycle,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get uid => $composableBuilder(
+    column: $table.uid,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get helpJuz => $composableBuilder(
+    column: $table.helpJuz,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get pendingSync => $composableBuilder(
+    column: $table.pendingSync,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$WirdJournalsTableOrderingComposer
+    extends Composer<_$KhatmaDatabase, $WirdJournalsTable> {
+  $$WirdJournalsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get khatmaId => $composableBuilder(
+    column: $table.khatmaId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get cycle => $composableBuilder(
+    column: $table.cycle,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get uid => $composableBuilder(
+    column: $table.uid,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get helpJuz => $composableBuilder(
+    column: $table.helpJuz,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get pendingSync => $composableBuilder(
+    column: $table.pendingSync,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$WirdJournalsTableAnnotationComposer
+    extends Composer<_$KhatmaDatabase, $WirdJournalsTable> {
+  $$WirdJournalsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get khatmaId =>
+      $composableBuilder(column: $table.khatmaId, builder: (column) => column);
+
+  GeneratedColumn<int> get cycle =>
+      $composableBuilder(column: $table.cycle, builder: (column) => column);
+
+  GeneratedColumn<String> get uid =>
+      $composableBuilder(column: $table.uid, builder: (column) => column);
+
+  GeneratedColumn<String> get note =>
+      $composableBuilder(column: $table.note, builder: (column) => column);
+
+  GeneratedColumn<int> get helpJuz =>
+      $composableBuilder(column: $table.helpJuz, builder: (column) => column);
+
+  GeneratedColumn<bool> get pendingSync => $composableBuilder(
+    column: $table.pendingSync,
+    builder: (column) => column,
+  );
+}
+
+class $$WirdJournalsTableTableManager
+    extends
+        RootTableManager<
+          _$KhatmaDatabase,
+          $WirdJournalsTable,
+          WirdJournal,
+          $$WirdJournalsTableFilterComposer,
+          $$WirdJournalsTableOrderingComposer,
+          $$WirdJournalsTableAnnotationComposer,
+          $$WirdJournalsTableCreateCompanionBuilder,
+          $$WirdJournalsTableUpdateCompanionBuilder,
+          (
+            WirdJournal,
+            BaseReferences<_$KhatmaDatabase, $WirdJournalsTable, WirdJournal>,
+          ),
+          WirdJournal,
+          PrefetchHooks Function()
+        > {
+  $$WirdJournalsTableTableManager(_$KhatmaDatabase db, $WirdJournalsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$WirdJournalsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$WirdJournalsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$WirdJournalsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> khatmaId = const Value.absent(),
+                Value<int> cycle = const Value.absent(),
+                Value<String> uid = const Value.absent(),
+                Value<String> note = const Value.absent(),
+                Value<int?> helpJuz = const Value.absent(),
+                Value<bool> pendingSync = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => WirdJournalsCompanion(
+                khatmaId: khatmaId,
+                cycle: cycle,
+                uid: uid,
+                note: note,
+                helpJuz: helpJuz,
+                pendingSync: pendingSync,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String khatmaId,
+                required int cycle,
+                required String uid,
+                Value<String> note = const Value.absent(),
+                Value<int?> helpJuz = const Value.absent(),
+                Value<bool> pendingSync = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => WirdJournalsCompanion.insert(
+                khatmaId: khatmaId,
+                cycle: cycle,
+                uid: uid,
+                note: note,
+                helpJuz: helpJuz,
+                pendingSync: pendingSync,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$WirdJournalsTable, WirdJournal>(table),
+                  BaseReferences<
+                    _$KhatmaDatabase,
+                    $WirdJournalsTable,
+                    WirdJournal
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$WirdJournalsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$KhatmaDatabase,
+      $WirdJournalsTable,
+      WirdJournal,
+      $$WirdJournalsTableFilterComposer,
+      $$WirdJournalsTableOrderingComposer,
+      $$WirdJournalsTableAnnotationComposer,
+      $$WirdJournalsTableCreateCompanionBuilder,
+      $$WirdJournalsTableUpdateCompanionBuilder,
+      (
+        WirdJournal,
+        BaseReferences<_$KhatmaDatabase, $WirdJournalsTable, WirdJournal>,
+      ),
+      WirdJournal,
+      PrefetchHooks Function()
+    >;
 
 class $KhatmaDatabaseManager {
   final _$KhatmaDatabase _db;
@@ -4115,4 +4761,6 @@ class $KhatmaDatabaseManager {
       $$KhatmaProfilesTableTableManager(_db, _db.khatmaProfiles);
   $$HomeReadingsTableTableManager get homeReadings =>
       $$HomeReadingsTableTableManager(_db, _db.homeReadings);
+  $$WirdJournalsTableTableManager get wirdJournals =>
+      $$WirdJournalsTableTableManager(_db, _db.wirdJournals);
 }
