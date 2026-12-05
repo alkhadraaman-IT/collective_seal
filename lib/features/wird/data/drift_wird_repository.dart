@@ -58,7 +58,7 @@ class DriftWirdRepository implements WirdRepository {
     Value<String> note = const Value.absent(),
     Value<int?> helpJuz = const Value.absent(),
     Value<bool> pendingSync = const Value.absent(),
-  }) async {
+  }) => db.transaction(() async {
     if (currentUid() != key.uid) return left(_accountChanged);
     try {
       await db
@@ -77,5 +77,5 @@ class DriftWirdRepository implements WirdRepository {
     } on Exception {
       return left(_writeError);
     }
-  }
+  });
 }

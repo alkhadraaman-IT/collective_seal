@@ -21,6 +21,8 @@ class HomeRepositoryImpl implements HomeRepository {
   final DateTime Function() _clock;
   final HomeSync? _sync;
 
+  Future<void> syncPending(String uid) async => _sync?.submit(uid);
+
   @override
   Stream<Either<Failure, HomeState>> watch() {
     final remote = _remote;

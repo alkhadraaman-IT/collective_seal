@@ -20,9 +20,18 @@ enum HomeDestination {
 }
 
 class HomeHeader extends StatelessWidget {
-  const HomeHeader({super.key, required this.onOpen});
+  const HomeHeader({
+    super.key,
+    required this.onOpen,
+    this.title = 'ختماتي',
+    this.menuIcon,
+    this.notificationIcon,
+  });
 
   final ValueChanged<HomeDestination> onOpen;
+  final String title;
+  final Widget? menuIcon;
+  final Widget? notificationIcon;
 
   @override
   Widget build(BuildContext context) {
@@ -39,17 +48,17 @@ class HomeHeader extends StatelessWidget {
               _button(
                 context,
                 'القائمة',
-                'menu',
+                menuIcon ?? const HomeIcon('menu', 24),
                 () => Scaffold.of(context).openDrawer(),
               ),
               Text(
-                'ختماتي',
+                title,
                 style: homeText(18, 28, colors.surface, strong: true),
               ),
               _button(
                 context,
                 'الإشعارات',
-                'bell',
+                notificationIcon ?? const HomeIcon('bell', 24),
                 () => onOpen(HomeDestination.notifications),
               ),
             ],
@@ -62,7 +71,7 @@ class HomeHeader extends StatelessWidget {
   Widget _button(
     BuildContext context,
     String label,
-    String icon,
+    Widget icon,
     VoidCallback onTap,
   ) => SizedBox(
     width: 40.r,
@@ -71,15 +80,22 @@ class HomeHeader extends StatelessWidget {
       padding: EdgeInsets.zero,
       tooltip: label,
       onPressed: onTap,
-      icon: HomeIcon(icon, 24),
+      icon: icon,
     ),
   );
 }
 
 class HomeBottomBar extends StatelessWidget {
-  const HomeBottomBar({super.key, required this.onOpen});
+  const HomeBottomBar({
+    super.key,
+    required this.onOpen,
+    this.selected = HomeDestination.home,
+    this.iconFor,
+  });
 
   final ValueChanged<HomeDestination> onOpen;
+  final HomeDestination selected;
+  final Widget Function(HomeDestination)? iconFor;
 
   @override
   Widget build(BuildContext context) {
@@ -108,20 +124,21 @@ class HomeBottomBar extends StatelessWidget {
               ])
                 Expanded(
                   child: Semantics(
-                    selected: destination == HomeDestination.home,
+                    selected: destination == selected,
                     child: InkWell(
                       onTap: () => onOpen(destination),
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         spacing: 4.h,
                         children: [
-                          HomeIcon(destination.icon, 24),
+                          iconFor?.call(destination) ??
+                              HomeIcon(destination.icon, 24),
                           Text(
                             destination.label,
                             style: homeText(
                               12,
                               16,
-                              destination == HomeDestination.home
+                              destination == selected
                                   ? colors.primary
                                   : colors.muted,
                               strong: true,

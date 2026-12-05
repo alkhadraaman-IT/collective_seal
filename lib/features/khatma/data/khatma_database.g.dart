@@ -2663,6 +2663,215 @@ class WirdJournalsCompanion extends UpdateCompanion<WirdJournal> {
   }
 }
 
+class $AccountProfilesTable extends AccountProfiles
+    with TableInfo<$AccountProfilesTable, AccountProfileData> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $AccountProfilesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _uidMeta = const VerificationMeta('uid');
+  @override
+  late final GeneratedColumn<String> uid = GeneratedColumn<String>(
+    'uid',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [uid, name];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'account_profiles';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<AccountProfileData> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('uid')) {
+      context.handle(
+        _uidMeta,
+        uid.isAcceptableOrUnknown(data['uid']!, _uidMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_uidMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {uid};
+  @override
+  AccountProfileData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return AccountProfileData(
+      uid: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}uid'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+    );
+  }
+
+  @override
+  $AccountProfilesTable createAlias(String alias) {
+    return $AccountProfilesTable(attachedDatabase, alias);
+  }
+}
+
+class AccountProfileData extends DataClass
+    implements Insertable<AccountProfileData> {
+  final String uid;
+  final String name;
+  const AccountProfileData({required this.uid, required this.name});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['uid'] = Variable<String>(uid);
+    map['name'] = Variable<String>(name);
+    return map;
+  }
+
+  AccountProfilesCompanion toCompanion(bool nullToAbsent) {
+    return AccountProfilesCompanion(uid: Value(uid), name: Value(name));
+  }
+
+  factory AccountProfileData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return AccountProfileData(
+      uid: serializer.fromJson<String>(json['uid']),
+      name: serializer.fromJson<String>(json['name']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'uid': serializer.toJson<String>(uid),
+      'name': serializer.toJson<String>(name),
+    };
+  }
+
+  AccountProfileData copyWith({String? uid, String? name}) =>
+      AccountProfileData(uid: uid ?? this.uid, name: name ?? this.name);
+  AccountProfileData copyWithCompanion(AccountProfilesCompanion data) {
+    return AccountProfileData(
+      uid: data.uid.present ? data.uid.value : this.uid,
+      name: data.name.present ? data.name.value : this.name,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AccountProfileData(')
+          ..write('uid: $uid, ')
+          ..write('name: $name')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(uid, name);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is AccountProfileData &&
+          other.uid == this.uid &&
+          other.name == this.name);
+}
+
+class AccountProfilesCompanion extends UpdateCompanion<AccountProfileData> {
+  final Value<String> uid;
+  final Value<String> name;
+  final Value<int> rowid;
+  const AccountProfilesCompanion({
+    this.uid = const Value.absent(),
+    this.name = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  AccountProfilesCompanion.insert({
+    required String uid,
+    required String name,
+    this.rowid = const Value.absent(),
+  }) : uid = Value(uid),
+       name = Value(name);
+  static Insertable<AccountProfileData> custom({
+    Expression<String>? uid,
+    Expression<String>? name,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (uid != null) 'uid': uid,
+      if (name != null) 'name': name,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  AccountProfilesCompanion copyWith({
+    Value<String>? uid,
+    Value<String>? name,
+    Value<int>? rowid,
+  }) {
+    return AccountProfilesCompanion(
+      uid: uid ?? this.uid,
+      name: name ?? this.name,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (uid.present) {
+      map['uid'] = Variable<String>(uid.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AccountProfilesCompanion(')
+          ..write('uid: $uid, ')
+          ..write('name: $name, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$KhatmaDatabase extends GeneratedDatabase {
   _$KhatmaDatabase(QueryExecutor e) : super(e);
   $KhatmaDatabaseManager get managers => $KhatmaDatabaseManager(this);
@@ -2672,6 +2881,9 @@ abstract class _$KhatmaDatabase extends GeneratedDatabase {
   late final $KhatmaProfilesTable khatmaProfiles = $KhatmaProfilesTable(this);
   late final $HomeReadingsTable homeReadings = $HomeReadingsTable(this);
   late final $WirdJournalsTable wirdJournals = $WirdJournalsTable(this);
+  late final $AccountProfilesTable accountProfiles = $AccountProfilesTable(
+    this,
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -2683,6 +2895,7 @@ abstract class _$KhatmaDatabase extends GeneratedDatabase {
     khatmaProfiles,
     homeReadings,
     wirdJournals,
+    accountProfiles,
   ];
 }
 
@@ -4747,6 +4960,163 @@ typedef $$WirdJournalsTableProcessedTableManager =
       WirdJournal,
       PrefetchHooks Function()
     >;
+typedef $$AccountProfilesTableCreateCompanionBuilder =
+    AccountProfilesCompanion Function({
+      required String uid,
+      required String name,
+      Value<int> rowid,
+    });
+typedef $$AccountProfilesTableUpdateCompanionBuilder =
+    AccountProfilesCompanion Function({
+      Value<String> uid,
+      Value<String> name,
+      Value<int> rowid,
+    });
+
+class $$AccountProfilesTableFilterComposer
+    extends Composer<_$KhatmaDatabase, $AccountProfilesTable> {
+  $$AccountProfilesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get uid => $composableBuilder(
+    column: $table.uid,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$AccountProfilesTableOrderingComposer
+    extends Composer<_$KhatmaDatabase, $AccountProfilesTable> {
+  $$AccountProfilesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get uid => $composableBuilder(
+    column: $table.uid,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$AccountProfilesTableAnnotationComposer
+    extends Composer<_$KhatmaDatabase, $AccountProfilesTable> {
+  $$AccountProfilesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get uid =>
+      $composableBuilder(column: $table.uid, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+}
+
+class $$AccountProfilesTableTableManager
+    extends
+        RootTableManager<
+          _$KhatmaDatabase,
+          $AccountProfilesTable,
+          AccountProfileData,
+          $$AccountProfilesTableFilterComposer,
+          $$AccountProfilesTableOrderingComposer,
+          $$AccountProfilesTableAnnotationComposer,
+          $$AccountProfilesTableCreateCompanionBuilder,
+          $$AccountProfilesTableUpdateCompanionBuilder,
+          (
+            AccountProfileData,
+            BaseReferences<
+              _$KhatmaDatabase,
+              $AccountProfilesTable,
+              AccountProfileData
+            >,
+          ),
+          AccountProfileData,
+          PrefetchHooks Function()
+        > {
+  $$AccountProfilesTableTableManager(
+    _$KhatmaDatabase db,
+    $AccountProfilesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$AccountProfilesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$AccountProfilesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$AccountProfilesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<String> uid = const Value.absent(),
+            Value<String> name = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) => AccountProfilesCompanion(uid: uid, name: name, rowid: rowid),
+          createCompanionCallback:
+              ({
+                required String uid,
+                required String name,
+                Value<int> rowid = const Value.absent(),
+              }) => AccountProfilesCompanion.insert(
+                uid: uid,
+                name: name,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$AccountProfilesTable, AccountProfileData>(table),
+                  BaseReferences<
+                    _$KhatmaDatabase,
+                    $AccountProfilesTable,
+                    AccountProfileData
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$AccountProfilesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$KhatmaDatabase,
+      $AccountProfilesTable,
+      AccountProfileData,
+      $$AccountProfilesTableFilterComposer,
+      $$AccountProfilesTableOrderingComposer,
+      $$AccountProfilesTableAnnotationComposer,
+      $$AccountProfilesTableCreateCompanionBuilder,
+      $$AccountProfilesTableUpdateCompanionBuilder,
+      (
+        AccountProfileData,
+        BaseReferences<
+          _$KhatmaDatabase,
+          $AccountProfilesTable,
+          AccountProfileData
+        >,
+      ),
+      AccountProfileData,
+      PrefetchHooks Function()
+    >;
 
 class $KhatmaDatabaseManager {
   final _$KhatmaDatabase _db;
@@ -4763,4 +5133,6 @@ class $KhatmaDatabaseManager {
       $$HomeReadingsTableTableManager(_db, _db.homeReadings);
   $$WirdJournalsTableTableManager get wirdJournals =>
       $$WirdJournalsTableTableManager(_db, _db.wirdJournals);
+  $$AccountProfilesTableTableManager get accountProfiles =>
+      $$AccountProfilesTableTableManager(_db, _db.accountProfiles);
 }

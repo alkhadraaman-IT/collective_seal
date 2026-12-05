@@ -14,6 +14,7 @@ class AppColors extends ThemeExtension<AppColors> {
   Color get control => const Color(0xFFEDF2F7);
   Color get selected => const Color(0xFFE7F2FF);
   Color get shadow => primary.withValues(alpha: .08);
+  Color get accountSignOut => const Color(0xFFB23A48);
   Color get readingDone => const Color(0xFF4A7C59);
   Color get readingDoneSurface => const Color(0xFFEDF5EF);
   Color get readingDoneInk => const Color(0xFF284B33);

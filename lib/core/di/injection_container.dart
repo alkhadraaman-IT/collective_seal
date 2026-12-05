@@ -4,6 +4,10 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:get_it/get_it.dart';
 
+import '../../features/account/data/account_local_data_source.dart';
+import '../../features/account/data/account_remote_data_source.dart';
+import '../../features/account/data/account_repository_impl.dart';
+import '../../features/account/domain/account_use_cases.dart';
 import '../../features/home/data/firestore_home_data_source.dart';
 import '../../features/home/data/home_local_data_source.dart';
 import '../../features/home/data/home_remote_data_source.dart';
@@ -68,13 +72,16 @@ Future<void> configureDependencies() async {
       () => FirestoreHomeDataSource(FirebaseFirestore.instance, services()),
     );
   }
-  services.registerLazySingleton<HomeRepository>(
+  services.registerLazySingleton<HomeRepositoryImpl>(
     () => HomeRepositoryImpl(
       services(),
       services.isRegistered<HomeRemoteDataSource>()
           ? services<HomeRemoteDataSource>()
           : null,
     ),
+  );
+  services.registerLazySingleton<HomeRepository>(
+    () => services<HomeRepositoryImpl>(),
   );
   services.registerLazySingleton(() => WatchHomeUseCase(services()));
   services.registerLazySingleton(() => MarkReadingUseCase(services()));
@@ -88,6 +95,28 @@ Future<void> configureDependencies() async {
   services.registerLazySingleton(() => WatchWirdJournalUseCase(services()));
   services.registerLazySingleton(() => SaveWirdNoteUseCase(services()));
   services.registerLazySingleton(() => QueueWirdHelpUseCase(services()));
+  services.registerLazySingleton(() => AccountLocalDataSource(services()));
+  if (Firebase.apps.isNotEmpty) {
+    services.registerLazySingleton<AccountRemoteDataSource>(
+      () => FirebaseAccountDataSource(
+        FirebaseAuth.instance,
+        FirebaseFirestore.instance,
+      ),
+    );
+  }
+  services.registerLazySingleton<AccountRepository>(
+    () => AccountRepositoryImpl(
+      services(),
+      services.isRegistered<AccountRemoteDataSource>() ? services() : null,
+      (uid) async {
+        await repository.syncPending();
+        await services<HomeRepositoryImpl>().syncPending(uid);
+      },
+    ),
+  );
+  services.registerLazySingleton(() => WatchAccountUseCase(services()));
+  services.registerLazySingleton(() => SignOutAccountUseCase(services()));
+  services.registerLazySingleton(() => RetryAccountSyncUseCase(services()));
 }
 
 Future<void> _initializeFirebase() async {

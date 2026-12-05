@@ -45,7 +45,10 @@ class KhatmaRepositoryImpl implements KhatmaRepository {
 
   Future<void> _warmProfile(KhatmaRemoteDataSource remote, String uid) async {
     try {
-      await _local.cacheProfile(await remote.profile(uid, cached: false));
+      await _local.cacheProfile(
+        await remote.profile(uid, cached: false),
+        isCurrent: () => remote.uid == uid,
+      );
     } on Exception {
       AppLogger.log('KhatmaRepositoryImpl: profile refresh deferred');
     }
@@ -69,7 +72,7 @@ class KhatmaRepositoryImpl implements KhatmaRepository {
         throw const Failure('اتصل بالإنترنت لتحميل بيانات حسابك لأول مرة.');
       }
     }
-    await _local.cacheProfile(profile);
+    await _local.cacheProfile(profile, isCurrent: () => remote.uid == uid);
     return profile;
   }
 
@@ -99,7 +102,7 @@ class KhatmaRepositoryImpl implements KhatmaRepository {
             .substring(0, 12)
             .toUpperCase(),
       );
-      await _local.create(khatma, creator);
+      await _local.create(khatma, creator, isCurrent: () => remote.uid == uid);
       unawaited(syncPending());
       return right(khatma);
     } on Failure catch (failure) {
