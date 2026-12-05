@@ -1,0 +1,175 @@
+import 'dart:async';
+
+import 'package:collective_seal/features/home/data/home_local_data_source.dart';
+import 'package:collective_seal/features/home/data/home_remote_data_source.dart';
+import 'package:collective_seal/features/home/data/home_repository_impl.dart';
+import 'package:collective_seal/features/home/domain/home_state.dart';
+import 'package:collective_seal/features/home/domain/home_use_cases.dart';
+import 'package:collective_seal/features/home/presentation/home_notifier.dart';
+import 'package:collective_seal/features/khatma/data/khatma_database.dart';
+import 'package:collective_seal/features/khatma/data/khatma_model.dart';
+import 'package:collective_seal/features/khatma/domain/khatma.dart';
+import 'package:drift/native.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+class _Remote implements HomeRemoteDataSource {
+  _Remote(this.group, this.member);
+
+  final KhatmaModel group;
+  final KhatmaMember member;
+  bool online = false;
+  final synced = <int, HomeReading>{};
+
+  @override
+  String get uid => member.uid;
+
+  @override
+  Stream<String?> get accountChanges => Stream.value(uid);
+
+  void _requireOnline() {
+    if (!online) {
+      throw FirebaseException(plugin: 'cloud_firestore', code: 'unavailable');
+    }
+  }
+
+  @override
+  Future<List<HomeRemoteGroup>> fetch(String uid, DateTime now) async {
+    _requireOnline();
+    return [
+      (
+        khatma: group,
+        member: member,
+        cycle: 2,
+        readings: synced.values.toList(),
+      ),
+    ];
+  }
+
+  @override
+  Future<void> syncReading(HomeReading reading) async {
+    _requireOnline();
+    synced.putIfAbsent(reading.cycle, () => reading);
+  }
+}
+
+Future<HomeState> _when(
+  ProviderContainer provider,
+  bool Function(HomeState) predicate,
+) async {
+  final result = Completer<HomeState>();
+  final listener = provider.listen(homeProvider, (_, next) {
+    final state = next.value;
+    if (!result.isCompleted && state != null && predicate(state)) {
+      result.complete(state);
+    }
+  }, fireImmediately: true);
+  try {
+    return await result.future.timeout(const Duration(seconds: 5));
+  } finally {
+    listener.close();
+  }
+}
+
+void main() {
+  test(
+    'notifier queues once offline, updates progress and syncs after reopening',
+    () async {
+      final start = DateTime.utc(2026, 12, 4);
+      final group = KhatmaModel(
+        id: 'group',
+        name: 'ختمة الأصدقاء',
+        type: KhatmaType.weekly,
+        gender: KhatmaGender.female,
+        adminId: 'member',
+        startDate: start,
+        joinCode: 'code',
+        sync: KhatmaSync.synced,
+      );
+      const member = KhatmaMember(
+        khatmaId: 'group',
+        uid: 'member',
+        slot: 29,
+        displayName: 'نور',
+        role: 'member',
+        standby: false,
+      );
+      final db = KhatmaDatabase(NativeDatabase.memory());
+      addTearDown(db.close);
+      await db.into(db.khatmasTable).insert(group.toDrift());
+      await db.into(db.khatmaMembers).insert(member);
+      await db
+          .into(db.homeReadings)
+          .insert(
+            HomeReading(
+              khatmaId: 'group',
+              cycle: 2,
+              uid: 'peer',
+              slot: 2,
+              juz: 4,
+              doneAt: start.add(const Duration(days: 7)),
+              pendingSync: false,
+            ),
+          );
+
+      final remote = _Remote(group, member);
+      final repository = HomeRepositoryImpl(
+        HomeLocalDataSource(db),
+        remote,
+        clock: () => start.add(const Duration(days: 8)),
+      );
+      final provider = ProviderContainer(
+        overrides: [
+          watchHomeUseCaseProvider.overrideWithValue(
+            WatchHomeUseCase(repository),
+          ),
+          markReadingUseCaseProvider.overrideWithValue(
+            MarkReadingUseCase(repository),
+          ),
+        ],
+      );
+      addTearDown(provider.dispose);
+      final subscription = provider.listen(homeProvider, (_, _) {});
+      addTearDown(subscription.close);
+
+      final initial = await _when(provider, (state) => state.isOffline);
+      final card = initial.khatmas.single;
+      expect(card.displayedJuz, 1);
+      expect(card.completedSlots, 1);
+      final notifier = provider.read(homeProvider.notifier);
+      expect(
+        await Future.wait([notifier.markRead(card), notifier.markRead(card)]),
+        [null, null],
+      );
+      final saved = (await _when(
+        provider,
+        (state) => state.khatmas.single.pendingSync,
+      )).khatmas.single;
+      expect(saved.isDone, isTrue);
+      expect(saved.displayedJuz, 2);
+      expect(saved.completedSlots, 2);
+      final readings = await db.select(db.homeReadings).get();
+      expect(readings.where((reading) => reading.pendingSync).single.juz, 1);
+      expect(readings.length, 2);
+      expect(remote.synced, isEmpty);
+
+      remote.online = true;
+      provider.invalidate(homeProvider);
+      final synced = (await _when(
+        provider,
+        (state) =>
+            !state.isOffline &&
+            state.khatmas.isNotEmpty &&
+            state.khatmas.single.isDone &&
+            !state.khatmas.single.pendingSync,
+      )).khatmas.single;
+      expect(synced.isDone, isTrue);
+      expect(remote.synced[2]!.uid, member.uid);
+      expect(
+        (await db.select(db.homeReadings).get()).any((row) => row.pendingSync),
+        isFalse,
+      );
+    },
+  );
+}
