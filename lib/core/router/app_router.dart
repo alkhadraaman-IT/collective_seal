@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 
+import '../../features/account/presentation/account_page.dart';
 import '../../features/home/presentation/home_page.dart';
 import '../../features/home/presentation/widgets/home_navigation.dart';
 import '../../features/khatma/presentation/create_khatma_page.dart';
 import '../../features/prayer_reminder/presentation/prayer_reminder_page.dart';
+import '../../features/wird/presentation/wird_page.dart';
 import '../auth/sign_in_for_khatma.dart';
 import '../di/injection_container.dart';
 import '../widgets/khatma_sign_in_dialog.dart';
@@ -11,6 +13,7 @@ import '../widgets/khatma_sign_in_dialog.dart';
 abstract final class AppRouter {
   static const createKhatma = '/khatmas/create';
   static const prayerReminder = '/prayer-reminder';
+  static const account = '/account';
 
   static final routes = <String, WidgetBuilder>{
     '/': (_) => const HomePage(
@@ -19,6 +22,11 @@ abstract final class AppRouter {
     ),
     createKhatma: (_) => const CreateKhatmaPage(),
     prayerReminder: (_) => const PrayerReminderPage(),
+    account: (_) => AccountPage(
+      onOpenPrayer: (context) {
+        Navigator.pushNamed(context, prayerReminder);
+      },
+    ),
   };
 
   static void _openHomeDestination(
@@ -33,12 +41,7 @@ abstract final class AppRouter {
       case HomeDestination.prayer:
         Navigator.pushNamed(context, prayerReminder);
       case HomeDestination.account:
-        if (services.isRegistered<SignInForKhatma>() &&
-            !services<SignInForKhatma>().hasSession) {
-          _requireSession(context);
-        } else {
-          _unavailable(context);
-        }
+        _openAccount(context);
       case HomeDestination.join:
       case HomeDestination.stats:
       case HomeDestination.notifications:
@@ -46,8 +49,15 @@ abstract final class AppRouter {
     }
   }
 
-  static void _openKhatmaDetails(BuildContext context, String _) =>
-      _unavailable(context);
+  static void _openKhatmaDetails(BuildContext context, String khatmaId) {
+    Navigator.push<void>(
+      context,
+      MaterialPageRoute(
+        settings: const RouteSettings(name: '/wird'),
+        builder: (_) => WirdPage(khatmaId: khatmaId),
+      ),
+    );
+  }
 
   static void _unavailable(BuildContext context) => ScaffoldMessenger.of(
     context,
@@ -56,6 +66,15 @@ abstract final class AppRouter {
   static Future<void> _openCreation(BuildContext context) async {
     if (!await _requireSession(context) || !context.mounted) return;
     await Navigator.pushNamed(context, createKhatma);
+  }
+
+  static Future<void> _openAccount(BuildContext context) async {
+    if (!services.isRegistered<SignInForKhatma>()) {
+      _unavailable(context);
+      return;
+    }
+    if (!await _requireSession(context) || !context.mounted) return;
+    await Navigator.pushNamed(context, account);
   }
 
   static Future<bool> _requireSession(BuildContext context) async {

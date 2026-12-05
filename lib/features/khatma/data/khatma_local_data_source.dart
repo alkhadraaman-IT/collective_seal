@@ -1,5 +1,6 @@
 import 'package:drift/drift.dart';
 
+import '../../../core/errors/failure.dart';
 import '../domain/khatma.dart';
 import 'khatma_database.dart';
 import 'khatma_model.dart';
@@ -13,34 +14,45 @@ class KhatmaLocalDataSource {
     _db.khatmaProfiles,
   )..where((row) => row.uid.equals(uid))).getSingleOrNull();
 
-  Future<void> cacheProfile(KhatmaProfile profile) =>
-      _db.into(_db.khatmaProfiles).insertOnConflictUpdate(profile);
+  Future<void> cacheProfile(
+    KhatmaProfile profile, {
+    bool Function()? isCurrent,
+  }) => _db.transaction(() async {
+    if (isCurrent != null && !isCurrent()) return;
+    await _db.into(_db.khatmaProfiles).insertOnConflictUpdate(profile);
+  });
 
-  Future<void> create(KhatmaModel khatma, KhatmaProfile creator) =>
-      _db.transaction(() async {
-        await _db.into(_db.khatmasTable).insert(khatma.toDrift());
-        await _db
-            .into(_db.khatmaSlots)
-            .insert(
-              KhatmaSlot(
-                khatmaId: khatma.id,
-                slot: Khatma.creatorSlot,
-                uid: creator.uid,
-              ),
-            );
-        await _db
-            .into(_db.khatmaMembers)
-            .insert(
-              KhatmaMember(
-                khatmaId: khatma.id,
-                uid: creator.uid,
-                slot: Khatma.creatorSlot,
-                displayName: creator.name,
-                role: Khatma.creatorRole,
-                standby: false,
-              ),
-            );
-      });
+  Future<void> create(
+    KhatmaModel khatma,
+    KhatmaProfile creator, {
+    bool Function()? isCurrent,
+  }) => _db.transaction(() async {
+    if (isCurrent != null && !isCurrent()) {
+      throw const Failure('تغيّر الحساب. حاول مجددًا.');
+    }
+    await _db.into(_db.khatmasTable).insert(khatma.toDrift());
+    await _db
+        .into(_db.khatmaSlots)
+        .insert(
+          KhatmaSlot(
+            khatmaId: khatma.id,
+            slot: Khatma.creatorSlot,
+            uid: creator.uid,
+          ),
+        );
+    await _db
+        .into(_db.khatmaMembers)
+        .insert(
+          KhatmaMember(
+            khatmaId: khatma.id,
+            uid: creator.uid,
+            slot: Khatma.creatorSlot,
+            displayName: creator.name,
+            role: Khatma.creatorRole,
+            standby: false,
+          ),
+        );
+  });
 
   Stream<KhatmaModel?> watch(String id, String uid) =>
       (_db.select(_db.khatmasTable)

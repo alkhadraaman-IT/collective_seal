@@ -25,7 +25,12 @@ class HomeSync {
           final groups = await _remote
               .fetch(uid, now)
               .timeout(const Duration(seconds: 8));
-          if (_remote.uid == uid) await _cache.replace(uid, known, groups);
+          await _cache.replace(
+            uid,
+            known,
+            groups,
+            isCurrent: () => _remote.uid == uid,
+          );
           return (offline: !await _flush(uid), error: null);
         } on TimeoutException {
           return (offline: true, error: null);

@@ -9,6 +9,8 @@ class SignInForKhatma {
   final FirebaseAuth _auth;
 
   bool get hasSession => _auth.currentUser != null;
+  Stream<String?> get sessions =>
+      _auth.authStateChanges().map((user) => user?.uid).distinct();
 
   Future<void> call({required String email, required String password}) async {
     AppLogger.log('🚀 Executing: SignInForKhatma');

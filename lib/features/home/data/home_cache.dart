@@ -30,8 +30,10 @@ class HomeCache {
   Future<void> replace(
     String uid,
     Set<String> previouslySynced,
-    List<HomeRemoteGroup> groups,
-  ) => _db.transaction(() async {
+    List<HomeRemoteGroup> groups, {
+    bool Function()? isCurrent,
+  }) => _db.transaction(() async {
+    if (isCurrent != null && !isCurrent()) return;
     final removed = previouslySynced.difference(
       groups.map((group) => group.khatma.id).toSet(),
     );

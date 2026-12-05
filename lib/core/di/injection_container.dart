@@ -4,6 +4,10 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:get_it/get_it.dart';
 
+import '../../features/account/data/account_local_data_source.dart';
+import '../../features/account/data/account_remote_data_source.dart';
+import '../../features/account/data/account_repository_impl.dart';
+import '../../features/account/domain/account_use_cases.dart';
 import '../../features/home/data/firestore_home_data_source.dart';
 import '../../features/home/data/home_local_data_source.dart';
 import '../../features/home/data/home_remote_data_source.dart';
@@ -15,6 +19,8 @@ import '../../features/khatma/data/khatma_remote_data_source.dart';
 import '../../features/khatma/data/khatma_repository_impl.dart';
 import '../../features/khatma/domain/khatma_repository.dart';
 import '../../features/khatma/domain/khatma_use_cases.dart';
+import '../../features/wird/data/drift_wird_repository.dart';
+import '../../features/wird/domain/wird_use_cases.dart';
 import '../auth/sign_in_for_khatma.dart';
 import '../utils/app_logger.dart';
 import 'prayer_dependencies.dart';
@@ -66,7 +72,7 @@ Future<void> configureDependencies() async {
       () => FirestoreHomeDataSource(FirebaseFirestore.instance, services()),
     );
   }
-  services.registerLazySingleton<HomeRepository>(
+  services.registerLazySingleton<HomeRepositoryImpl>(
     () => HomeRepositoryImpl(
       services(),
       services.isRegistered<HomeRemoteDataSource>()
@@ -74,8 +80,43 @@ Future<void> configureDependencies() async {
           : null,
     ),
   );
+  services.registerLazySingleton<HomeRepository>(
+    () => services<HomeRepositoryImpl>(),
+  );
   services.registerLazySingleton(() => WatchHomeUseCase(services()));
   services.registerLazySingleton(() => MarkReadingUseCase(services()));
+  services.registerLazySingleton<WirdRepository>(
+    () => DriftWirdRepository(
+      services(),
+      () =>
+          Firebase.apps.isEmpty ? null : FirebaseAuth.instance.currentUser?.uid,
+    ),
+  );
+  services.registerLazySingleton(() => WatchWirdJournalUseCase(services()));
+  services.registerLazySingleton(() => SaveWirdNoteUseCase(services()));
+  services.registerLazySingleton(() => QueueWirdHelpUseCase(services()));
+  services.registerLazySingleton(() => AccountLocalDataSource(services()));
+  if (Firebase.apps.isNotEmpty) {
+    services.registerLazySingleton<AccountRemoteDataSource>(
+      () => FirebaseAccountDataSource(
+        FirebaseAuth.instance,
+        FirebaseFirestore.instance,
+      ),
+    );
+  }
+  services.registerLazySingleton<AccountRepository>(
+    () => AccountRepositoryImpl(
+      services(),
+      services.isRegistered<AccountRemoteDataSource>() ? services() : null,
+      (uid) async {
+        await repository.syncPending();
+        await services<HomeRepositoryImpl>().syncPending(uid);
+      },
+    ),
+  );
+  services.registerLazySingleton(() => WatchAccountUseCase(services()));
+  services.registerLazySingleton(() => SignOutAccountUseCase(services()));
+  services.registerLazySingleton(() => RetryAccountSyncUseCase(services()));
 }
 
 Future<void> _initializeFirebase() async {

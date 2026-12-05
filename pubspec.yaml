@@ -87,6 +87,8 @@ flutter:
     - assets/create_khatma/selected.svg
     - assets/create_khatma/OFL.txt
     - assets/home/
+    - assets/account/
+    - assets/wird/
   fonts:
     - family: Cairo
       fonts:
