@@ -1,0 +1,67 @@
+import 'package:drift/drift.dart';
+
+import '../domain/khatma.dart';
+
+part 'khatma_database.g.dart';
+
+@DataClassName('KhatmasTableData')
+class KhatmasTable extends Table {
+  TextColumn get id => text()();
+  TextColumn get name => text()();
+  TextColumn get type => textEnum<KhatmaType>()();
+  TextColumn get gender => textEnum<KhatmaGender>()();
+  TextColumn get adminId => text()();
+  DateTimeColumn get startDate => dateTime()();
+  TextColumn get joinCode => text()();
+  TextColumn get pinnedNote => text().nullable()();
+  IntColumn get maxMembers =>
+      integer().customConstraint('NOT NULL CHECK (max_members = 30)')();
+  TextColumn get sync => textEnum<KhatmaSync>()();
+  TextColumn get syncError => text().nullable()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DataClassName('KhatmaSlot')
+class KhatmaSlots extends Table {
+  TextColumn get khatmaId => text().references(KhatmasTable, #id)();
+  IntColumn get slot => integer()();
+  TextColumn get uid => text()();
+
+  @override
+  Set<Column> get primaryKey => {khatmaId, slot};
+}
+
+@DataClassName('KhatmaMember')
+class KhatmaMembers extends Table {
+  TextColumn get khatmaId => text().references(KhatmasTable, #id)();
+  TextColumn get uid => text()();
+  IntColumn get slot => integer()();
+  TextColumn get displayName => text()();
+  TextColumn get role => text()();
+  BoolColumn get standby => boolean()();
+
+  @override
+  Set<Column> get primaryKey => {khatmaId, uid};
+}
+
+@DataClassName('KhatmaProfile')
+class KhatmaProfiles extends Table {
+  TextColumn get uid => text()();
+  TextColumn get name => text()();
+  TextColumn get gender => textEnum<KhatmaGender>()();
+
+  @override
+  Set<Column> get primaryKey => {uid};
+}
+
+@DriftDatabase(
+  tables: [KhatmasTable, KhatmaSlots, KhatmaMembers, KhatmaProfiles],
+)
+class KhatmaDatabase extends _$KhatmaDatabase {
+  KhatmaDatabase(super.executor);
+
+  @override
+  int get schemaVersion => 1;
+}
