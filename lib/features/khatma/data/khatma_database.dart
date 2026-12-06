@@ -1,7 +1,9 @@
 import 'package:drift/drift.dart';
 
+import '../../../core/theme/data/theme_settings.dart';
 import '../../account/data/account_local_data_source.dart';
 import '../../home/data/home_readings.dart';
+import '../../member_management/data/member_roster_tables.dart';
 import '../../stats/data/stats_tables.dart';
 import '../../wird/data/wird_journals.dart';
 import '../domain/khatma.dart';
@@ -68,25 +70,33 @@ class KhatmaProfiles extends Table {
     StatsAssignments,
     StatsReadings,
     StatsCoverage,
+    MemberRosterHeaders,
+    MemberRosterEntries,
+    AppSettings,
   ],
 )
 class KhatmaDatabase extends _$KhatmaDatabase {
   KhatmaDatabase(super.executor);
 
   @override
-  int get schemaVersion => 5;
+  int get schemaVersion => 7;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
-    onUpgrade: (migrator, from, to) async {
+    onUpgrade: (migrator, from, to) => transaction(() async {
       if (from < 2) await migrator.createTable(homeReadings);
       if (from < 3) await migrator.createTable(wirdJournals);
       if (from < 4) await migrator.createTable(accountProfiles);
-      if (from < 5) {
+      if (from < 7) {
+        // The v5 branches created different tables, and Dark Theme already
+        // used v6. Drift's createTable preserves each table that already exists.
         await migrator.createTable(statsAssignments);
         await migrator.createTable(statsReadings);
         await migrator.createTable(statsCoverage);
+        await migrator.createTable(memberRosterHeaders);
+        await migrator.createTable(memberRosterEntries);
+        await migrator.createTable(appSettings);
       }
-    },
+    }),
   );
 }

@@ -15,13 +15,20 @@ extension KhatmaCycleDuration on KhatmaType {
 class HomeCycle extends Equatable {
   const HomeCycle(this.number, this.end, this.remaining);
 
-  factory HomeCycle.at(Khatma khatma, DateTime now) {
-    final elapsed = now.difference(khatma.startDate);
-    final duration = khatma.type.cycleDuration;
+  factory HomeCycle.at(Khatma khatma, DateTime now) =>
+      HomeCycle.forSchedule(khatma.startDate, khatma.type, now);
+
+  factory HomeCycle.forSchedule(
+    DateTime startDate,
+    KhatmaType type,
+    DateTime now,
+  ) {
+    final elapsed = now.difference(startDate);
+    final duration = type.cycleDuration;
     final number = elapsed.isNegative
         ? 0
         : elapsed.inMicroseconds ~/ duration.inMicroseconds + 1;
-    final end = khatma.startDate.add(duration * number);
+    final end = startDate.add(duration * number);
     return HomeCycle(number, end, end.difference(now));
   }
 
