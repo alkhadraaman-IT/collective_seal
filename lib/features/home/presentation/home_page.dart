@@ -28,13 +28,15 @@ class HomePage extends ConsumerWidget {
           child: ListView(
             children: [
               for (final destination in HomeDestination.values)
-                ListTile(
-                  title: Text(destination.label),
-                  onTap: () {
-                    Navigator.pop(context);
-                    onOpen(context, destination);
-                  },
-                ),
+                if (destination != HomeDestination.appearance &&
+                    destination != HomeDestination.help)
+                  ListTile(
+                    title: Text(destination.label),
+                    onTap: () {
+                      Navigator.pop(context);
+                      onOpen(context, destination);
+                    },
+                  ),
             ],
           ),
         ),

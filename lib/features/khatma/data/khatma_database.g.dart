@@ -2872,6 +2872,1015 @@ class AccountProfilesCompanion extends UpdateCompanion<AccountProfileData> {
   }
 }
 
+class $StatsAssignmentsTable extends StatsAssignments
+    with TableInfo<$StatsAssignmentsTable, StatsAssignmentData> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $StatsAssignmentsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _uidMeta = const VerificationMeta('uid');
+  @override
+  late final GeneratedColumn<String> uid = GeneratedColumn<String>(
+    'uid',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _khatmaIdMeta = const VerificationMeta(
+    'khatmaId',
+  );
+  @override
+  late final GeneratedColumn<String> khatmaId = GeneratedColumn<String>(
+    'khatma_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _cycleMeta = const VerificationMeta('cycle');
+  @override
+  late final GeneratedColumn<int> cycle = GeneratedColumn<int>(
+    'cycle',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _substituteForMeta = const VerificationMeta(
+    'substituteFor',
+  );
+  @override
+  late final GeneratedColumn<String> substituteFor = GeneratedColumn<String>(
+    'substitute_for',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<DateTime, int> deadline =
+      GeneratedColumn<int>(
+        'deadline',
+        aliasedName,
+        false,
+        type: DriftSqlType.int,
+        requiredDuringInsert: true,
+      ).withConverter<DateTime>($StatsAssignmentsTable.$converterdeadline);
+  @override
+  List<GeneratedColumn> get $columns => [
+    uid,
+    khatmaId,
+    cycle,
+    substituteFor,
+    deadline,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'stats_assignments';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<StatsAssignmentData> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('uid')) {
+      context.handle(
+        _uidMeta,
+        uid.isAcceptableOrUnknown(data['uid']!, _uidMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_uidMeta);
+    }
+    if (data.containsKey('khatma_id')) {
+      context.handle(
+        _khatmaIdMeta,
+        khatmaId.isAcceptableOrUnknown(data['khatma_id']!, _khatmaIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_khatmaIdMeta);
+    }
+    if (data.containsKey('cycle')) {
+      context.handle(
+        _cycleMeta,
+        cycle.isAcceptableOrUnknown(data['cycle']!, _cycleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_cycleMeta);
+    }
+    if (data.containsKey('substitute_for')) {
+      context.handle(
+        _substituteForMeta,
+        substituteFor.isAcceptableOrUnknown(
+          data['substitute_for']!,
+          _substituteForMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_substituteForMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {uid, khatmaId, cycle, substituteFor};
+  @override
+  StatsAssignmentData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return StatsAssignmentData(
+      uid: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}uid'],
+      )!,
+      khatmaId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}khatma_id'],
+      )!,
+      cycle: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}cycle'],
+      )!,
+      substituteFor: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}substitute_for'],
+      )!,
+      deadline: $StatsAssignmentsTable.$converterdeadline.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.int,
+          data['${effectivePrefix}deadline'],
+        )!,
+      ),
+    );
+  }
+
+  @override
+  $StatsAssignmentsTable createAlias(String alias) {
+    return $StatsAssignmentsTable(attachedDatabase, alias);
+  }
+
+  static TypeConverter<DateTime, int> $converterdeadline =
+      const StatsDateTimeConverter();
+}
+
+class StatsAssignmentData extends DataClass
+    implements Insertable<StatsAssignmentData> {
+  final String uid;
+  final String khatmaId;
+  final int cycle;
+  final String substituteFor;
+  final DateTime deadline;
+  const StatsAssignmentData({
+    required this.uid,
+    required this.khatmaId,
+    required this.cycle,
+    required this.substituteFor,
+    required this.deadline,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['uid'] = Variable<String>(uid);
+    map['khatma_id'] = Variable<String>(khatmaId);
+    map['cycle'] = Variable<int>(cycle);
+    map['substitute_for'] = Variable<String>(substituteFor);
+    {
+      map['deadline'] = Variable<int>(
+        $StatsAssignmentsTable.$converterdeadline.toSql(deadline),
+      );
+    }
+    return map;
+  }
+
+  StatsAssignmentsCompanion toCompanion(bool nullToAbsent) {
+    return StatsAssignmentsCompanion(
+      uid: Value(uid),
+      khatmaId: Value(khatmaId),
+      cycle: Value(cycle),
+      substituteFor: Value(substituteFor),
+      deadline: Value(deadline),
+    );
+  }
+
+  factory StatsAssignmentData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return StatsAssignmentData(
+      uid: serializer.fromJson<String>(json['uid']),
+      khatmaId: serializer.fromJson<String>(json['khatmaId']),
+      cycle: serializer.fromJson<int>(json['cycle']),
+      substituteFor: serializer.fromJson<String>(json['substituteFor']),
+      deadline: serializer.fromJson<DateTime>(json['deadline']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'uid': serializer.toJson<String>(uid),
+      'khatmaId': serializer.toJson<String>(khatmaId),
+      'cycle': serializer.toJson<int>(cycle),
+      'substituteFor': serializer.toJson<String>(substituteFor),
+      'deadline': serializer.toJson<DateTime>(deadline),
+    };
+  }
+
+  StatsAssignmentData copyWith({
+    String? uid,
+    String? khatmaId,
+    int? cycle,
+    String? substituteFor,
+    DateTime? deadline,
+  }) => StatsAssignmentData(
+    uid: uid ?? this.uid,
+    khatmaId: khatmaId ?? this.khatmaId,
+    cycle: cycle ?? this.cycle,
+    substituteFor: substituteFor ?? this.substituteFor,
+    deadline: deadline ?? this.deadline,
+  );
+  StatsAssignmentData copyWithCompanion(StatsAssignmentsCompanion data) {
+    return StatsAssignmentData(
+      uid: data.uid.present ? data.uid.value : this.uid,
+      khatmaId: data.khatmaId.present ? data.khatmaId.value : this.khatmaId,
+      cycle: data.cycle.present ? data.cycle.value : this.cycle,
+      substituteFor: data.substituteFor.present
+          ? data.substituteFor.value
+          : this.substituteFor,
+      deadline: data.deadline.present ? data.deadline.value : this.deadline,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('StatsAssignmentData(')
+          ..write('uid: $uid, ')
+          ..write('khatmaId: $khatmaId, ')
+          ..write('cycle: $cycle, ')
+          ..write('substituteFor: $substituteFor, ')
+          ..write('deadline: $deadline')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(uid, khatmaId, cycle, substituteFor, deadline);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is StatsAssignmentData &&
+          other.uid == this.uid &&
+          other.khatmaId == this.khatmaId &&
+          other.cycle == this.cycle &&
+          other.substituteFor == this.substituteFor &&
+          other.deadline == this.deadline);
+}
+
+class StatsAssignmentsCompanion extends UpdateCompanion<StatsAssignmentData> {
+  final Value<String> uid;
+  final Value<String> khatmaId;
+  final Value<int> cycle;
+  final Value<String> substituteFor;
+  final Value<DateTime> deadline;
+  final Value<int> rowid;
+  const StatsAssignmentsCompanion({
+    this.uid = const Value.absent(),
+    this.khatmaId = const Value.absent(),
+    this.cycle = const Value.absent(),
+    this.substituteFor = const Value.absent(),
+    this.deadline = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  StatsAssignmentsCompanion.insert({
+    required String uid,
+    required String khatmaId,
+    required int cycle,
+    required String substituteFor,
+    required DateTime deadline,
+    this.rowid = const Value.absent(),
+  }) : uid = Value(uid),
+       khatmaId = Value(khatmaId),
+       cycle = Value(cycle),
+       substituteFor = Value(substituteFor),
+       deadline = Value(deadline);
+  static Insertable<StatsAssignmentData> custom({
+    Expression<String>? uid,
+    Expression<String>? khatmaId,
+    Expression<int>? cycle,
+    Expression<String>? substituteFor,
+    Expression<int>? deadline,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (uid != null) 'uid': uid,
+      if (khatmaId != null) 'khatma_id': khatmaId,
+      if (cycle != null) 'cycle': cycle,
+      if (substituteFor != null) 'substitute_for': substituteFor,
+      if (deadline != null) 'deadline': deadline,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  StatsAssignmentsCompanion copyWith({
+    Value<String>? uid,
+    Value<String>? khatmaId,
+    Value<int>? cycle,
+    Value<String>? substituteFor,
+    Value<DateTime>? deadline,
+    Value<int>? rowid,
+  }) {
+    return StatsAssignmentsCompanion(
+      uid: uid ?? this.uid,
+      khatmaId: khatmaId ?? this.khatmaId,
+      cycle: cycle ?? this.cycle,
+      substituteFor: substituteFor ?? this.substituteFor,
+      deadline: deadline ?? this.deadline,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (uid.present) {
+      map['uid'] = Variable<String>(uid.value);
+    }
+    if (khatmaId.present) {
+      map['khatma_id'] = Variable<String>(khatmaId.value);
+    }
+    if (cycle.present) {
+      map['cycle'] = Variable<int>(cycle.value);
+    }
+    if (substituteFor.present) {
+      map['substitute_for'] = Variable<String>(substituteFor.value);
+    }
+    if (deadline.present) {
+      map['deadline'] = Variable<int>(
+        $StatsAssignmentsTable.$converterdeadline.toSql(deadline.value),
+      );
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('StatsAssignmentsCompanion(')
+          ..write('uid: $uid, ')
+          ..write('khatmaId: $khatmaId, ')
+          ..write('cycle: $cycle, ')
+          ..write('substituteFor: $substituteFor, ')
+          ..write('deadline: $deadline, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $StatsReadingsTable extends StatsReadings
+    with TableInfo<$StatsReadingsTable, StatsReadingData> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $StatsReadingsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _uidMeta = const VerificationMeta('uid');
+  @override
+  late final GeneratedColumn<String> uid = GeneratedColumn<String>(
+    'uid',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _khatmaIdMeta = const VerificationMeta(
+    'khatmaId',
+  );
+  @override
+  late final GeneratedColumn<String> khatmaId = GeneratedColumn<String>(
+    'khatma_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _readingIdMeta = const VerificationMeta(
+    'readingId',
+  );
+  @override
+  late final GeneratedColumn<String> readingId = GeneratedColumn<String>(
+    'reading_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _cycleMeta = const VerificationMeta('cycle');
+  @override
+  late final GeneratedColumn<int> cycle = GeneratedColumn<int>(
+    'cycle',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _substituteForMeta = const VerificationMeta(
+    'substituteFor',
+  );
+  @override
+  late final GeneratedColumn<String> substituteFor = GeneratedColumn<String>(
+    'substitute_for',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<DateTime, int> doneAt =
+      GeneratedColumn<int>(
+        'done_at',
+        aliasedName,
+        false,
+        type: DriftSqlType.int,
+        requiredDuringInsert: true,
+      ).withConverter<DateTime>($StatsReadingsTable.$converterdoneAt);
+  @override
+  List<GeneratedColumn> get $columns => [
+    uid,
+    khatmaId,
+    readingId,
+    cycle,
+    substituteFor,
+    doneAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'stats_readings';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<StatsReadingData> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('uid')) {
+      context.handle(
+        _uidMeta,
+        uid.isAcceptableOrUnknown(data['uid']!, _uidMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_uidMeta);
+    }
+    if (data.containsKey('khatma_id')) {
+      context.handle(
+        _khatmaIdMeta,
+        khatmaId.isAcceptableOrUnknown(data['khatma_id']!, _khatmaIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_khatmaIdMeta);
+    }
+    if (data.containsKey('reading_id')) {
+      context.handle(
+        _readingIdMeta,
+        readingId.isAcceptableOrUnknown(data['reading_id']!, _readingIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_readingIdMeta);
+    }
+    if (data.containsKey('cycle')) {
+      context.handle(
+        _cycleMeta,
+        cycle.isAcceptableOrUnknown(data['cycle']!, _cycleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_cycleMeta);
+    }
+    if (data.containsKey('substitute_for')) {
+      context.handle(
+        _substituteForMeta,
+        substituteFor.isAcceptableOrUnknown(
+          data['substitute_for']!,
+          _substituteForMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {uid, khatmaId, readingId};
+  @override
+  StatsReadingData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return StatsReadingData(
+      uid: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}uid'],
+      )!,
+      khatmaId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}khatma_id'],
+      )!,
+      readingId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}reading_id'],
+      )!,
+      cycle: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}cycle'],
+      )!,
+      substituteFor: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}substitute_for'],
+      ),
+      doneAt: $StatsReadingsTable.$converterdoneAt.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.int,
+          data['${effectivePrefix}done_at'],
+        )!,
+      ),
+    );
+  }
+
+  @override
+  $StatsReadingsTable createAlias(String alias) {
+    return $StatsReadingsTable(attachedDatabase, alias);
+  }
+
+  static TypeConverter<DateTime, int> $converterdoneAt =
+      const StatsDateTimeConverter();
+}
+
+class StatsReadingData extends DataClass
+    implements Insertable<StatsReadingData> {
+  final String uid;
+  final String khatmaId;
+  final String readingId;
+  final int cycle;
+  final String? substituteFor;
+  final DateTime doneAt;
+  const StatsReadingData({
+    required this.uid,
+    required this.khatmaId,
+    required this.readingId,
+    required this.cycle,
+    this.substituteFor,
+    required this.doneAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['uid'] = Variable<String>(uid);
+    map['khatma_id'] = Variable<String>(khatmaId);
+    map['reading_id'] = Variable<String>(readingId);
+    map['cycle'] = Variable<int>(cycle);
+    if (!nullToAbsent || substituteFor != null) {
+      map['substitute_for'] = Variable<String>(substituteFor);
+    }
+    {
+      map['done_at'] = Variable<int>(
+        $StatsReadingsTable.$converterdoneAt.toSql(doneAt),
+      );
+    }
+    return map;
+  }
+
+  StatsReadingsCompanion toCompanion(bool nullToAbsent) {
+    return StatsReadingsCompanion(
+      uid: Value(uid),
+      khatmaId: Value(khatmaId),
+      readingId: Value(readingId),
+      cycle: Value(cycle),
+      substituteFor: substituteFor == null && nullToAbsent
+          ? const Value.absent()
+          : Value(substituteFor),
+      doneAt: Value(doneAt),
+    );
+  }
+
+  factory StatsReadingData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return StatsReadingData(
+      uid: serializer.fromJson<String>(json['uid']),
+      khatmaId: serializer.fromJson<String>(json['khatmaId']),
+      readingId: serializer.fromJson<String>(json['readingId']),
+      cycle: serializer.fromJson<int>(json['cycle']),
+      substituteFor: serializer.fromJson<String?>(json['substituteFor']),
+      doneAt: serializer.fromJson<DateTime>(json['doneAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'uid': serializer.toJson<String>(uid),
+      'khatmaId': serializer.toJson<String>(khatmaId),
+      'readingId': serializer.toJson<String>(readingId),
+      'cycle': serializer.toJson<int>(cycle),
+      'substituteFor': serializer.toJson<String?>(substituteFor),
+      'doneAt': serializer.toJson<DateTime>(doneAt),
+    };
+  }
+
+  StatsReadingData copyWith({
+    String? uid,
+    String? khatmaId,
+    String? readingId,
+    int? cycle,
+    Value<String?> substituteFor = const Value.absent(),
+    DateTime? doneAt,
+  }) => StatsReadingData(
+    uid: uid ?? this.uid,
+    khatmaId: khatmaId ?? this.khatmaId,
+    readingId: readingId ?? this.readingId,
+    cycle: cycle ?? this.cycle,
+    substituteFor: substituteFor.present
+        ? substituteFor.value
+        : this.substituteFor,
+    doneAt: doneAt ?? this.doneAt,
+  );
+  StatsReadingData copyWithCompanion(StatsReadingsCompanion data) {
+    return StatsReadingData(
+      uid: data.uid.present ? data.uid.value : this.uid,
+      khatmaId: data.khatmaId.present ? data.khatmaId.value : this.khatmaId,
+      readingId: data.readingId.present ? data.readingId.value : this.readingId,
+      cycle: data.cycle.present ? data.cycle.value : this.cycle,
+      substituteFor: data.substituteFor.present
+          ? data.substituteFor.value
+          : this.substituteFor,
+      doneAt: data.doneAt.present ? data.doneAt.value : this.doneAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('StatsReadingData(')
+          ..write('uid: $uid, ')
+          ..write('khatmaId: $khatmaId, ')
+          ..write('readingId: $readingId, ')
+          ..write('cycle: $cycle, ')
+          ..write('substituteFor: $substituteFor, ')
+          ..write('doneAt: $doneAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(uid, khatmaId, readingId, cycle, substituteFor, doneAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is StatsReadingData &&
+          other.uid == this.uid &&
+          other.khatmaId == this.khatmaId &&
+          other.readingId == this.readingId &&
+          other.cycle == this.cycle &&
+          other.substituteFor == this.substituteFor &&
+          other.doneAt == this.doneAt);
+}
+
+class StatsReadingsCompanion extends UpdateCompanion<StatsReadingData> {
+  final Value<String> uid;
+  final Value<String> khatmaId;
+  final Value<String> readingId;
+  final Value<int> cycle;
+  final Value<String?> substituteFor;
+  final Value<DateTime> doneAt;
+  final Value<int> rowid;
+  const StatsReadingsCompanion({
+    this.uid = const Value.absent(),
+    this.khatmaId = const Value.absent(),
+    this.readingId = const Value.absent(),
+    this.cycle = const Value.absent(),
+    this.substituteFor = const Value.absent(),
+    this.doneAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  StatsReadingsCompanion.insert({
+    required String uid,
+    required String khatmaId,
+    required String readingId,
+    required int cycle,
+    this.substituteFor = const Value.absent(),
+    required DateTime doneAt,
+    this.rowid = const Value.absent(),
+  }) : uid = Value(uid),
+       khatmaId = Value(khatmaId),
+       readingId = Value(readingId),
+       cycle = Value(cycle),
+       doneAt = Value(doneAt);
+  static Insertable<StatsReadingData> custom({
+    Expression<String>? uid,
+    Expression<String>? khatmaId,
+    Expression<String>? readingId,
+    Expression<int>? cycle,
+    Expression<String>? substituteFor,
+    Expression<int>? doneAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (uid != null) 'uid': uid,
+      if (khatmaId != null) 'khatma_id': khatmaId,
+      if (readingId != null) 'reading_id': readingId,
+      if (cycle != null) 'cycle': cycle,
+      if (substituteFor != null) 'substitute_for': substituteFor,
+      if (doneAt != null) 'done_at': doneAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  StatsReadingsCompanion copyWith({
+    Value<String>? uid,
+    Value<String>? khatmaId,
+    Value<String>? readingId,
+    Value<int>? cycle,
+    Value<String?>? substituteFor,
+    Value<DateTime>? doneAt,
+    Value<int>? rowid,
+  }) {
+    return StatsReadingsCompanion(
+      uid: uid ?? this.uid,
+      khatmaId: khatmaId ?? this.khatmaId,
+      readingId: readingId ?? this.readingId,
+      cycle: cycle ?? this.cycle,
+      substituteFor: substituteFor ?? this.substituteFor,
+      doneAt: doneAt ?? this.doneAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (uid.present) {
+      map['uid'] = Variable<String>(uid.value);
+    }
+    if (khatmaId.present) {
+      map['khatma_id'] = Variable<String>(khatmaId.value);
+    }
+    if (readingId.present) {
+      map['reading_id'] = Variable<String>(readingId.value);
+    }
+    if (cycle.present) {
+      map['cycle'] = Variable<int>(cycle.value);
+    }
+    if (substituteFor.present) {
+      map['substitute_for'] = Variable<String>(substituteFor.value);
+    }
+    if (doneAt.present) {
+      map['done_at'] = Variable<int>(
+        $StatsReadingsTable.$converterdoneAt.toSql(doneAt.value),
+      );
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('StatsReadingsCompanion(')
+          ..write('uid: $uid, ')
+          ..write('khatmaId: $khatmaId, ')
+          ..write('readingId: $readingId, ')
+          ..write('cycle: $cycle, ')
+          ..write('substituteFor: $substituteFor, ')
+          ..write('doneAt: $doneAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $StatsCoverageTable extends StatsCoverage
+    with TableInfo<$StatsCoverageTable, StatsCoverageData> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $StatsCoverageTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _uidMeta = const VerificationMeta('uid');
+  @override
+  late final GeneratedColumn<String> uid = GeneratedColumn<String>(
+    'uid',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _completeMeta = const VerificationMeta(
+    'complete',
+  );
+  @override
+  late final GeneratedColumn<bool> complete = GeneratedColumn<bool>(
+    'complete',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("complete" IN (0, 1))',
+    ),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [uid, complete];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'stats_coverage';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<StatsCoverageData> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('uid')) {
+      context.handle(
+        _uidMeta,
+        uid.isAcceptableOrUnknown(data['uid']!, _uidMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_uidMeta);
+    }
+    if (data.containsKey('complete')) {
+      context.handle(
+        _completeMeta,
+        complete.isAcceptableOrUnknown(data['complete']!, _completeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_completeMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {uid};
+  @override
+  StatsCoverageData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return StatsCoverageData(
+      uid: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}uid'],
+      )!,
+      complete: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}complete'],
+      )!,
+    );
+  }
+
+  @override
+  $StatsCoverageTable createAlias(String alias) {
+    return $StatsCoverageTable(attachedDatabase, alias);
+  }
+}
+
+class StatsCoverageData extends DataClass
+    implements Insertable<StatsCoverageData> {
+  final String uid;
+  final bool complete;
+  const StatsCoverageData({required this.uid, required this.complete});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['uid'] = Variable<String>(uid);
+    map['complete'] = Variable<bool>(complete);
+    return map;
+  }
+
+  StatsCoverageCompanion toCompanion(bool nullToAbsent) {
+    return StatsCoverageCompanion(uid: Value(uid), complete: Value(complete));
+  }
+
+  factory StatsCoverageData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return StatsCoverageData(
+      uid: serializer.fromJson<String>(json['uid']),
+      complete: serializer.fromJson<bool>(json['complete']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'uid': serializer.toJson<String>(uid),
+      'complete': serializer.toJson<bool>(complete),
+    };
+  }
+
+  StatsCoverageData copyWith({String? uid, bool? complete}) =>
+      StatsCoverageData(
+        uid: uid ?? this.uid,
+        complete: complete ?? this.complete,
+      );
+  StatsCoverageData copyWithCompanion(StatsCoverageCompanion data) {
+    return StatsCoverageData(
+      uid: data.uid.present ? data.uid.value : this.uid,
+      complete: data.complete.present ? data.complete.value : this.complete,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('StatsCoverageData(')
+          ..write('uid: $uid, ')
+          ..write('complete: $complete')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(uid, complete);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is StatsCoverageData &&
+          other.uid == this.uid &&
+          other.complete == this.complete);
+}
+
+class StatsCoverageCompanion extends UpdateCompanion<StatsCoverageData> {
+  final Value<String> uid;
+  final Value<bool> complete;
+  final Value<int> rowid;
+  const StatsCoverageCompanion({
+    this.uid = const Value.absent(),
+    this.complete = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  StatsCoverageCompanion.insert({
+    required String uid,
+    required bool complete,
+    this.rowid = const Value.absent(),
+  }) : uid = Value(uid),
+       complete = Value(complete);
+  static Insertable<StatsCoverageData> custom({
+    Expression<String>? uid,
+    Expression<bool>? complete,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (uid != null) 'uid': uid,
+      if (complete != null) 'complete': complete,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  StatsCoverageCompanion copyWith({
+    Value<String>? uid,
+    Value<bool>? complete,
+    Value<int>? rowid,
+  }) {
+    return StatsCoverageCompanion(
+      uid: uid ?? this.uid,
+      complete: complete ?? this.complete,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (uid.present) {
+      map['uid'] = Variable<String>(uid.value);
+    }
+    if (complete.present) {
+      map['complete'] = Variable<bool>(complete.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('StatsCoverageCompanion(')
+          ..write('uid: $uid, ')
+          ..write('complete: $complete, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$KhatmaDatabase extends GeneratedDatabase {
   _$KhatmaDatabase(QueryExecutor e) : super(e);
   $KhatmaDatabaseManager get managers => $KhatmaDatabaseManager(this);
@@ -2884,6 +3893,11 @@ abstract class _$KhatmaDatabase extends GeneratedDatabase {
   late final $AccountProfilesTable accountProfiles = $AccountProfilesTable(
     this,
   );
+  late final $StatsAssignmentsTable statsAssignments = $StatsAssignmentsTable(
+    this,
+  );
+  late final $StatsReadingsTable statsReadings = $StatsReadingsTable(this);
+  late final $StatsCoverageTable statsCoverage = $StatsCoverageTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -2896,6 +3910,9 @@ abstract class _$KhatmaDatabase extends GeneratedDatabase {
     homeReadings,
     wirdJournals,
     accountProfiles,
+    statsAssignments,
+    statsReadings,
+    statsCoverage,
   ];
 }
 
@@ -5117,6 +6134,629 @@ typedef $$AccountProfilesTableProcessedTableManager =
       AccountProfileData,
       PrefetchHooks Function()
     >;
+typedef $$StatsAssignmentsTableCreateCompanionBuilder =
+    StatsAssignmentsCompanion Function({
+      required String uid,
+      required String khatmaId,
+      required int cycle,
+      required String substituteFor,
+      required DateTime deadline,
+      Value<int> rowid,
+    });
+typedef $$StatsAssignmentsTableUpdateCompanionBuilder =
+    StatsAssignmentsCompanion Function({
+      Value<String> uid,
+      Value<String> khatmaId,
+      Value<int> cycle,
+      Value<String> substituteFor,
+      Value<DateTime> deadline,
+      Value<int> rowid,
+    });
+
+class $$StatsAssignmentsTableFilterComposer
+    extends Composer<_$KhatmaDatabase, $StatsAssignmentsTable> {
+  $$StatsAssignmentsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get uid => $composableBuilder(
+    column: $table.uid,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get khatmaId => $composableBuilder(
+    column: $table.khatmaId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get cycle => $composableBuilder(
+    column: $table.cycle,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get substituteFor => $composableBuilder(
+    column: $table.substituteFor,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<DateTime, DateTime, int> get deadline =>
+      $composableBuilder(
+        column: $table.deadline,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+}
+
+class $$StatsAssignmentsTableOrderingComposer
+    extends Composer<_$KhatmaDatabase, $StatsAssignmentsTable> {
+  $$StatsAssignmentsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get uid => $composableBuilder(
+    column: $table.uid,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get khatmaId => $composableBuilder(
+    column: $table.khatmaId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get cycle => $composableBuilder(
+    column: $table.cycle,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get substituteFor => $composableBuilder(
+    column: $table.substituteFor,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get deadline => $composableBuilder(
+    column: $table.deadline,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$StatsAssignmentsTableAnnotationComposer
+    extends Composer<_$KhatmaDatabase, $StatsAssignmentsTable> {
+  $$StatsAssignmentsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get uid =>
+      $composableBuilder(column: $table.uid, builder: (column) => column);
+
+  GeneratedColumn<String> get khatmaId =>
+      $composableBuilder(column: $table.khatmaId, builder: (column) => column);
+
+  GeneratedColumn<int> get cycle =>
+      $composableBuilder(column: $table.cycle, builder: (column) => column);
+
+  GeneratedColumn<String> get substituteFor => $composableBuilder(
+    column: $table.substituteFor,
+    builder: (column) => column,
+  );
+
+  GeneratedColumnWithTypeConverter<DateTime, int> get deadline =>
+      $composableBuilder(column: $table.deadline, builder: (column) => column);
+}
+
+class $$StatsAssignmentsTableTableManager
+    extends
+        RootTableManager<
+          _$KhatmaDatabase,
+          $StatsAssignmentsTable,
+          StatsAssignmentData,
+          $$StatsAssignmentsTableFilterComposer,
+          $$StatsAssignmentsTableOrderingComposer,
+          $$StatsAssignmentsTableAnnotationComposer,
+          $$StatsAssignmentsTableCreateCompanionBuilder,
+          $$StatsAssignmentsTableUpdateCompanionBuilder,
+          (
+            StatsAssignmentData,
+            BaseReferences<
+              _$KhatmaDatabase,
+              $StatsAssignmentsTable,
+              StatsAssignmentData
+            >,
+          ),
+          StatsAssignmentData,
+          PrefetchHooks Function()
+        > {
+  $$StatsAssignmentsTableTableManager(
+    _$KhatmaDatabase db,
+    $StatsAssignmentsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$StatsAssignmentsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$StatsAssignmentsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$StatsAssignmentsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> uid = const Value.absent(),
+                Value<String> khatmaId = const Value.absent(),
+                Value<int> cycle = const Value.absent(),
+                Value<String> substituteFor = const Value.absent(),
+                Value<DateTime> deadline = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => StatsAssignmentsCompanion(
+                uid: uid,
+                khatmaId: khatmaId,
+                cycle: cycle,
+                substituteFor: substituteFor,
+                deadline: deadline,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String uid,
+                required String khatmaId,
+                required int cycle,
+                required String substituteFor,
+                required DateTime deadline,
+                Value<int> rowid = const Value.absent(),
+              }) => StatsAssignmentsCompanion.insert(
+                uid: uid,
+                khatmaId: khatmaId,
+                cycle: cycle,
+                substituteFor: substituteFor,
+                deadline: deadline,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$StatsAssignmentsTable, StatsAssignmentData>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$KhatmaDatabase,
+                    $StatsAssignmentsTable,
+                    StatsAssignmentData
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$StatsAssignmentsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$KhatmaDatabase,
+      $StatsAssignmentsTable,
+      StatsAssignmentData,
+      $$StatsAssignmentsTableFilterComposer,
+      $$StatsAssignmentsTableOrderingComposer,
+      $$StatsAssignmentsTableAnnotationComposer,
+      $$StatsAssignmentsTableCreateCompanionBuilder,
+      $$StatsAssignmentsTableUpdateCompanionBuilder,
+      (
+        StatsAssignmentData,
+        BaseReferences<
+          _$KhatmaDatabase,
+          $StatsAssignmentsTable,
+          StatsAssignmentData
+        >,
+      ),
+      StatsAssignmentData,
+      PrefetchHooks Function()
+    >;
+typedef $$StatsReadingsTableCreateCompanionBuilder =
+    StatsReadingsCompanion Function({
+      required String uid,
+      required String khatmaId,
+      required String readingId,
+      required int cycle,
+      Value<String?> substituteFor,
+      required DateTime doneAt,
+      Value<int> rowid,
+    });
+typedef $$StatsReadingsTableUpdateCompanionBuilder =
+    StatsReadingsCompanion Function({
+      Value<String> uid,
+      Value<String> khatmaId,
+      Value<String> readingId,
+      Value<int> cycle,
+      Value<String?> substituteFor,
+      Value<DateTime> doneAt,
+      Value<int> rowid,
+    });
+
+class $$StatsReadingsTableFilterComposer
+    extends Composer<_$KhatmaDatabase, $StatsReadingsTable> {
+  $$StatsReadingsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get uid => $composableBuilder(
+    column: $table.uid,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get khatmaId => $composableBuilder(
+    column: $table.khatmaId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get readingId => $composableBuilder(
+    column: $table.readingId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get cycle => $composableBuilder(
+    column: $table.cycle,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get substituteFor => $composableBuilder(
+    column: $table.substituteFor,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<DateTime, DateTime, int> get doneAt =>
+      $composableBuilder(
+        column: $table.doneAt,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+}
+
+class $$StatsReadingsTableOrderingComposer
+    extends Composer<_$KhatmaDatabase, $StatsReadingsTable> {
+  $$StatsReadingsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get uid => $composableBuilder(
+    column: $table.uid,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get khatmaId => $composableBuilder(
+    column: $table.khatmaId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get readingId => $composableBuilder(
+    column: $table.readingId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get cycle => $composableBuilder(
+    column: $table.cycle,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get substituteFor => $composableBuilder(
+    column: $table.substituteFor,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get doneAt => $composableBuilder(
+    column: $table.doneAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$StatsReadingsTableAnnotationComposer
+    extends Composer<_$KhatmaDatabase, $StatsReadingsTable> {
+  $$StatsReadingsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get uid =>
+      $composableBuilder(column: $table.uid, builder: (column) => column);
+
+  GeneratedColumn<String> get khatmaId =>
+      $composableBuilder(column: $table.khatmaId, builder: (column) => column);
+
+  GeneratedColumn<String> get readingId =>
+      $composableBuilder(column: $table.readingId, builder: (column) => column);
+
+  GeneratedColumn<int> get cycle =>
+      $composableBuilder(column: $table.cycle, builder: (column) => column);
+
+  GeneratedColumn<String> get substituteFor => $composableBuilder(
+    column: $table.substituteFor,
+    builder: (column) => column,
+  );
+
+  GeneratedColumnWithTypeConverter<DateTime, int> get doneAt =>
+      $composableBuilder(column: $table.doneAt, builder: (column) => column);
+}
+
+class $$StatsReadingsTableTableManager
+    extends
+        RootTableManager<
+          _$KhatmaDatabase,
+          $StatsReadingsTable,
+          StatsReadingData,
+          $$StatsReadingsTableFilterComposer,
+          $$StatsReadingsTableOrderingComposer,
+          $$StatsReadingsTableAnnotationComposer,
+          $$StatsReadingsTableCreateCompanionBuilder,
+          $$StatsReadingsTableUpdateCompanionBuilder,
+          (
+            StatsReadingData,
+            BaseReferences<
+              _$KhatmaDatabase,
+              $StatsReadingsTable,
+              StatsReadingData
+            >,
+          ),
+          StatsReadingData,
+          PrefetchHooks Function()
+        > {
+  $$StatsReadingsTableTableManager(
+    _$KhatmaDatabase db,
+    $StatsReadingsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$StatsReadingsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$StatsReadingsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$StatsReadingsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> uid = const Value.absent(),
+                Value<String> khatmaId = const Value.absent(),
+                Value<String> readingId = const Value.absent(),
+                Value<int> cycle = const Value.absent(),
+                Value<String?> substituteFor = const Value.absent(),
+                Value<DateTime> doneAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => StatsReadingsCompanion(
+                uid: uid,
+                khatmaId: khatmaId,
+                readingId: readingId,
+                cycle: cycle,
+                substituteFor: substituteFor,
+                doneAt: doneAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String uid,
+                required String khatmaId,
+                required String readingId,
+                required int cycle,
+                Value<String?> substituteFor = const Value.absent(),
+                required DateTime doneAt,
+                Value<int> rowid = const Value.absent(),
+              }) => StatsReadingsCompanion.insert(
+                uid: uid,
+                khatmaId: khatmaId,
+                readingId: readingId,
+                cycle: cycle,
+                substituteFor: substituteFor,
+                doneAt: doneAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$StatsReadingsTable, StatsReadingData>(table),
+                  BaseReferences<
+                    _$KhatmaDatabase,
+                    $StatsReadingsTable,
+                    StatsReadingData
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$StatsReadingsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$KhatmaDatabase,
+      $StatsReadingsTable,
+      StatsReadingData,
+      $$StatsReadingsTableFilterComposer,
+      $$StatsReadingsTableOrderingComposer,
+      $$StatsReadingsTableAnnotationComposer,
+      $$StatsReadingsTableCreateCompanionBuilder,
+      $$StatsReadingsTableUpdateCompanionBuilder,
+      (
+        StatsReadingData,
+        BaseReferences<_$KhatmaDatabase, $StatsReadingsTable, StatsReadingData>,
+      ),
+      StatsReadingData,
+      PrefetchHooks Function()
+    >;
+typedef $$StatsCoverageTableCreateCompanionBuilder =
+    StatsCoverageCompanion Function({
+      required String uid,
+      required bool complete,
+      Value<int> rowid,
+    });
+typedef $$StatsCoverageTableUpdateCompanionBuilder =
+    StatsCoverageCompanion Function({
+      Value<String> uid,
+      Value<bool> complete,
+      Value<int> rowid,
+    });
+
+class $$StatsCoverageTableFilterComposer
+    extends Composer<_$KhatmaDatabase, $StatsCoverageTable> {
+  $$StatsCoverageTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get uid => $composableBuilder(
+    column: $table.uid,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get complete => $composableBuilder(
+    column: $table.complete,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$StatsCoverageTableOrderingComposer
+    extends Composer<_$KhatmaDatabase, $StatsCoverageTable> {
+  $$StatsCoverageTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get uid => $composableBuilder(
+    column: $table.uid,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get complete => $composableBuilder(
+    column: $table.complete,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$StatsCoverageTableAnnotationComposer
+    extends Composer<_$KhatmaDatabase, $StatsCoverageTable> {
+  $$StatsCoverageTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get uid =>
+      $composableBuilder(column: $table.uid, builder: (column) => column);
+
+  GeneratedColumn<bool> get complete =>
+      $composableBuilder(column: $table.complete, builder: (column) => column);
+}
+
+class $$StatsCoverageTableTableManager
+    extends
+        RootTableManager<
+          _$KhatmaDatabase,
+          $StatsCoverageTable,
+          StatsCoverageData,
+          $$StatsCoverageTableFilterComposer,
+          $$StatsCoverageTableOrderingComposer,
+          $$StatsCoverageTableAnnotationComposer,
+          $$StatsCoverageTableCreateCompanionBuilder,
+          $$StatsCoverageTableUpdateCompanionBuilder,
+          (
+            StatsCoverageData,
+            BaseReferences<
+              _$KhatmaDatabase,
+              $StatsCoverageTable,
+              StatsCoverageData
+            >,
+          ),
+          StatsCoverageData,
+          PrefetchHooks Function()
+        > {
+  $$StatsCoverageTableTableManager(
+    _$KhatmaDatabase db,
+    $StatsCoverageTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$StatsCoverageTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$StatsCoverageTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$StatsCoverageTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> uid = const Value.absent(),
+                Value<bool> complete = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => StatsCoverageCompanion(
+                uid: uid,
+                complete: complete,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String uid,
+                required bool complete,
+                Value<int> rowid = const Value.absent(),
+              }) => StatsCoverageCompanion.insert(
+                uid: uid,
+                complete: complete,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$StatsCoverageTable, StatsCoverageData>(table),
+                  BaseReferences<
+                    _$KhatmaDatabase,
+                    $StatsCoverageTable,
+                    StatsCoverageData
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$StatsCoverageTableProcessedTableManager =
+    ProcessedTableManager<
+      _$KhatmaDatabase,
+      $StatsCoverageTable,
+      StatsCoverageData,
+      $$StatsCoverageTableFilterComposer,
+      $$StatsCoverageTableOrderingComposer,
+      $$StatsCoverageTableAnnotationComposer,
+      $$StatsCoverageTableCreateCompanionBuilder,
+      $$StatsCoverageTableUpdateCompanionBuilder,
+      (
+        StatsCoverageData,
+        BaseReferences<
+          _$KhatmaDatabase,
+          $StatsCoverageTable,
+          StatsCoverageData
+        >,
+      ),
+      StatsCoverageData,
+      PrefetchHooks Function()
+    >;
 
 class $KhatmaDatabaseManager {
   final _$KhatmaDatabase _db;
@@ -5135,4 +6775,10 @@ class $KhatmaDatabaseManager {
       $$WirdJournalsTableTableManager(_db, _db.wirdJournals);
   $$AccountProfilesTableTableManager get accountProfiles =>
       $$AccountProfilesTableTableManager(_db, _db.accountProfiles);
+  $$StatsAssignmentsTableTableManager get statsAssignments =>
+      $$StatsAssignmentsTableTableManager(_db, _db.statsAssignments);
+  $$StatsReadingsTableTableManager get statsReadings =>
+      $$StatsReadingsTableTableManager(_db, _db.statsReadings);
+  $$StatsCoverageTableTableManager get statsCoverage =>
+      $$StatsCoverageTableTableManager(_db, _db.statsCoverage);
 }

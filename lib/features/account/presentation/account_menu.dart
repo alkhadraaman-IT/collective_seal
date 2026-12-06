@@ -19,8 +19,8 @@ class AccountMenu extends StatelessWidget {
         ('ختماتي', 'khatmas', HomeDestination.home, 'chevron'),
         ('مذكرة الصلاة', 'prayer', HomeDestination.prayer, 'chevron'),
         ('الإشعارات', 'bell', HomeDestination.notifications, 'chevron'),
-        ('المظهر', 'appearance', HomeDestination.stats, 'muted_chevron'),
-        ('المساعدة', 'help', HomeDestination.stats, 'muted_chevron'),
+        ('المظهر', 'appearance', HomeDestination.appearance, 'muted_chevron'),
+        ('المساعدة', 'help', HomeDestination.help, 'muted_chevron'),
       ])
         AccountMenuRow(
           label,

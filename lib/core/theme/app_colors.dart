@@ -22,6 +22,7 @@ class AppColors extends ThemeExtension<AppColors> {
   Color get readingDueInk => const Color(0xFF7C4511);
   Color get readingHelpOutline => const Color(0xFFD68C45);
   Color get homeGoldTint => const Color(0xFFFAF5E8);
+  Color get statsChartBlue => const Color(0xFF1E5A80);
 
   @override
   AppColors copyWith() => this;

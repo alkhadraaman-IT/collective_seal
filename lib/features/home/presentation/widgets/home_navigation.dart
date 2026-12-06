@@ -9,6 +9,8 @@ enum HomeDestination {
   stats('الإحصاءات', 'stats'),
   prayer('الصلاة', 'prayer'),
   account('حسابي', 'account'),
+  appearance('المظهر', 'appearance'),
+  help('المساعدة', 'help'),
   notifications('الإشعارات', 'bell'),
   join('انضم لختمة', 'join'),
   create('إنشاء ختمة', 'create');
