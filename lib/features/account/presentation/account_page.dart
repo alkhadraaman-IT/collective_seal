@@ -13,9 +13,14 @@ import 'account_menu.dart';
 import 'account_widgets.dart';
 
 class AccountPage extends ConsumerStatefulWidget {
-  const AccountPage({super.key, required this.onOpenPrayer});
+  const AccountPage({
+    super.key,
+    required this.onOpenPrayer,
+    this.onOpenDestination,
+  });
 
   final void Function(BuildContext) onOpenPrayer;
+  final void Function(BuildContext, HomeDestination)? onOpenDestination;
 
   @override
   ConsumerState<AccountPage> createState() => _AccountPageState();
@@ -39,6 +44,15 @@ class _AccountPageState extends ConsumerState<AccountPage> {
         widget.onOpenPrayer(context);
       case HomeDestination.account:
         return;
+      case HomeDestination.stats:
+      case HomeDestination.appearance:
+      case HomeDestination.help:
+        final onOpen = widget.onOpenDestination;
+        if (onOpen == null) {
+          _soon();
+        } else {
+          onOpen(context, destination);
+        }
       default:
         _soon();
     }

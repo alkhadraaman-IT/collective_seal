@@ -5,6 +5,7 @@ import '../../features/home/presentation/home_page.dart';
 import '../../features/home/presentation/widgets/home_navigation.dart';
 import '../../features/khatma/presentation/create_khatma_page.dart';
 import '../../features/prayer_reminder/presentation/prayer_reminder_page.dart';
+import '../../features/stats/presentation/stats_page.dart';
 import '../../features/wird/presentation/wird_page.dart';
 import '../auth/sign_in_for_khatma.dart';
 import '../di/injection_container.dart';
@@ -14,6 +15,9 @@ abstract final class AppRouter {
   static const createKhatma = '/khatmas/create';
   static const prayerReminder = '/prayer-reminder';
   static const account = '/account';
+  static const stats = '/stats';
+  static const appearance = '/account/appearance';
+  static const help = '/account/help';
 
   static final routes = <String, WidgetBuilder>{
     '/': (_) => const HomePage(
@@ -26,7 +30,25 @@ abstract final class AppRouter {
       onOpenPrayer: (context) {
         Navigator.pushNamed(context, prayerReminder);
       },
+      onOpenDestination: _openAccountDestination,
     ),
+    stats: (context) => StatsPage(
+      onOpen: (destination) {
+        switch (destination) {
+          case HomeDestination.home:
+            Navigator.popUntil(context, ModalRoute.withName('/'));
+          case HomeDestination.account
+              when ModalRoute.of(context)?.settings.arguments == account:
+            Navigator.pop(context);
+          case HomeDestination.stats:
+            return;
+          default:
+            _openHomeDestination(context, destination);
+        }
+      },
+    ),
+    appearance: (_) => const _AccountPlaceholder('المظهر'),
+    help: (_) => const _AccountPlaceholder('المساعدة'),
   };
 
   static void _openHomeDestination(
@@ -42,8 +64,12 @@ abstract final class AppRouter {
         Navigator.pushNamed(context, prayerReminder);
       case HomeDestination.account:
         _openAccount(context);
-      case HomeDestination.join:
       case HomeDestination.stats:
+        _openStats(context);
+      case HomeDestination.appearance:
+      case HomeDestination.help:
+        _openAccountDestination(context, destination);
+      case HomeDestination.join:
       case HomeDestination.notifications:
         _unavailable(context);
     }
@@ -77,6 +103,34 @@ abstract final class AppRouter {
     await Navigator.pushNamed(context, account);
   }
 
+  static void _openAccountDestination(
+    BuildContext context,
+    HomeDestination destination,
+  ) {
+    switch (destination) {
+      case HomeDestination.stats:
+        _openStats(context, fromAccount: true);
+      case HomeDestination.appearance:
+        Navigator.pushNamed(context, appearance);
+      case HomeDestination.help:
+        Navigator.pushNamed(context, help);
+      default:
+        _unavailable(context);
+    }
+  }
+
+  static Future<void> _openStats(
+    BuildContext context, {
+    bool fromAccount = false,
+  }) async {
+    if (!await _requireSession(context) || !context.mounted) return;
+    await Navigator.pushNamed(
+      context,
+      stats,
+      arguments: fromAccount ? account : null,
+    );
+  }
+
   static Future<bool> _requireSession(BuildContext context) async {
     if (!services.isRegistered<SignInForKhatma>()) return true;
     final signIn = services<SignInForKhatma>();
@@ -87,4 +141,15 @@ abstract final class AppRouter {
         ) ==
         true;
   }
+}
+
+class _AccountPlaceholder extends StatelessWidget {
+  const _AccountPlaceholder(this.title);
+  final String title;
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: Text(title)),
+    body: const Center(child: Text('قريبًا')),
+  );
 }

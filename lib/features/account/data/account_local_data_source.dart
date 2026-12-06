@@ -62,6 +62,15 @@ class AccountLocalDataSource {
     final memberGroupIds = memberships.map((row) => row.khatmaId);
 
     await (db.delete(
+      db.statsAssignments,
+    )..where((row) => row.uid.equals(uid))).go();
+    await (db.delete(
+      db.statsReadings,
+    )..where((row) => row.uid.equals(uid))).go();
+    await (db.delete(
+      db.statsCoverage,
+    )..where((row) => row.uid.equals(uid))).go();
+    await (db.delete(
       db.accountProfiles,
     )..where((row) => row.uid.equals(uid))).go();
     await (db.delete(

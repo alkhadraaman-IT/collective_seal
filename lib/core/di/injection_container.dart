@@ -24,6 +24,7 @@ import '../../features/wird/domain/wird_use_cases.dart';
 import '../auth/sign_in_for_khatma.dart';
 import '../utils/app_logger.dart';
 import 'prayer_dependencies.dart';
+import 'stats_dependencies.dart';
 
 final services = GetIt.instance;
 
@@ -117,6 +118,7 @@ Future<void> configureDependencies() async {
   services.registerLazySingleton(() => WatchAccountUseCase(services()));
   services.registerLazySingleton(() => SignOutAccountUseCase(services()));
   services.registerLazySingleton(() => RetryAccountSyncUseCase(services()));
+  configureStatsDependencies(services);
 }
 
 Future<void> _initializeFirebase() async {

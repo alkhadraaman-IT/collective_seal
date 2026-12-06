@@ -89,6 +89,7 @@ flutter:
     - assets/home/
     - assets/account/
     - assets/wird/
+    - assets/stats/
   fonts:
     - family: Cairo
       fonts:
