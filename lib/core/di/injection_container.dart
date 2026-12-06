@@ -23,6 +23,7 @@ import '../../features/wird/data/drift_wird_repository.dart';
 import '../../features/wird/domain/wird_use_cases.dart';
 import '../auth/sign_in_for_khatma.dart';
 import '../utils/app_logger.dart';
+import 'member_management_dependencies.dart';
 import 'prayer_dependencies.dart';
 
 final services = GetIt.instance;
@@ -54,6 +55,7 @@ Future<void> configureDependencies() async {
       ),
     );
   }
+  configureMemberManagementDependencies(services);
   final repository = KhatmaRepositoryImpl(
     services(),
     services.isRegistered<KhatmaRemoteDataSource>()

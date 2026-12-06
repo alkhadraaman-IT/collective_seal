@@ -2,6 +2,7 @@ import 'package:drift/drift.dart';
 
 import '../../account/data/account_local_data_source.dart';
 import '../../home/data/home_readings.dart';
+import '../../member_management/data/member_roster_tables.dart';
 import '../../wird/data/wird_journals.dart';
 import '../domain/khatma.dart';
 
@@ -64,13 +65,15 @@ class KhatmaProfiles extends Table {
     HomeReadings,
     WirdJournals,
     AccountProfiles,
+    MemberRosterHeaders,
+    MemberRosterEntries,
   ],
 )
 class KhatmaDatabase extends _$KhatmaDatabase {
   KhatmaDatabase(super.executor);
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -78,6 +81,10 @@ class KhatmaDatabase extends _$KhatmaDatabase {
       if (from < 2) await migrator.createTable(homeReadings);
       if (from < 3) await migrator.createTable(wirdJournals);
       if (from < 4) await migrator.createTable(accountProfiles);
+      if (from < 5) {
+        await migrator.createTable(memberRosterHeaders);
+        await migrator.createTable(memberRosterEntries);
+      }
     },
   );
 }

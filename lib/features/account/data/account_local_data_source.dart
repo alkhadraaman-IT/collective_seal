@@ -55,6 +55,12 @@ class AccountLocalDataSource {
   }
 
   Future<void> clear(String uid) async {
+    await (db.delete(
+      db.memberRosterEntries,
+    )..where((row) => row.adminId.equals(uid))).go();
+    await (db.delete(
+      db.memberRosterHeaders,
+    )..where((row) => row.adminId.equals(uid))).go();
     final members = db.khatmaMembers;
     final memberships = await (db.select(
       members,

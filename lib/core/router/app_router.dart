@@ -4,6 +4,7 @@ import '../../features/account/presentation/account_page.dart';
 import '../../features/home/presentation/home_page.dart';
 import '../../features/home/presentation/widgets/home_navigation.dart';
 import '../../features/khatma/presentation/create_khatma_page.dart';
+import '../../features/member_management/presentation/member_management_page.dart';
 import '../../features/prayer_reminder/presentation/prayer_reminder_page.dart';
 import '../../features/wird/presentation/wird_page.dart';
 import '../auth/sign_in_for_khatma.dart';
@@ -14,6 +15,7 @@ abstract final class AppRouter {
   static const createKhatma = '/khatmas/create';
   static const prayerReminder = '/prayer-reminder';
   static const account = '/account';
+  static const memberManagement = '/khatmas/members';
 
   static final routes = <String, WidgetBuilder>{
     '/': (_) => const HomePage(
@@ -54,7 +56,20 @@ abstract final class AppRouter {
       context,
       MaterialPageRoute(
         settings: const RouteSettings(name: '/wird'),
-        builder: (_) => WirdPage(khatmaId: khatmaId),
+        builder: (_) => WirdPage(
+          khatmaId: khatmaId,
+          onManageMembers: _openMemberManagement,
+        ),
+      ),
+    );
+  }
+
+  static void _openMemberManagement(BuildContext context, String khatmaId) {
+    Navigator.push<void>(
+      context,
+      MaterialPageRoute(
+        settings: const RouteSettings(name: memberManagement),
+        builder: (_) => MemberManagementPage(khatmaId: khatmaId),
       ),
     );
   }
