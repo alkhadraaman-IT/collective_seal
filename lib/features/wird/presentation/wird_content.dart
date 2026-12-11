@@ -18,6 +18,8 @@ class WirdContent extends StatefulWidget {
     required this.onNote,
     required this.onRead,
     required this.onHelp,
+    this.onClaim,
+    this.onVolunteerRead,
   });
 
   final HomeKhatma assignment;
@@ -26,6 +28,8 @@ class WirdContent extends StatefulWidget {
   final Future<Failure?> Function(String) onNote;
   final Future<Failure?> Function() onRead;
   final Future<Failure?> Function() onHelp;
+  final Future<Failure?> Function(int)? onClaim;
+  final Future<Failure?> Function(int)? onVolunteerRead;
 
   @override
   State<WirdContent> createState() => _WirdContentState();
@@ -61,6 +65,9 @@ class _WirdContentState extends State<WirdContent> {
     final colors = context.colors;
     final card = widget.assignment;
     final enabled = card.canRead && !_busy;
+    final assignments = card.volunteerAssignments
+        .where((row) => row.canClaim || row.readerUid == card.memberUid)
+        .toList();
     return LayoutBuilder(
       builder: (context, constraints) {
         final padding = EdgeInsets.symmetric(horizontal: 16.w, vertical: 24.h);
@@ -137,6 +144,56 @@ class _WirdContentState extends State<WirdContent> {
                     ),
                   ],
                 ),
+                if (assignments.isNotEmpty)
+                  WirdPanel(
+                    padding: 16,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      spacing: 8.h,
+                      children: [
+                        Text(
+                          'التطوع للقراءة',
+                          style: homeText(15, 20, colors.ink, strong: true),
+                        ),
+                        if (widget.offline &&
+                            assignments.any((row) => row.canClaim))
+                          const Text('يلزم الاتصال بالإنترنت للتطوع.'),
+                        for (final row in assignments)
+                          Row(
+                            children: [
+                              Expanded(
+                                child: Text('الجزء ${homeNumber(row.juz)}'),
+                              ),
+                              if (row.isDone)
+                                const Text('تم تسجيل القراءة')
+                              else if (row.canClaim)
+                                TextButton(
+                                  onPressed:
+                                      _busy ||
+                                          widget.offline ||
+                                          widget.onClaim == null
+                                      ? null
+                                      : () => _run(
+                                          () => widget.onClaim!(row.slot),
+                                        ),
+                                  child: const Text('تطوع للقراءة'),
+                                )
+                              else
+                                TextButton(
+                                  onPressed:
+                                      _busy || widget.onVolunteerRead == null
+                                      ? null
+                                      : () => _run(
+                                          () =>
+                                              widget.onVolunteerRead!(row.slot),
+                                        ),
+                                  child: const Text('تم القراءة'),
+                                ),
+                            ],
+                          ),
+                      ],
+                    ),
+                  ),
               ],
             ),
           ),

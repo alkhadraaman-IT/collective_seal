@@ -14,6 +14,7 @@ typedef HomeRemoteGroup = ({
 class HomeRemoteSnapshot {
   const HomeRemoteSnapshot(
     this.groups, {
+    this.vacancies = const {},
     this.revoked = const {},
     this.unavailable = const {},
     this.offline = false,
@@ -21,6 +22,7 @@ class HomeRemoteSnapshot {
   });
 
   final List<HomeRemoteGroup> groups;
+  final Map<String, List<VacantAssignment>> vacancies;
   final Set<String> revoked;
   final Set<String> unavailable;
   final bool offline;
@@ -32,6 +34,16 @@ abstract interface class HomeRemoteDataSource {
   Stream<String?> get accountChanges;
   Future<HomeRemoteSnapshot> fetch(SessionToken session, DateTime now);
   Future<void> syncReading(SessionToken session, HomeReading reading);
+}
+
+abstract interface class VolunteerRemoteDataSource {
+  Future<VacantAssignment> claimVacancy(
+    SessionToken session,
+    String khatmaId,
+    int cycle,
+    int slot,
+    DateTime Function() clock,
+  );
 }
 
 bool isHomeOffline(FirebaseException error) => const {

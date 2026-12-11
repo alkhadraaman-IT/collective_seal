@@ -122,8 +122,18 @@ class HomeCard extends StatelessWidget {
             color: colors.outline.withValues(alpha: .8),
           ),
           HomeReadingStatus(card: card),
-          if (active) ...[
+          if (cycle > 0) ...[
+            if (card.vacanciesKnown)
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: Text(
+                  'المقاعد الشاغرة: ${homeNumber(card.vacantSeats)} أجزاء',
+                  style: homeText(13, 20, colors.muted),
+                ),
+              ),
             HomeProgress(completed: card.completedSlots),
+          ],
+          if (active)
             Padding(
               padding: EdgeInsets.only(top: 4.h),
               child: SizedBox(
@@ -136,7 +146,6 @@ class HomeCard extends StatelessWidget {
                 ),
               ),
             ),
-          ],
           if (card.syncError case final error?)
             Align(
               alignment: AlignmentDirectional.centerStart,

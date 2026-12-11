@@ -107,6 +107,15 @@ class AccountLocalDataSource {
     await (db.delete(
       db.khatmaMembers,
     )..where((row) => row.uid.equals(uid))).go();
+    await (db.delete(db.vacantAssignments)..where(
+          (row) =>
+              row.khatmaId.isIn(memberGroupIds) &
+              notExistsQuery(
+                db.select(members)
+                  ..where((member) => member.khatmaId.equalsExp(row.khatmaId)),
+              ),
+        ))
+        .go();
     await (db.delete(db.khatmaSlots)..where((row) => row.uid.equals(uid))).go();
     final group = db.khatmasTable;
     final slots = db.khatmaSlots;

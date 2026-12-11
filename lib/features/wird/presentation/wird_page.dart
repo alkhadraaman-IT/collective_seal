@@ -100,6 +100,8 @@ class WirdPage extends ConsumerWidget {
                 onNote: actions.saveNote,
                 onRead: actions.markRead,
                 onHelp: actions.queueHelp,
+                onClaim: actions.claimVacancy,
+                onVolunteerRead: actions.markVolunteerRead,
               ),
             );
           },

@@ -18,6 +18,7 @@ class HomeLocalDataSource {
     int expectedCycle,
     DateTime now, {
     bool Function()? isCurrent,
+    int? volunteerSlot,
   }) => db.transaction(() async {
     if (isCurrent != null && !isCurrent()) {
       throw const Failure('تغيّر الحساب. حاول مجددًا.');
@@ -41,22 +42,47 @@ class HomeLocalDataSource {
     if (cycle.number == 0 || cycle.number != expectedCycle) {
       throw const Failure('تغيّرت الدورة. حاول مجددًا.');
     }
+    final slot = volunteerSlot ?? member.slot;
+    final vacancy =
+        await (db.select(db.vacantAssignments)..where(
+              (row) =>
+                  row.khatmaId.equals(id) &
+                  row.cycle.equals(expectedCycle) &
+                  row.slot.equals(slot),
+            ))
+            .getSingleOrNull();
+    if (volunteerSlot != null
+        ? vacancy?.readerUid != uid
+        : vacancy?.readerUid != null) {
+      throw const Failure('تعذّر تسجيل القراءة لهذا المقعد.');
+    }
     await db
         .into(db.homeReadings)
         .insert(
           HomeReading(
             khatmaId: id,
-            assignmentId: khatma.schedule == null
+            assignmentId: volunteerSlot == null && khatma.schedule == null
                 ? HomeReadingModel.legacyId(cycle.number, uid)
-                : HomeReadingModel.assignmentId(cycle.number, member.slot),
+                : HomeReadingModel.assignmentId(cycle.number, slot),
             cycle: cycle.number,
             uid: uid,
-            slot: member.slot,
-            juz: cycle.juzFor(member.slot),
+            slot: slot,
+            juz: cycle.juzFor(slot),
             doneAt: now,
             pendingSync: true,
           ),
           mode: InsertMode.insertOrIgnore,
+          onConflict: volunteerSlot == null
+              ? null
+              : DoUpdate(
+                  (_) => HomeReadingsCompanion(
+                    pendingSync: const Value(true),
+                    syncError: const Value(null),
+                    doneAt: Value(now),
+                  ),
+                  where: (existing) =>
+                      existing.uid.equals(uid) & existing.syncError.isNotNull(),
+                ),
         );
   });
 
@@ -96,7 +122,7 @@ class HomeLocalDataSource {
           (row) =>
               row.khatmaId.equals(reading.khatmaId) &
               row.assignmentId.equals(reading.assignmentId) &
-              row.uid.equals(reading.uid) &
+              row.uid.equalsNullable(reading.uid) &
               row.pendingSync,
         ))
         .write(

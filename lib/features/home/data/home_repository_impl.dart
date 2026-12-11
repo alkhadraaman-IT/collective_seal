@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:dartz/dartz.dart';
 
 import '../../../core/auth/session_coordinator.dart';
@@ -77,8 +78,9 @@ class HomeRepositoryImpl implements HomeRepository {
   Future<Either<Failure, Unit>> markRead(
     String khatmaId,
     int expectedCycle,
-    String expectedUid,
-  ) async {
+    String expectedUid, {
+    int? volunteerSlot,
+  }) async {
     final uid = _remote?.uid;
     if (uid == null) return left(const Failure('سجّل الدخول لتسجيل القراءة.'));
     if (uid != expectedUid) {
@@ -97,6 +99,7 @@ class HomeRepositoryImpl implements HomeRepository {
         expectedCycle,
         _clock(),
         isCurrent: isCurrent,
+        volunteerSlot: volunteerSlot,
       );
       if (!_sessions.sameSession(session)) {
         return left(const Failure('تغيّر الحساب. حاول مجددًا.'));
@@ -109,4 +112,45 @@ class HomeRepositoryImpl implements HomeRepository {
       return left(const Failure('تعذّر حفظ القراءة على هذا الجهاز.'));
     }
   }
+
+  @override
+  Future<Either<Failure, Unit>> claimVacancy(
+    String khatmaId,
+    int expectedCycle,
+    String expectedUid,
+    int slot,
+  ) async {
+    final remote = _remote;
+    final sync = _sync;
+    final session = _sessions.capture(expectedUid, 'Volunteer claim');
+    if (session == null) {
+      return left(const Failure('تغيّر الحساب. حاول مجددًا.'));
+    }
+    if (remote is! VolunteerRemoteDataSource || sync == null) {
+      return left(_claimOffline);
+    }
+    try {
+      await sync.claimVacancy(
+        remote as VolunteerRemoteDataSource,
+        session,
+        khatmaId,
+        expectedCycle,
+        slot,
+        _clock,
+      );
+      return right(unit);
+    } on Failure catch (failure) {
+      unawaited(sync.refresh(session, _clock()));
+      return left(failure);
+    } on StaleSession {
+      return left(const Failure('تغيّر الحساب. حاول مجددًا.'));
+    } on FirebaseException catch (error) {
+      return left(isHomeOffline(error) ? _claimOffline : _claimFailed);
+    } on Exception {
+      return left(_claimFailed);
+    }
+  }
+
+  static const _claimOffline = Failure('يلزم الاتصال بالإنترنت للتطوع.');
+  static const _claimFailed = Failure('تعذّر التطوع للقراءة. حاول مجددًا.');
 }

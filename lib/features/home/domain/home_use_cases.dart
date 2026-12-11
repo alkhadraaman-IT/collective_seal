@@ -9,7 +9,14 @@ abstract interface class HomeRepository {
   Future<Either<Failure, Unit>> markRead(
     String khatmaId,
     int expectedCycle,
+    String expectedUid, {
+    int? volunteerSlot,
+  });
+  Future<Either<Failure, Unit>> claimVacancy(
+    String khatmaId,
+    int expectedCycle,
     String expectedUid,
+    int slot,
   );
 }
 
@@ -29,12 +36,29 @@ class MarkReadingUseCase {
 
   final HomeRepository _repository;
 
-  Future<Either<Failure, Unit>> call(HomeKhatma khatma) {
+  Future<Either<Failure, Unit>> call(HomeKhatma khatma, {int? volunteerSlot}) {
     AppLogger.log('🚀 Executing: MarkReadingUseCase');
     return _repository.markRead(
       khatma.khatma.id,
       khatma.cycle.number,
       khatma.memberUid,
+      volunteerSlot: volunteerSlot,
+    );
+  }
+}
+
+class ClaimVacancyUseCase {
+  const ClaimVacancyUseCase(this._repository);
+
+  final HomeRepository _repository;
+
+  Future<Either<Failure, Unit>> call(HomeKhatma khatma, int slot) {
+    AppLogger.log('ClaimVacancyUseCase: started');
+    return _repository.claimVacancy(
+      khatma.khatma.id,
+      khatma.cycle.number,
+      khatma.memberUid,
+      slot,
     );
   }
 }

@@ -3,6 +3,7 @@ import 'package:drift/drift.dart';
 import '../../../core/theme/data/theme_settings.dart';
 import '../../account/data/account_local_data_source.dart';
 import '../../home/data/home_readings.dart';
+import '../../home/data/vacant_assignments.dart';
 import '../../member_management/data/member_roster_tables.dart';
 import '../../stats/data/stats_tables.dart';
 import '../../wird/data/wird_journals.dart';
@@ -74,6 +75,7 @@ class KhatmaProfiles extends Table {
     KhatmaMembers,
     KhatmaProfiles,
     HomeReadings,
+    VacantAssignments,
     WirdJournals,
     AccountProfiles,
     StatsAssignments,
@@ -88,7 +90,7 @@ class KhatmaDatabase extends _$KhatmaDatabase {
   KhatmaDatabase(super.executor);
 
   @override
-  int get schemaVersion => 8;
+  int get schemaVersion => 9;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -129,6 +131,12 @@ class KhatmaDatabase extends _$KhatmaDatabase {
             ),
           );
         }
+      }
+      if (from < 9) {
+        if (from == 8) {
+          await migrator.alterTable(TableMigration(homeReadings));
+        }
+        await migrator.createTable(vacantAssignments);
       }
     }),
   );

@@ -61,6 +61,29 @@ class HomeSync {
     }
   });
 
+  Future<void> claimVacancy(
+    VolunteerRemoteDataSource remote,
+    SessionToken session,
+    String khatmaId,
+    int cycle,
+    int slot,
+    DateTime Function() clock,
+  ) => _schedule(session, () async {
+    _sessions.validate(session, 'Volunteer claim start');
+    final assignment = await remote.claimVacancy(
+      session,
+      khatmaId,
+      cycle,
+      slot,
+      clock,
+    );
+    final db = _local.db;
+    await db.transaction(() async {
+      _sessions.validate(session, 'Volunteer claim cache');
+      await db.into(db.vacantAssignments).insertOnConflictUpdate(assignment);
+    });
+  });
+
   Future<T> _schedule<T>(SessionToken session, Future<T> Function() task) {
     final next = (_tails[session] ?? Future<void>.value()).then((_) => task());
     final tail = next.then<void>((_) {}, onError: (Object _, StackTrace _) {});

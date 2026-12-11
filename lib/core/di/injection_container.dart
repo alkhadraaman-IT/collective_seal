@@ -110,6 +110,7 @@ Future<void> configureDependencies() async {
     () => services<HomeRepositoryImpl>(),
   );
   services.registerLazySingleton(() => WatchHomeUseCase(services()));
+  services.registerLazySingleton(() => ClaimVacancyUseCase(services()));
   services.registerLazySingleton(() => MarkReadingUseCase(services()));
   services.registerLazySingleton<WirdRepository>(
     () => DriftWirdRepository(

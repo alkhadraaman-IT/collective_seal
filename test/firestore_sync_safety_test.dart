@@ -2,9 +2,13 @@ import 'dart:async';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:collective_seal/core/auth/session_coordinator.dart';
+import 'package:collective_seal/core/errors/failure.dart';
 import 'package:collective_seal/features/home/data/firestore_home_data_source.dart';
 import 'package:collective_seal/features/home/data/home_local_data_source.dart';
+import 'package:collective_seal/features/home/data/home_local_snapshot.dart';
+import 'package:collective_seal/features/home/data/home_repository_impl.dart';
 import 'package:collective_seal/features/home/data/home_sync.dart';
+import 'package:collective_seal/features/home/domain/home_use_cases.dart';
 import 'package:collective_seal/features/khatma/data/khatma_database.dart';
 import 'package:collective_seal/features/khatma/data/khatma_local_data_source.dart';
 import 'package:collective_seal/features/khatma/data/khatma_model.dart';
@@ -46,25 +50,35 @@ class _Firestore extends Fake implements FirebaseFirestore {
     Duration timeout = const Duration(seconds: 30),
     int maxAttempts = 5,
   }) async {
-    var transaction = _Transaction(this);
-    var result = await transactionHandler(transaction);
-    final retry = beforeRetry;
-    if (retry != null) {
-      await retry();
-      transaction = _Transaction(this);
-      result = await transactionHandler(transaction);
+    for (var attempt = 0; attempt < maxAttempts; attempt++) {
+      final transaction = _Transaction(this);
+      final result = await transactionHandler(transaction);
+      final retry = beforeRetry;
+      if (attempt == 0 && retry != null) {
+        await retry();
+        continue;
+      }
+      if (transaction.reads.entries.any(
+        (entry) => documents[entry.key] != entry.value,
+      )) {
+        continue;
+      }
+      documents.addAll(transaction.staged);
+      writes.addAll(transaction.staged.keys);
+      return result;
     }
-    documents.addAll(transaction.staged);
-    writes.addAll(transaction.staged.keys);
-    return result;
+    throw StateError('Transaction retry limit exceeded');
   }
 }
 
+typedef _Filter = bool Function(String, _Data);
+
 // ignore: subtype_of_sealed_class
 class _Collection extends Fake implements CollectionReference<_Data> {
-  _Collection(this.store, this.path);
+  _Collection(this.store, this.path, [this.filters = const []]);
 
   final _Firestore store;
+  final List<_Filter> filters;
   @override
   final String path;
 
@@ -75,9 +89,19 @@ class _Collection extends Fake implements CollectionReference<_Data> {
   @override
   Future<QuerySnapshot<_Data>> get([GetOptions? options]) async {
     store.check(path);
+    final ids =
+        store.queryIds[path] ??
+        [
+          for (final key in store.documents.keys)
+            if (key.startsWith('$path/') &&
+                !key.substring(path.length + 1).contains('/'))
+              key.substring(path.length + 1),
+        ];
     return _Query([
-      for (final id in store.queryIds[path] ?? const <String>[])
-        _QueryDocument(id, store.documents['$path/$id'] ?? {}),
+      for (final id in ids)
+        if (store.documents['$path/$id'] ?? {} case final data
+            when filters.every((filter) => filter(id, data)))
+          _QueryDocument(id, data),
     ]);
   }
 
@@ -95,7 +119,24 @@ class _Collection extends Fake implements CollectionReference<_Data> {
     Iterable<Object?>? whereIn,
     Iterable<Object?>? whereNotIn,
     bool? isNull,
-  }) => this;
+  }) => _filtered((id, data) {
+    final value = field == FieldPath.documentId ? id : data[field];
+    return whereIn?.contains(value) ?? value == isEqualTo;
+  });
+
+  @override
+  Query<_Data> orderBy(Object field, {bool descending = false}) => this;
+
+  @override
+  Query<_Data> startAt(Iterable<Object?> values) =>
+      _filtered((id, _) => id.compareTo(values.single as String) >= 0);
+
+  @override
+  Query<_Data> endBefore(Iterable<Object?> values) =>
+      _filtered((id, _) => id.compareTo(values.single as String) < 0);
+
+  _Collection _filtered(_Filter filter) =>
+      _Collection(store, path, [...filters, filter]);
 }
 
 // ignore: subtype_of_sealed_class
@@ -154,15 +195,29 @@ class _Transaction extends Fake implements Transaction {
 
   final _Firestore store;
   final staged = <String, _Data>{};
+  final reads = <String, _Data?>{};
 
   @override
   Future<DocumentSnapshot<T>> get<T extends Object?>(
     DocumentReference<T> ref,
-  ) async => _Snapshot<T>(await store.read(ref.path) as T?);
+  ) async {
+    final value = await store.read(ref.path);
+    reads[ref.path] = value;
+    return _Snapshot<T>(value as T?);
+  }
 
   @override
   Transaction set<T>(DocumentReference<T> ref, T data, [SetOptions? options]) {
     staged[ref.path] = Map<String, dynamic>.from(data as Map);
+    return this;
+  }
+
+  @override
+  Transaction update(DocumentReference ref, Map<Object, Object?> data) {
+    staged[ref.path] = {
+      ...?reads[ref.path],
+      ...Map<String, dynamic>.from(data),
+    };
     return this;
   }
 }
@@ -173,8 +228,9 @@ class _Auth extends Fake implements FirebaseAuth {
 }
 
 class _User extends Fake implements User {
+  _User([this.uid = 'reader']);
   @override
-  String get uid => 'reader';
+  final String uid;
 }
 
 final _date = DateTime.utc(2026, 12, 5);
@@ -202,6 +258,19 @@ KhatmaMember _member(String id) => KhatmaMember(
   standby: false,
 );
 
+void _seedGroup(_Firestore store) {
+  store.documents.addAll({
+    'khatmas/group': _group('group').toFirestore(),
+    'khatmas/group/slots/0': {'uid': 'reader'},
+    'khatmas/group/slots/1': {'uid': 'other'},
+    'khatmas/group/slots/3': {'uid': null},
+    'khatmas/group/members/reader': {'slot': 0},
+    'khatmas/group/members/other': {'slot': 1},
+    'users/reader/memberships/group': {},
+    'users/other/memberships/group': {},
+  });
+}
+
 void main() {
   late _Firestore store;
   late _Auth auth;
@@ -221,6 +290,178 @@ void main() {
   });
 
   tearDown(() => sessions.close());
+
+  test(
+    'an understaffed cycle creates vacancies and a departure adds a seat',
+    () async {
+      _seedGroup(store);
+      final db = KhatmaDatabase(NativeDatabase.memory());
+      addTearDown(db.close);
+      final home = HomeSync(
+        HomeLocalDataSource(db),
+        FirestoreHomeDataSource(store, khatma, sessions),
+        sessions,
+      );
+
+      await home.refresh(token, _date.subtract(const Duration(seconds: 1)));
+      expect(store.writes, isEmpty);
+      expect((await db.select(db.vacantAssignments).get()), isEmpty);
+
+      expect((await home.refresh(token, _date)).error, isNull);
+      final card = (await HomeLocalSnapshot(
+        db,
+      ).snapshot('reader', _date)).khatmas.single;
+      expect(card.vacantSeats, 28);
+      expect(card.completedSlots, 0);
+      expect(
+        card.volunteerAssignments.map((row) => row.juz),
+        orderedEquals([for (var juz = 3; juz <= 30; juz++) juz]),
+      );
+      expect(store.documents['khatmas/group/assignments/c1_s2'], {
+        'cycle': 1,
+        'slot': 2,
+        'juz': 3,
+        'uid': null,
+        'readerUid': null,
+        'status': 'شاغر',
+      });
+
+      store.documents['khatmas/group/readings/1_other'] = {
+        'juz': 2,
+        'doneAt': Timestamp.fromDate(_date),
+      };
+      store.documents['khatmas/group/readings/c1_s4'] = {
+        'juz': 5,
+        'uid': null,
+        'doneAt': Timestamp.fromDate(_date),
+      };
+      store.documents.remove('khatmas/group/slots/1');
+      store.documents.remove('khatmas/group/members/other');
+      await home.refresh(token, _date);
+      final updated = (await HomeLocalSnapshot(
+        db,
+      ).snapshot('reader', _date)).khatmas.single;
+      expect(updated.vacantSeats, 29);
+      expect(updated.completedSlots, 2);
+      expect(updated.volunteerAssignments.first.isDone, isTrue);
+      expect(updated.volunteerAssignments.first.canClaim, isFalse);
+      expect(
+        store.documents['khatmas/group/assignments/c1_s1']?['uid'],
+        isNull,
+      );
+    },
+  );
+
+  test(
+    'one member claims multiple Juz and their completions count once per seat',
+    () async {
+      _seedGroup(store);
+      final db = KhatmaDatabase(NativeDatabase.memory());
+      addTearDown(db.close);
+      final local = HomeLocalDataSource(db);
+      final remote = FirestoreHomeDataSource(store, khatma, sessions);
+      await HomeSync(local, remote, sessions).refresh(token, _date);
+      final repository = HomeRepositoryImpl(
+        local,
+        remote,
+        sessions,
+        clock: () => _date,
+      );
+      final claim = ClaimVacancyUseCase(repository);
+      final mark = MarkReadingUseCase(repository);
+      final snapshot = HomeLocalSnapshot(db);
+      final card = (await snapshot.snapshot('reader', _date)).khatmas.single;
+
+      expect((await claim(card, 2)).isRight(), isTrue);
+      expect((await claim(card, 3)).isRight(), isTrue);
+      expect((await claim(card, 2)).isRight(), isTrue);
+      final claimed = (await snapshot.snapshot('reader', _date)).khatmas.single;
+      expect(
+        claimed.volunteerAssignments
+            .where((row) => row.readerUid == 'reader')
+            .map((row) => row.slot),
+        [2, 3],
+      );
+      expect(claimed.vacantSeats, 28);
+
+      for (final slot in [2, 3]) {
+        expect((await mark(claimed, volunteerSlot: slot)).isRight(), isTrue);
+      }
+      await repository.syncPending(token);
+      await HomeSync(local, remote, sessions).refresh(token, _date);
+      final completed = (await snapshot.snapshot(
+        'reader',
+        _date,
+      )).khatmas.single;
+      expect(completed.completedSlots, 2);
+      expect(completed.isDone, isFalse);
+      expect(completed.vacantSeats, 28);
+      expect(
+        store.documents['khatmas/group/readings/c1_s2'],
+        containsPair('uid', null),
+      );
+      expect(
+        store.documents['khatmas/group/readings/c1_s3'],
+        containsPair('readerUid', 'reader'),
+      );
+      expect(store.documents['khatmas/group/slots/3'], {'uid': null});
+      expect(
+        store.documents['khatmas/group/assignments/c1_s3'],
+        containsPair('status', 'شاغر'),
+      );
+    },
+  );
+
+  test('concurrent claims of one seat commit once and the other transaction retries', () async {
+    _seedGroup(store);
+    final remote = FirestoreHomeDataSource(store, khatma, sessions);
+    await remote.fetch(token, _date);
+    final otherAuth = _Auth()..currentUser = _User('other');
+    final otherSessions = SessionCoordinator(
+      () => otherAuth.currentUser?.uid,
+      const Stream.empty(),
+    );
+    addTearDown(otherSessions.close);
+    final other = FirestoreHomeDataSource(
+      store,
+      FirestoreKhatmaDataSource(store, otherAuth),
+      otherSessions,
+    );
+    final otherToken = otherSessions.capture('other', 'test')!;
+    final bothRead = Completer<void>();
+    var competingReads = 0;
+    store.beforeRead = (path) async {
+      if (path != 'khatmas/group/readings/c1_s2') return;
+      if (++competingReads == 2) bothRead.complete();
+      await bothRead.future;
+    };
+
+    Future<Object> claim(
+      FirestoreHomeDataSource source,
+      SessionToken session,
+    ) async {
+      try {
+        return await source.claimVacancy(session, 'group', 1, 2, () => _date);
+      } on Failure catch (failure) {
+        return failure;
+      }
+    }
+
+    store.writes.clear();
+    final results = await Future.wait([
+      claim(remote, token),
+      claim(other, otherToken),
+    ]);
+    final winner = results.whereType<VacantAssignment>().single;
+    final loser = results.whereType<Failure>().single;
+    expect(loser.message, 'هذا الجزء غير متاح للتطوع الآن.');
+    expect(store.writes, ['khatmas/group/assignments/c1_s2']);
+    expect(
+      store.documents[store.writes.single]?['readerUid'],
+      winner.readerUid,
+    );
+    expect(competingReads, 3);
+  });
 
   test('Home applies per-group denial and success while retaining a transient failure', () async {
     final db = KhatmaDatabase(NativeDatabase.memory());
@@ -285,7 +526,13 @@ void main() {
     );
     expect((await db.select(db.homeReadings).getSingle()).pendingSync, isTrue);
     expect(await local.pending('reader'), isEmpty);
-    expect(store.writes, isEmpty);
+    expect(store.writes, hasLength(29));
+    expect(
+      store.writes.every(
+        (path) => path.startsWith('khatmas/kept/assignments/'),
+      ),
+      isTrue,
+    );
   });
 
   test('Home ignores a group denial returned to a previous session', () async {

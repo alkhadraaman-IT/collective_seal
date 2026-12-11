@@ -2179,9 +2179,9 @@ class $HomeReadingsTable extends HomeReadings
   late final GeneratedColumn<String> uid = GeneratedColumn<String>(
     'uid',
     aliasedName,
-    false,
+    true,
     type: DriftSqlType.string,
-    requiredDuringInsert: true,
+    requiredDuringInsert: false,
   );
   static const VerificationMeta _slotMeta = const VerificationMeta('slot');
   @override
@@ -2313,8 +2313,6 @@ class $HomeReadingsTable extends HomeReadings
         _uidMeta,
         uid.isAcceptableOrUnknown(data['uid']!, _uidMeta),
       );
-    } else if (isInserting) {
-      context.missing(_uidMeta);
     }
     if (data.containsKey('slot')) {
       context.handle(
@@ -2396,7 +2394,7 @@ class $HomeReadingsTable extends HomeReadings
       uid: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}uid'],
-      )!,
+      ),
       slot: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}slot'],
@@ -2438,7 +2436,7 @@ class HomeReading extends DataClass implements Insertable<HomeReading> {
   final String khatmaId;
   final String assignmentId;
   final int cycle;
-  final String uid;
+  final String? uid;
   final int slot;
   final int juz;
   final DateTime doneAt;
@@ -2450,7 +2448,7 @@ class HomeReading extends DataClass implements Insertable<HomeReading> {
     required this.khatmaId,
     required this.assignmentId,
     required this.cycle,
-    required this.uid,
+    this.uid,
     required this.slot,
     required this.juz,
     required this.doneAt,
@@ -2465,7 +2463,9 @@ class HomeReading extends DataClass implements Insertable<HomeReading> {
     map['khatma_id'] = Variable<String>(khatmaId);
     map['assignment_id'] = Variable<String>(assignmentId);
     map['cycle'] = Variable<int>(cycle);
-    map['uid'] = Variable<String>(uid);
+    if (!nullToAbsent || uid != null) {
+      map['uid'] = Variable<String>(uid);
+    }
     map['slot'] = Variable<int>(slot);
     map['juz'] = Variable<int>(juz);
     map['done_at'] = Variable<DateTime>(doneAt);
@@ -2487,7 +2487,7 @@ class HomeReading extends DataClass implements Insertable<HomeReading> {
       khatmaId: Value(khatmaId),
       assignmentId: Value(assignmentId),
       cycle: Value(cycle),
-      uid: Value(uid),
+      uid: uid == null && nullToAbsent ? const Value.absent() : Value(uid),
       slot: Value(slot),
       juz: Value(juz),
       doneAt: Value(doneAt),
@@ -2511,7 +2511,7 @@ class HomeReading extends DataClass implements Insertable<HomeReading> {
       khatmaId: serializer.fromJson<String>(json['khatmaId']),
       assignmentId: serializer.fromJson<String>(json['assignmentId']),
       cycle: serializer.fromJson<int>(json['cycle']),
-      uid: serializer.fromJson<String>(json['uid']),
+      uid: serializer.fromJson<String?>(json['uid']),
       slot: serializer.fromJson<int>(json['slot']),
       juz: serializer.fromJson<int>(json['juz']),
       doneAt: serializer.fromJson<DateTime>(json['doneAt']),
@@ -2528,7 +2528,7 @@ class HomeReading extends DataClass implements Insertable<HomeReading> {
       'khatmaId': serializer.toJson<String>(khatmaId),
       'assignmentId': serializer.toJson<String>(assignmentId),
       'cycle': serializer.toJson<int>(cycle),
-      'uid': serializer.toJson<String>(uid),
+      'uid': serializer.toJson<String?>(uid),
       'slot': serializer.toJson<int>(slot),
       'juz': serializer.toJson<int>(juz),
       'doneAt': serializer.toJson<DateTime>(doneAt),
@@ -2543,7 +2543,7 @@ class HomeReading extends DataClass implements Insertable<HomeReading> {
     String? khatmaId,
     String? assignmentId,
     int? cycle,
-    String? uid,
+    Value<String?> uid = const Value.absent(),
     int? slot,
     int? juz,
     DateTime? doneAt,
@@ -2555,7 +2555,7 @@ class HomeReading extends DataClass implements Insertable<HomeReading> {
     khatmaId: khatmaId ?? this.khatmaId,
     assignmentId: assignmentId ?? this.assignmentId,
     cycle: cycle ?? this.cycle,
-    uid: uid ?? this.uid,
+    uid: uid.present ? uid.value : this.uid,
     slot: slot ?? this.slot,
     juz: juz ?? this.juz,
     doneAt: doneAt ?? this.doneAt,
@@ -2641,7 +2641,7 @@ class HomeReadingsCompanion extends UpdateCompanion<HomeReading> {
   final Value<String> khatmaId;
   final Value<String> assignmentId;
   final Value<int> cycle;
-  final Value<String> uid;
+  final Value<String?> uid;
   final Value<int> slot;
   final Value<int> juz;
   final Value<DateTime> doneAt;
@@ -2668,7 +2668,7 @@ class HomeReadingsCompanion extends UpdateCompanion<HomeReading> {
     required String khatmaId,
     required String assignmentId,
     required int cycle,
-    required String uid,
+    this.uid = const Value.absent(),
     required int slot,
     required int juz,
     required DateTime doneAt,
@@ -2680,7 +2680,6 @@ class HomeReadingsCompanion extends UpdateCompanion<HomeReading> {
   }) : khatmaId = Value(khatmaId),
        assignmentId = Value(assignmentId),
        cycle = Value(cycle),
-       uid = Value(uid),
        slot = Value(slot),
        juz = Value(juz),
        doneAt = Value(doneAt),
@@ -2719,7 +2718,7 @@ class HomeReadingsCompanion extends UpdateCompanion<HomeReading> {
     Value<String>? khatmaId,
     Value<String>? assignmentId,
     Value<int>? cycle,
-    Value<String>? uid,
+    Value<String?>? uid,
     Value<int>? slot,
     Value<int>? juz,
     Value<DateTime>? doneAt,
@@ -2801,6 +2800,377 @@ class HomeReadingsCompanion extends UpdateCompanion<HomeReading> {
           ..write('substituteFor: $substituteFor, ')
           ..write('pendingSync: $pendingSync, ')
           ..write('syncError: $syncError, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $VacantAssignmentsTable extends VacantAssignments
+    with TableInfo<$VacantAssignmentsTable, VacantAssignment> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $VacantAssignmentsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _khatmaIdMeta = const VerificationMeta(
+    'khatmaId',
+  );
+  @override
+  late final GeneratedColumn<String> khatmaId = GeneratedColumn<String>(
+    'khatma_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES khatmas_table (id)',
+    ),
+  );
+  static const VerificationMeta _cycleMeta = const VerificationMeta('cycle');
+  @override
+  late final GeneratedColumn<int> cycle = GeneratedColumn<int>(
+    'cycle',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _slotMeta = const VerificationMeta('slot');
+  @override
+  late final GeneratedColumn<int> slot = GeneratedColumn<int>(
+    'slot',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _readerUidMeta = const VerificationMeta(
+    'readerUid',
+  );
+  @override
+  late final GeneratedColumn<String> readerUid = GeneratedColumn<String>(
+    'reader_uid',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _isVacantMeta = const VerificationMeta(
+    'isVacant',
+  );
+  @override
+  late final GeneratedColumn<bool> isVacant = GeneratedColumn<bool>(
+    'is_vacant',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_vacant" IN (0, 1))',
+    ),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    khatmaId,
+    cycle,
+    slot,
+    readerUid,
+    isVacant,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'vacant_assignments';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<VacantAssignment> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('khatma_id')) {
+      context.handle(
+        _khatmaIdMeta,
+        khatmaId.isAcceptableOrUnknown(data['khatma_id']!, _khatmaIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_khatmaIdMeta);
+    }
+    if (data.containsKey('cycle')) {
+      context.handle(
+        _cycleMeta,
+        cycle.isAcceptableOrUnknown(data['cycle']!, _cycleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_cycleMeta);
+    }
+    if (data.containsKey('slot')) {
+      context.handle(
+        _slotMeta,
+        slot.isAcceptableOrUnknown(data['slot']!, _slotMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_slotMeta);
+    }
+    if (data.containsKey('reader_uid')) {
+      context.handle(
+        _readerUidMeta,
+        readerUid.isAcceptableOrUnknown(data['reader_uid']!, _readerUidMeta),
+      );
+    }
+    if (data.containsKey('is_vacant')) {
+      context.handle(
+        _isVacantMeta,
+        isVacant.isAcceptableOrUnknown(data['is_vacant']!, _isVacantMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_isVacantMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {khatmaId, cycle, slot};
+  @override
+  VacantAssignment map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return VacantAssignment(
+      khatmaId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}khatma_id'],
+      )!,
+      cycle: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}cycle'],
+      )!,
+      slot: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}slot'],
+      )!,
+      readerUid: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}reader_uid'],
+      ),
+      isVacant: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_vacant'],
+      )!,
+    );
+  }
+
+  @override
+  $VacantAssignmentsTable createAlias(String alias) {
+    return $VacantAssignmentsTable(attachedDatabase, alias);
+  }
+}
+
+class VacantAssignment extends DataClass
+    implements Insertable<VacantAssignment> {
+  final String khatmaId;
+  final int cycle;
+  final int slot;
+  final String? readerUid;
+  final bool isVacant;
+  const VacantAssignment({
+    required this.khatmaId,
+    required this.cycle,
+    required this.slot,
+    this.readerUid,
+    required this.isVacant,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['khatma_id'] = Variable<String>(khatmaId);
+    map['cycle'] = Variable<int>(cycle);
+    map['slot'] = Variable<int>(slot);
+    if (!nullToAbsent || readerUid != null) {
+      map['reader_uid'] = Variable<String>(readerUid);
+    }
+    map['is_vacant'] = Variable<bool>(isVacant);
+    return map;
+  }
+
+  VacantAssignmentsCompanion toCompanion(bool nullToAbsent) {
+    return VacantAssignmentsCompanion(
+      khatmaId: Value(khatmaId),
+      cycle: Value(cycle),
+      slot: Value(slot),
+      readerUid: readerUid == null && nullToAbsent
+          ? const Value.absent()
+          : Value(readerUid),
+      isVacant: Value(isVacant),
+    );
+  }
+
+  factory VacantAssignment.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return VacantAssignment(
+      khatmaId: serializer.fromJson<String>(json['khatmaId']),
+      cycle: serializer.fromJson<int>(json['cycle']),
+      slot: serializer.fromJson<int>(json['slot']),
+      readerUid: serializer.fromJson<String?>(json['readerUid']),
+      isVacant: serializer.fromJson<bool>(json['isVacant']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'khatmaId': serializer.toJson<String>(khatmaId),
+      'cycle': serializer.toJson<int>(cycle),
+      'slot': serializer.toJson<int>(slot),
+      'readerUid': serializer.toJson<String?>(readerUid),
+      'isVacant': serializer.toJson<bool>(isVacant),
+    };
+  }
+
+  VacantAssignment copyWith({
+    String? khatmaId,
+    int? cycle,
+    int? slot,
+    Value<String?> readerUid = const Value.absent(),
+    bool? isVacant,
+  }) => VacantAssignment(
+    khatmaId: khatmaId ?? this.khatmaId,
+    cycle: cycle ?? this.cycle,
+    slot: slot ?? this.slot,
+    readerUid: readerUid.present ? readerUid.value : this.readerUid,
+    isVacant: isVacant ?? this.isVacant,
+  );
+  VacantAssignment copyWithCompanion(VacantAssignmentsCompanion data) {
+    return VacantAssignment(
+      khatmaId: data.khatmaId.present ? data.khatmaId.value : this.khatmaId,
+      cycle: data.cycle.present ? data.cycle.value : this.cycle,
+      slot: data.slot.present ? data.slot.value : this.slot,
+      readerUid: data.readerUid.present ? data.readerUid.value : this.readerUid,
+      isVacant: data.isVacant.present ? data.isVacant.value : this.isVacant,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('VacantAssignment(')
+          ..write('khatmaId: $khatmaId, ')
+          ..write('cycle: $cycle, ')
+          ..write('slot: $slot, ')
+          ..write('readerUid: $readerUid, ')
+          ..write('isVacant: $isVacant')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(khatmaId, cycle, slot, readerUid, isVacant);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is VacantAssignment &&
+          other.khatmaId == this.khatmaId &&
+          other.cycle == this.cycle &&
+          other.slot == this.slot &&
+          other.readerUid == this.readerUid &&
+          other.isVacant == this.isVacant);
+}
+
+class VacantAssignmentsCompanion extends UpdateCompanion<VacantAssignment> {
+  final Value<String> khatmaId;
+  final Value<int> cycle;
+  final Value<int> slot;
+  final Value<String?> readerUid;
+  final Value<bool> isVacant;
+  final Value<int> rowid;
+  const VacantAssignmentsCompanion({
+    this.khatmaId = const Value.absent(),
+    this.cycle = const Value.absent(),
+    this.slot = const Value.absent(),
+    this.readerUid = const Value.absent(),
+    this.isVacant = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  VacantAssignmentsCompanion.insert({
+    required String khatmaId,
+    required int cycle,
+    required int slot,
+    this.readerUid = const Value.absent(),
+    required bool isVacant,
+    this.rowid = const Value.absent(),
+  }) : khatmaId = Value(khatmaId),
+       cycle = Value(cycle),
+       slot = Value(slot),
+       isVacant = Value(isVacant);
+  static Insertable<VacantAssignment> custom({
+    Expression<String>? khatmaId,
+    Expression<int>? cycle,
+    Expression<int>? slot,
+    Expression<String>? readerUid,
+    Expression<bool>? isVacant,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (khatmaId != null) 'khatma_id': khatmaId,
+      if (cycle != null) 'cycle': cycle,
+      if (slot != null) 'slot': slot,
+      if (readerUid != null) 'reader_uid': readerUid,
+      if (isVacant != null) 'is_vacant': isVacant,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  VacantAssignmentsCompanion copyWith({
+    Value<String>? khatmaId,
+    Value<int>? cycle,
+    Value<int>? slot,
+    Value<String?>? readerUid,
+    Value<bool>? isVacant,
+    Value<int>? rowid,
+  }) {
+    return VacantAssignmentsCompanion(
+      khatmaId: khatmaId ?? this.khatmaId,
+      cycle: cycle ?? this.cycle,
+      slot: slot ?? this.slot,
+      readerUid: readerUid ?? this.readerUid,
+      isVacant: isVacant ?? this.isVacant,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (khatmaId.present) {
+      map['khatma_id'] = Variable<String>(khatmaId.value);
+    }
+    if (cycle.present) {
+      map['cycle'] = Variable<int>(cycle.value);
+    }
+    if (slot.present) {
+      map['slot'] = Variable<int>(slot.value);
+    }
+    if (readerUid.present) {
+      map['reader_uid'] = Variable<String>(readerUid.value);
+    }
+    if (isVacant.present) {
+      map['is_vacant'] = Variable<bool>(isVacant.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('VacantAssignmentsCompanion(')
+          ..write('khatmaId: $khatmaId, ')
+          ..write('cycle: $cycle, ')
+          ..write('slot: $slot, ')
+          ..write('readerUid: $readerUid, ')
+          ..write('isVacant: $isVacant, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -5718,6 +6088,8 @@ abstract class _$KhatmaDatabase extends GeneratedDatabase {
   late final $KhatmaMembersTable khatmaMembers = $KhatmaMembersTable(this);
   late final $KhatmaProfilesTable khatmaProfiles = $KhatmaProfilesTable(this);
   late final $HomeReadingsTable homeReadings = $HomeReadingsTable(this);
+  late final $VacantAssignmentsTable vacantAssignments =
+      $VacantAssignmentsTable(this);
   late final $WirdJournalsTable wirdJournals = $WirdJournalsTable(this);
   late final $AccountProfilesTable accountProfiles = $AccountProfilesTable(
     this,
@@ -5742,6 +6114,7 @@ abstract class _$KhatmaDatabase extends GeneratedDatabase {
     khatmaMembers,
     khatmaProfiles,
     homeReadings,
+    vacantAssignments,
     wirdJournals,
     accountProfiles,
     statsAssignments,
@@ -5856,6 +6229,27 @@ final class $$KhatmasTableTableReferences
     ).filter((f) => f.khatmaId.id.sqlEquals($_itemColumn<String>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_homeReadingsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$VacantAssignmentsTable, List<VacantAssignment>>
+  _vacantAssignmentsRefsTable(_$KhatmaDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.vacantAssignments,
+        aliasName: 'khatmas_table__id__vacant_assignments__khatma_id',
+      );
+
+  $$VacantAssignmentsTableProcessedTableManager get vacantAssignmentsRefs {
+    final manager = $$VacantAssignmentsTableTableManager(
+      $_db,
+      $_db.vacantAssignments,
+    ).filter((f) => f.khatmaId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _vacantAssignmentsRefsTable($_db),
+    );
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: cache),
     );
@@ -6040,6 +6434,31 @@ class $$KhatmasTableTableFilterComposer
           }) => $$HomeReadingsTableFilterComposer(
             $db: $db,
             $table: $db.homeReadings,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> vacantAssignmentsRefs(
+    Expression<bool> Function($$VacantAssignmentsTableFilterComposer f) f,
+  ) {
+    final $$VacantAssignmentsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.vacantAssignments,
+      getReferencedColumn: (t) => t.khatmaId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$VacantAssignmentsTableFilterComposer(
+            $db: $db,
+            $table: $db.vacantAssignments,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -6325,6 +6744,32 @@ class $$KhatmasTableTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> vacantAssignmentsRefs<T extends Object>(
+    Expression<T> Function($$VacantAssignmentsTableAnnotationComposer a) f,
+  ) {
+    final $$VacantAssignmentsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.vacantAssignments,
+          getReferencedColumn: (t) => t.khatmaId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$VacantAssignmentsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.vacantAssignments,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
 }
 
 class $$KhatmasTableTableTableManager
@@ -6344,6 +6789,7 @@ class $$KhatmasTableTableTableManager
             bool khatmaSlotsRefs,
             bool khatmaMembersRefs,
             bool homeReadingsRefs,
+            bool vacantAssignmentsRefs,
           })
         > {
   $$KhatmasTableTableTableManager(_$KhatmaDatabase db, $KhatmasTableTable table)
@@ -6462,6 +6908,7 @@ class $$KhatmasTableTableTableManager
                 khatmaSlotsRefs = false,
                 khatmaMembersRefs = false,
                 homeReadingsRefs = false,
+                vacantAssignmentsRefs = false,
               }) {
                 return PrefetchHooks(
                   db: db,
@@ -6469,6 +6916,7 @@ class $$KhatmasTableTableTableManager
                     if (khatmaSlotsRefs) db.khatmaSlots,
                     if (khatmaMembersRefs) db.khatmaMembers,
                     if (homeReadingsRefs) db.homeReadings,
+                    if (vacantAssignmentsRefs) db.vacantAssignments,
                   ],
                   addJoins: null,
                   getPrefetchedDataCallback: (items) async {
@@ -6533,6 +6981,26 @@ class $$KhatmasTableTableTableManager
                           referencedColumn: 'khatma_id',
                           typedResults: items,
                         ),
+                      if (vacantAssignmentsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          KhatmasTableData,
+                          $KhatmasTableTable,
+                          VacantAssignment,
+                          $VacantAssignmentsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$KhatmasTableTableReferences
+                              ._vacantAssignmentsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$KhatmasTableTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).vacantAssignmentsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'khatma_id',
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -6557,6 +7025,7 @@ typedef $$KhatmasTableTableProcessedTableManager =
         bool khatmaSlotsRefs,
         bool khatmaMembersRefs,
         bool homeReadingsRefs,
+        bool vacantAssignmentsRefs,
       })
     >;
 typedef $$KhatmaSlotsTableCreateCompanionBuilder =
@@ -7363,7 +7832,7 @@ typedef $$HomeReadingsTableCreateCompanionBuilder =
       required String khatmaId,
       required String assignmentId,
       required int cycle,
-      required String uid,
+      Value<String?> uid,
       required int slot,
       required int juz,
       required DateTime doneAt,
@@ -7378,7 +7847,7 @@ typedef $$HomeReadingsTableUpdateCompanionBuilder =
       Value<String> khatmaId,
       Value<String> assignmentId,
       Value<int> cycle,
-      Value<String> uid,
+      Value<String?> uid,
       Value<int> slot,
       Value<int> juz,
       Value<DateTime> doneAt,
@@ -7678,7 +8147,7 @@ class $$HomeReadingsTableTableManager
                 Value<String> khatmaId = const Value.absent(),
                 Value<String> assignmentId = const Value.absent(),
                 Value<int> cycle = const Value.absent(),
-                Value<String> uid = const Value.absent(),
+                Value<String?> uid = const Value.absent(),
                 Value<int> slot = const Value.absent(),
                 Value<int> juz = const Value.absent(),
                 Value<DateTime> doneAt = const Value.absent(),
@@ -7706,7 +8175,7 @@ class $$HomeReadingsTableTableManager
                 required String khatmaId,
                 required String assignmentId,
                 required int cycle,
-                required String uid,
+                Value<String?> uid = const Value.absent(),
                 required int slot,
                 required int juz,
                 required DateTime doneAt,
@@ -7792,6 +8261,336 @@ typedef $$HomeReadingsTableProcessedTableManager =
       $$HomeReadingsTableUpdateCompanionBuilder,
       (HomeReading, $$HomeReadingsTableReferences),
       HomeReading,
+      PrefetchHooks Function({bool khatmaId})
+    >;
+typedef $$VacantAssignmentsTableCreateCompanionBuilder =
+    VacantAssignmentsCompanion Function({
+      required String khatmaId,
+      required int cycle,
+      required int slot,
+      Value<String?> readerUid,
+      required bool isVacant,
+      Value<int> rowid,
+    });
+typedef $$VacantAssignmentsTableUpdateCompanionBuilder =
+    VacantAssignmentsCompanion Function({
+      Value<String> khatmaId,
+      Value<int> cycle,
+      Value<int> slot,
+      Value<String?> readerUid,
+      Value<bool> isVacant,
+      Value<int> rowid,
+    });
+
+final class $$VacantAssignmentsTableReferences
+    extends
+        BaseReferences<
+          _$KhatmaDatabase,
+          $VacantAssignmentsTable,
+          VacantAssignment
+        > {
+  $$VacantAssignmentsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $KhatmasTableTable _khatmaIdTable(_$KhatmaDatabase db) => db
+      .khatmasTable
+      .createAlias('vacant_assignments__khatma_id__khatmas_table__id');
+
+  $$KhatmasTableTableProcessedTableManager get khatmaId {
+    final $_column = $_itemColumn<String>('khatma_id')!;
+
+    final manager = $$KhatmasTableTableTableManager(
+      $_db,
+      $_db.khatmasTable,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_khatmaIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$VacantAssignmentsTableFilterComposer
+    extends Composer<_$KhatmaDatabase, $VacantAssignmentsTable> {
+  $$VacantAssignmentsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get cycle => $composableBuilder(
+    column: $table.cycle,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get slot => $composableBuilder(
+    column: $table.slot,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get readerUid => $composableBuilder(
+    column: $table.readerUid,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isVacant => $composableBuilder(
+    column: $table.isVacant,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$KhatmasTableTableFilterComposer get khatmaId {
+    final $$KhatmasTableTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.khatmaId,
+      referencedTable: $db.khatmasTable,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$KhatmasTableTableFilterComposer(
+            $db: $db,
+            $table: $db.khatmasTable,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$VacantAssignmentsTableOrderingComposer
+    extends Composer<_$KhatmaDatabase, $VacantAssignmentsTable> {
+  $$VacantAssignmentsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get cycle => $composableBuilder(
+    column: $table.cycle,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get slot => $composableBuilder(
+    column: $table.slot,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get readerUid => $composableBuilder(
+    column: $table.readerUid,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isVacant => $composableBuilder(
+    column: $table.isVacant,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$KhatmasTableTableOrderingComposer get khatmaId {
+    final $$KhatmasTableTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.khatmaId,
+      referencedTable: $db.khatmasTable,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$KhatmasTableTableOrderingComposer(
+            $db: $db,
+            $table: $db.khatmasTable,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$VacantAssignmentsTableAnnotationComposer
+    extends Composer<_$KhatmaDatabase, $VacantAssignmentsTable> {
+  $$VacantAssignmentsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get cycle =>
+      $composableBuilder(column: $table.cycle, builder: (column) => column);
+
+  GeneratedColumn<int> get slot =>
+      $composableBuilder(column: $table.slot, builder: (column) => column);
+
+  GeneratedColumn<String> get readerUid =>
+      $composableBuilder(column: $table.readerUid, builder: (column) => column);
+
+  GeneratedColumn<bool> get isVacant =>
+      $composableBuilder(column: $table.isVacant, builder: (column) => column);
+
+  $$KhatmasTableTableAnnotationComposer get khatmaId {
+    final $$KhatmasTableTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.khatmaId,
+      referencedTable: $db.khatmasTable,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$KhatmasTableTableAnnotationComposer(
+            $db: $db,
+            $table: $db.khatmasTable,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$VacantAssignmentsTableTableManager
+    extends
+        RootTableManager<
+          _$KhatmaDatabase,
+          $VacantAssignmentsTable,
+          VacantAssignment,
+          $$VacantAssignmentsTableFilterComposer,
+          $$VacantAssignmentsTableOrderingComposer,
+          $$VacantAssignmentsTableAnnotationComposer,
+          $$VacantAssignmentsTableCreateCompanionBuilder,
+          $$VacantAssignmentsTableUpdateCompanionBuilder,
+          (VacantAssignment, $$VacantAssignmentsTableReferences),
+          VacantAssignment,
+          PrefetchHooks Function({bool khatmaId})
+        > {
+  $$VacantAssignmentsTableTableManager(
+    _$KhatmaDatabase db,
+    $VacantAssignmentsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$VacantAssignmentsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$VacantAssignmentsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$VacantAssignmentsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> khatmaId = const Value.absent(),
+                Value<int> cycle = const Value.absent(),
+                Value<int> slot = const Value.absent(),
+                Value<String?> readerUid = const Value.absent(),
+                Value<bool> isVacant = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => VacantAssignmentsCompanion(
+                khatmaId: khatmaId,
+                cycle: cycle,
+                slot: slot,
+                readerUid: readerUid,
+                isVacant: isVacant,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String khatmaId,
+                required int cycle,
+                required int slot,
+                Value<String?> readerUid = const Value.absent(),
+                required bool isVacant,
+                Value<int> rowid = const Value.absent(),
+              }) => VacantAssignmentsCompanion.insert(
+                khatmaId: khatmaId,
+                cycle: cycle,
+                slot: slot,
+                readerUid: readerUid,
+                isVacant: isVacant,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$VacantAssignmentsTable, VacantAssignment>(table),
+                  $$VacantAssignmentsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({khatmaId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (khatmaId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.khatmaId,
+                        referencedTable: $$VacantAssignmentsTableReferences
+                            ._khatmaIdTable(db),
+                        referencedColumn: $$VacantAssignmentsTableReferences
+                            ._khatmaIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$VacantAssignmentsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$KhatmaDatabase,
+      $VacantAssignmentsTable,
+      VacantAssignment,
+      $$VacantAssignmentsTableFilterComposer,
+      $$VacantAssignmentsTableOrderingComposer,
+      $$VacantAssignmentsTableAnnotationComposer,
+      $$VacantAssignmentsTableCreateCompanionBuilder,
+      $$VacantAssignmentsTableUpdateCompanionBuilder,
+      (VacantAssignment, $$VacantAssignmentsTableReferences),
+      VacantAssignment,
       PrefetchHooks Function({bool khatmaId})
     >;
 typedef $$WirdJournalsTableCreateCompanionBuilder =
@@ -9544,6 +10343,8 @@ class $KhatmaDatabaseManager {
       $$KhatmaProfilesTableTableManager(_db, _db.khatmaProfiles);
   $$HomeReadingsTableTableManager get homeReadings =>
       $$HomeReadingsTableTableManager(_db, _db.homeReadings);
+  $$VacantAssignmentsTableTableManager get vacantAssignments =>
+      $$VacantAssignmentsTableTableManager(_db, _db.vacantAssignments);
   $$WirdJournalsTableTableManager get wirdJournals =>
       $$WirdJournalsTableTableManager(_db, _db.wirdJournals);
   $$AccountProfilesTableTableManager get accountProfiles =>

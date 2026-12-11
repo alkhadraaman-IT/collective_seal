@@ -6,7 +6,7 @@ class HomeReadings extends Table {
   TextColumn get khatmaId => text().references(KhatmasTable, #id)();
   TextColumn get assignmentId => text()();
   IntColumn get cycle => integer()();
-  TextColumn get uid => text()();
+  TextColumn get uid => text().nullable()();
   IntColumn get slot => integer()();
   IntColumn get juz => integer()();
   DateTimeColumn get doneAt => dateTime()();

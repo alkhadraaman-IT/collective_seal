@@ -4,6 +4,7 @@ import '../../../core/di/injection_container.dart';
 import '../../../core/errors/failure.dart';
 import '../../../core/utils/app_logger.dart';
 import '../../home/domain/home_state.dart';
+import '../../home/domain/home_use_cases.dart';
 import '../../home/presentation/home_notifier.dart';
 import '../domain/wird_use_cases.dart';
 
@@ -49,6 +50,33 @@ class Wird extends _$Wird {
     return ref
         .read(markReadingUseCaseProvider)(current)
         .then((result) => result.fold((failure) => failure, (_) => null));
+  }
+
+  Future<Failure?> claimVacancy(int slot) async {
+    final current = _currentAssignment();
+    if (current == null ||
+        !current.volunteerAssignments.any(
+          (row) => row.slot == slot && row.canClaim,
+        )) {
+      return _assignmentChanged;
+    }
+    final result = await services<ClaimVacancyUseCase>()(current, slot);
+    return result.fold((failure) => failure, (_) => null);
+  }
+
+  Future<Failure?> markVolunteerRead(int slot) async {
+    final current = _currentAssignment();
+    if (current == null ||
+        !current.volunteerAssignments.any(
+          (row) => row.slot == slot && row.readerUid == key.uid && !row.isDone,
+        )) {
+      return _assignmentChanged;
+    }
+    final result = await ref.read(markReadingUseCaseProvider)(
+      current,
+      volunteerSlot: slot,
+    );
+    return result.fold((failure) => failure, (_) => null);
   }
 
   static const _assignmentChanged = Failure('تغيّر الورد. حاول مجددًا.');

@@ -48,6 +48,17 @@ class HomeCache {
           .into(_db.khatmasTable)
           .insertOnConflictUpdate(group.khatma.toDrift());
       await _db.into(_db.khatmaMembers).insertOnConflictUpdate(group.member);
+      if (snapshot.vacancies[group.khatma.id] case final vacancies?) {
+        await (_db.delete(_db.vacantAssignments)..where(
+              (row) =>
+                  row.khatmaId.equals(group.khatma.id) &
+                  row.cycle.equals(group.cycle),
+            ))
+            .go();
+        await _db.batch(
+          (batch) => batch.insertAll(_db.vacantAssignments, vacancies),
+        );
+      }
       await (_db.delete(_db.homeReadings)..where(
             (row) =>
                 row.khatmaId.equals(group.khatma.id) &

@@ -2,7 +2,9 @@ import 'package:drift/drift.dart';
 
 import '../../khatma/data/khatma_database.dart';
 import '../../khatma/data/khatma_model.dart';
+import '../../khatma/domain/khatma.dart';
 import '../domain/home_state.dart';
+import 'home_reading_model.dart';
 
 class HomeLocalSnapshot {
   const HomeLocalSnapshot(this.db);
@@ -17,6 +19,7 @@ class HomeLocalSnapshot {
           db.khatmaMembers,
           db.khatmaProfiles,
           db.homeReadings,
+          db.vacantAssignments,
         },
       )
       .watch()
@@ -55,6 +58,19 @@ class HomeLocalSnapshot {
     for (final reading in readings) {
       (readingsByGroup[reading.khatmaId] ??= []).add(reading);
     }
+    final vacancies =
+        await (db.select(db.vacantAssignments)..where(
+              (row) =>
+                  row.khatmaId.isIn(ids) &
+                  row.cycle.isIn(cycles.values.map((cycle) => cycle.number)),
+            ))
+            .get();
+    final vacanciesByGroup = <String, List<VacantAssignment>>{};
+    for (final vacancy in vacancies) {
+      if (cycles[vacancy.khatmaId]?.number == vacancy.cycle) {
+        (vacanciesByGroup[vacancy.khatmaId] ??= []).add(vacancy);
+      }
+    }
 
     final cards =
         [
@@ -65,6 +81,7 @@ class HomeLocalSnapshot {
                 member,
                 cycles[khatma.id]!,
                 readingsByGroup[khatma.id] ?? [],
+                vacanciesByGroup[khatma.id] ?? [],
               ),
         ]..sort((a, b) {
           int rank(HomeKhatma card) => card.canRead
@@ -89,28 +106,43 @@ class HomeLocalSnapshot {
     KhatmaMember member,
     HomeCycle cycle,
     List<HomeReading> readings,
+    List<VacantAssignment> vacancies,
   ) {
     final own = readings.where((reading) => reading.uid == member.uid);
+    final completed = {
+      for (final reading in readings)
+        if (reading.cycle == cycle.number && reading.syncError == null)
+          reading.slot,
+    };
+    final legacyId = HomeReadingModel.legacyId(cycle.number, member.uid);
+    final seatId = HomeReadingModel.assignmentId(cycle.number, member.slot);
     return HomeKhatma(
       khatma: khatma,
       cycle: cycle,
       slot: member.slot,
       memberUid: member.uid,
-      completedSlots: {
-        for (final reading in readings)
-          if (reading.cycle == cycle.number && reading.syncError == null)
-            reading.slot,
-      }.length,
-      isDone:
-          (khatma.schedule == null
-                  ? own
-                  : readings.where(
-                      (reading) =>
-                          reading.slot == member.slot &&
-                          (reading.uid == member.uid ||
-                              reading.syncError == null),
-                    ))
-              .any((reading) => reading.cycle == cycle.number),
+      completedSlots: completed.length,
+      isDone: readings.any(
+        (reading) =>
+            reading.cycle == cycle.number &&
+            ((khatma.schedule == null &&
+                    reading.assignmentId == legacyId &&
+                    reading.uid == member.uid) ||
+                (reading.assignmentId == seatId &&
+                    (reading.uid == member.uid || reading.syncError == null))),
+      ),
+      vacanciesKnown: vacancies.length == Khatma.maxMembers - 1,
+      volunteerAssignments: [
+        for (final vacancy in vacancies)
+          if (vacancy.isVacant || vacancy.readerUid != null)
+            VolunteerAssignment(
+              slot: vacancy.slot,
+              juz: cycle.juzFor(vacancy.slot),
+              readerUid: vacancy.readerUid,
+              isVacant: vacancy.isVacant,
+              isDone: completed.contains(vacancy.slot),
+            ),
+      ]..sort((a, b) => a.juz.compareTo(b.juz)),
       pendingSync: own.any((reading) => reading.pendingSync),
       syncError:
           own

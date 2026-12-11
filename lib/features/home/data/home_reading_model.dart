@@ -11,7 +11,7 @@ abstract final class HomeReadingModel {
     required String khatmaId,
     required String assignmentId,
     required int cycle,
-    required String uid,
+    required String? uid,
     required int slot,
     required Map<String, dynamic> data,
   }) => HomeReading(
@@ -27,11 +27,15 @@ abstract final class HomeReadingModel {
     pendingSync: false,
   );
 
-  static Map<String, Object?> toFirestore(HomeReading reading) => {
+  static Map<String, Object?> toFirestore(
+    HomeReading reading, {
+    bool volunteer = false,
+  }) => {
     if (reading.assignmentId == assignmentId(reading.cycle, reading.slot)) ...{
       'cycle': reading.cycle,
       'slot': reading.slot,
-      'uid': reading.uid,
+      'uid': volunteer ? null : reading.uid,
+      if (volunteer) 'readerUid': reading.uid,
     },
     'juz': reading.juz,
     'doneAt': Timestamp.fromDate(reading.doneAt),
