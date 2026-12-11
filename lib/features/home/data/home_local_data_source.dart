@@ -5,6 +5,7 @@ import '../../khatma/data/khatma_database.dart';
 import '../../khatma/data/khatma_model.dart';
 import '../../khatma/domain/khatma.dart';
 import '../domain/home_state.dart';
+import 'home_reading_model.dart';
 
 class HomeLocalDataSource {
   const HomeLocalDataSource(this.db);
@@ -35,7 +36,8 @@ class HomeLocalDataSource {
         member.slot >= Khatma.maxMembers) {
       throw const Failure('تعذّر تسجيل القراءة لهذا المقعد.');
     }
-    final cycle = HomeCycle.at(KhatmaModel.fromDrift(group), now);
+    final khatma = KhatmaModel.fromDrift(group);
+    final cycle = HomeCycle.at(khatma, now);
     if (cycle.number == 0 || cycle.number != expectedCycle) {
       throw const Failure('تغيّرت الدورة. حاول مجددًا.');
     }
@@ -44,6 +46,9 @@ class HomeLocalDataSource {
         .insert(
           HomeReading(
             khatmaId: id,
+            assignmentId: khatma.schedule == null
+                ? HomeReadingModel.legacyId(cycle.number, uid)
+                : HomeReadingModel.assignmentId(cycle.number, member.slot),
             cycle: cycle.number,
             uid: uid,
             slot: member.slot,
@@ -90,7 +95,7 @@ class HomeLocalDataSource {
     await (db.update(db.homeReadings)..where(
           (row) =>
               row.khatmaId.equals(reading.khatmaId) &
-              row.cycle.equals(reading.cycle) &
+              row.assignmentId.equals(reading.assignmentId) &
               row.uid.equals(reading.uid) &
               row.pendingSync,
         ))

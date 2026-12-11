@@ -67,6 +67,107 @@ class $KhatmasTableTable extends KhatmasTable
     type: DriftSqlType.dateTime,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _scheduleVersionMeta = const VerificationMeta(
+    'scheduleVersion',
+  );
+  @override
+  late final GeneratedColumn<int> scheduleVersion = GeneratedColumn<int>(
+    'schedule_version',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _scheduleCityMeta = const VerificationMeta(
+    'scheduleCity',
+  );
+  @override
+  late final GeneratedColumn<String> scheduleCity = GeneratedColumn<String>(
+    'schedule_city',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _scheduleLatitudeMeta = const VerificationMeta(
+    'scheduleLatitude',
+  );
+  @override
+  late final GeneratedColumn<double> scheduleLatitude = GeneratedColumn<double>(
+    'schedule_latitude',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _scheduleLongitudeMeta = const VerificationMeta(
+    'scheduleLongitude',
+  );
+  @override
+  late final GeneratedColumn<double> scheduleLongitude =
+      GeneratedColumn<double>(
+        'schedule_longitude',
+        aliasedName,
+        true,
+        type: DriftSqlType.double,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _scheduleTimezoneIdMeta =
+      const VerificationMeta('scheduleTimezoneId');
+  @override
+  late final GeneratedColumn<String> scheduleTimezoneId =
+      GeneratedColumn<String>(
+        'schedule_timezone_id',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _scheduleMethodMeta = const VerificationMeta(
+    'scheduleMethod',
+  );
+  @override
+  late final GeneratedColumn<String> scheduleMethod = GeneratedColumn<String>(
+    'schedule_method',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _scheduleDateMeta = const VerificationMeta(
+    'scheduleDate',
+  );
+  @override
+  late final GeneratedColumn<DateTime> scheduleDate = GeneratedColumn<DateTime>(
+    'schedule_date',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _firstStartUtcMeta = const VerificationMeta(
+    'firstStartUtc',
+  );
+  @override
+  late final GeneratedColumn<DateTime> firstStartUtc =
+      GeneratedColumn<DateTime>(
+        'first_start_utc',
+        aliasedName,
+        true,
+        type: DriftSqlType.dateTime,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _firstEndUtcMeta = const VerificationMeta(
+    'firstEndUtc',
+  );
+  @override
+  late final GeneratedColumn<DateTime> firstEndUtc = GeneratedColumn<DateTime>(
+    'first_end_utc',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _joinCodeMeta = const VerificationMeta(
     'joinCode',
   );
@@ -129,6 +230,15 @@ class $KhatmasTableTable extends KhatmasTable
     gender,
     adminId,
     startDate,
+    scheduleVersion,
+    scheduleCity,
+    scheduleLatitude,
+    scheduleLongitude,
+    scheduleTimezoneId,
+    scheduleMethod,
+    scheduleDate,
+    firstStartUtc,
+    firstEndUtc,
     joinCode,
     pinnedNote,
     maxMembers,
@@ -175,6 +285,87 @@ class $KhatmasTableTable extends KhatmasTable
       );
     } else if (isInserting) {
       context.missing(_startDateMeta);
+    }
+    if (data.containsKey('schedule_version')) {
+      context.handle(
+        _scheduleVersionMeta,
+        scheduleVersion.isAcceptableOrUnknown(
+          data['schedule_version']!,
+          _scheduleVersionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('schedule_city')) {
+      context.handle(
+        _scheduleCityMeta,
+        scheduleCity.isAcceptableOrUnknown(
+          data['schedule_city']!,
+          _scheduleCityMeta,
+        ),
+      );
+    }
+    if (data.containsKey('schedule_latitude')) {
+      context.handle(
+        _scheduleLatitudeMeta,
+        scheduleLatitude.isAcceptableOrUnknown(
+          data['schedule_latitude']!,
+          _scheduleLatitudeMeta,
+        ),
+      );
+    }
+    if (data.containsKey('schedule_longitude')) {
+      context.handle(
+        _scheduleLongitudeMeta,
+        scheduleLongitude.isAcceptableOrUnknown(
+          data['schedule_longitude']!,
+          _scheduleLongitudeMeta,
+        ),
+      );
+    }
+    if (data.containsKey('schedule_timezone_id')) {
+      context.handle(
+        _scheduleTimezoneIdMeta,
+        scheduleTimezoneId.isAcceptableOrUnknown(
+          data['schedule_timezone_id']!,
+          _scheduleTimezoneIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('schedule_method')) {
+      context.handle(
+        _scheduleMethodMeta,
+        scheduleMethod.isAcceptableOrUnknown(
+          data['schedule_method']!,
+          _scheduleMethodMeta,
+        ),
+      );
+    }
+    if (data.containsKey('schedule_date')) {
+      context.handle(
+        _scheduleDateMeta,
+        scheduleDate.isAcceptableOrUnknown(
+          data['schedule_date']!,
+          _scheduleDateMeta,
+        ),
+      );
+    }
+    if (data.containsKey('first_start_utc')) {
+      context.handle(
+        _firstStartUtcMeta,
+        firstStartUtc.isAcceptableOrUnknown(
+          data['first_start_utc']!,
+          _firstStartUtcMeta,
+        ),
+      );
+    }
+    if (data.containsKey('first_end_utc')) {
+      context.handle(
+        _firstEndUtcMeta,
+        firstEndUtc.isAcceptableOrUnknown(
+          data['first_end_utc']!,
+          _firstEndUtcMeta,
+        ),
+      );
     }
     if (data.containsKey('join_code')) {
       context.handle(
@@ -241,6 +432,42 @@ class $KhatmasTableTable extends KhatmasTable
         DriftSqlType.dateTime,
         data['${effectivePrefix}start_date'],
       )!,
+      scheduleVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}schedule_version'],
+      ),
+      scheduleCity: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}schedule_city'],
+      ),
+      scheduleLatitude: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}schedule_latitude'],
+      ),
+      scheduleLongitude: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}schedule_longitude'],
+      ),
+      scheduleTimezoneId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}schedule_timezone_id'],
+      ),
+      scheduleMethod: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}schedule_method'],
+      ),
+      scheduleDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}schedule_date'],
+      ),
+      firstStartUtc: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}first_start_utc'],
+      ),
+      firstEndUtc: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}first_end_utc'],
+      ),
       joinCode: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}join_code'],
@@ -287,6 +514,15 @@ class KhatmasTableData extends DataClass
   final KhatmaGender gender;
   final String adminId;
   final DateTime startDate;
+  final int? scheduleVersion;
+  final String? scheduleCity;
+  final double? scheduleLatitude;
+  final double? scheduleLongitude;
+  final String? scheduleTimezoneId;
+  final String? scheduleMethod;
+  final DateTime? scheduleDate;
+  final DateTime? firstStartUtc;
+  final DateTime? firstEndUtc;
   final String joinCode;
   final String? pinnedNote;
   final int maxMembers;
@@ -299,6 +535,15 @@ class KhatmasTableData extends DataClass
     required this.gender,
     required this.adminId,
     required this.startDate,
+    this.scheduleVersion,
+    this.scheduleCity,
+    this.scheduleLatitude,
+    this.scheduleLongitude,
+    this.scheduleTimezoneId,
+    this.scheduleMethod,
+    this.scheduleDate,
+    this.firstStartUtc,
+    this.firstEndUtc,
     required this.joinCode,
     this.pinnedNote,
     required this.maxMembers,
@@ -322,6 +567,33 @@ class KhatmasTableData extends DataClass
     }
     map['admin_id'] = Variable<String>(adminId);
     map['start_date'] = Variable<DateTime>(startDate);
+    if (!nullToAbsent || scheduleVersion != null) {
+      map['schedule_version'] = Variable<int>(scheduleVersion);
+    }
+    if (!nullToAbsent || scheduleCity != null) {
+      map['schedule_city'] = Variable<String>(scheduleCity);
+    }
+    if (!nullToAbsent || scheduleLatitude != null) {
+      map['schedule_latitude'] = Variable<double>(scheduleLatitude);
+    }
+    if (!nullToAbsent || scheduleLongitude != null) {
+      map['schedule_longitude'] = Variable<double>(scheduleLongitude);
+    }
+    if (!nullToAbsent || scheduleTimezoneId != null) {
+      map['schedule_timezone_id'] = Variable<String>(scheduleTimezoneId);
+    }
+    if (!nullToAbsent || scheduleMethod != null) {
+      map['schedule_method'] = Variable<String>(scheduleMethod);
+    }
+    if (!nullToAbsent || scheduleDate != null) {
+      map['schedule_date'] = Variable<DateTime>(scheduleDate);
+    }
+    if (!nullToAbsent || firstStartUtc != null) {
+      map['first_start_utc'] = Variable<DateTime>(firstStartUtc);
+    }
+    if (!nullToAbsent || firstEndUtc != null) {
+      map['first_end_utc'] = Variable<DateTime>(firstEndUtc);
+    }
     map['join_code'] = Variable<String>(joinCode);
     if (!nullToAbsent || pinnedNote != null) {
       map['pinned_note'] = Variable<String>(pinnedNote);
@@ -346,6 +618,33 @@ class KhatmasTableData extends DataClass
       gender: Value(gender),
       adminId: Value(adminId),
       startDate: Value(startDate),
+      scheduleVersion: scheduleVersion == null && nullToAbsent
+          ? const Value.absent()
+          : Value(scheduleVersion),
+      scheduleCity: scheduleCity == null && nullToAbsent
+          ? const Value.absent()
+          : Value(scheduleCity),
+      scheduleLatitude: scheduleLatitude == null && nullToAbsent
+          ? const Value.absent()
+          : Value(scheduleLatitude),
+      scheduleLongitude: scheduleLongitude == null && nullToAbsent
+          ? const Value.absent()
+          : Value(scheduleLongitude),
+      scheduleTimezoneId: scheduleTimezoneId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(scheduleTimezoneId),
+      scheduleMethod: scheduleMethod == null && nullToAbsent
+          ? const Value.absent()
+          : Value(scheduleMethod),
+      scheduleDate: scheduleDate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(scheduleDate),
+      firstStartUtc: firstStartUtc == null && nullToAbsent
+          ? const Value.absent()
+          : Value(firstStartUtc),
+      firstEndUtc: firstEndUtc == null && nullToAbsent
+          ? const Value.absent()
+          : Value(firstEndUtc),
       joinCode: Value(joinCode),
       pinnedNote: pinnedNote == null && nullToAbsent
           ? const Value.absent()
@@ -374,6 +673,19 @@ class KhatmasTableData extends DataClass
       ),
       adminId: serializer.fromJson<String>(json['adminId']),
       startDate: serializer.fromJson<DateTime>(json['startDate']),
+      scheduleVersion: serializer.fromJson<int?>(json['scheduleVersion']),
+      scheduleCity: serializer.fromJson<String?>(json['scheduleCity']),
+      scheduleLatitude: serializer.fromJson<double?>(json['scheduleLatitude']),
+      scheduleLongitude: serializer.fromJson<double?>(
+        json['scheduleLongitude'],
+      ),
+      scheduleTimezoneId: serializer.fromJson<String?>(
+        json['scheduleTimezoneId'],
+      ),
+      scheduleMethod: serializer.fromJson<String?>(json['scheduleMethod']),
+      scheduleDate: serializer.fromJson<DateTime?>(json['scheduleDate']),
+      firstStartUtc: serializer.fromJson<DateTime?>(json['firstStartUtc']),
+      firstEndUtc: serializer.fromJson<DateTime?>(json['firstEndUtc']),
       joinCode: serializer.fromJson<String>(json['joinCode']),
       pinnedNote: serializer.fromJson<String?>(json['pinnedNote']),
       maxMembers: serializer.fromJson<int>(json['maxMembers']),
@@ -397,6 +709,15 @@ class KhatmasTableData extends DataClass
       ),
       'adminId': serializer.toJson<String>(adminId),
       'startDate': serializer.toJson<DateTime>(startDate),
+      'scheduleVersion': serializer.toJson<int?>(scheduleVersion),
+      'scheduleCity': serializer.toJson<String?>(scheduleCity),
+      'scheduleLatitude': serializer.toJson<double?>(scheduleLatitude),
+      'scheduleLongitude': serializer.toJson<double?>(scheduleLongitude),
+      'scheduleTimezoneId': serializer.toJson<String?>(scheduleTimezoneId),
+      'scheduleMethod': serializer.toJson<String?>(scheduleMethod),
+      'scheduleDate': serializer.toJson<DateTime?>(scheduleDate),
+      'firstStartUtc': serializer.toJson<DateTime?>(firstStartUtc),
+      'firstEndUtc': serializer.toJson<DateTime?>(firstEndUtc),
       'joinCode': serializer.toJson<String>(joinCode),
       'pinnedNote': serializer.toJson<String?>(pinnedNote),
       'maxMembers': serializer.toJson<int>(maxMembers),
@@ -414,6 +735,15 @@ class KhatmasTableData extends DataClass
     KhatmaGender? gender,
     String? adminId,
     DateTime? startDate,
+    Value<int?> scheduleVersion = const Value.absent(),
+    Value<String?> scheduleCity = const Value.absent(),
+    Value<double?> scheduleLatitude = const Value.absent(),
+    Value<double?> scheduleLongitude = const Value.absent(),
+    Value<String?> scheduleTimezoneId = const Value.absent(),
+    Value<String?> scheduleMethod = const Value.absent(),
+    Value<DateTime?> scheduleDate = const Value.absent(),
+    Value<DateTime?> firstStartUtc = const Value.absent(),
+    Value<DateTime?> firstEndUtc = const Value.absent(),
     String? joinCode,
     Value<String?> pinnedNote = const Value.absent(),
     int? maxMembers,
@@ -426,6 +756,27 @@ class KhatmasTableData extends DataClass
     gender: gender ?? this.gender,
     adminId: adminId ?? this.adminId,
     startDate: startDate ?? this.startDate,
+    scheduleVersion: scheduleVersion.present
+        ? scheduleVersion.value
+        : this.scheduleVersion,
+    scheduleCity: scheduleCity.present ? scheduleCity.value : this.scheduleCity,
+    scheduleLatitude: scheduleLatitude.present
+        ? scheduleLatitude.value
+        : this.scheduleLatitude,
+    scheduleLongitude: scheduleLongitude.present
+        ? scheduleLongitude.value
+        : this.scheduleLongitude,
+    scheduleTimezoneId: scheduleTimezoneId.present
+        ? scheduleTimezoneId.value
+        : this.scheduleTimezoneId,
+    scheduleMethod: scheduleMethod.present
+        ? scheduleMethod.value
+        : this.scheduleMethod,
+    scheduleDate: scheduleDate.present ? scheduleDate.value : this.scheduleDate,
+    firstStartUtc: firstStartUtc.present
+        ? firstStartUtc.value
+        : this.firstStartUtc,
+    firstEndUtc: firstEndUtc.present ? firstEndUtc.value : this.firstEndUtc,
     joinCode: joinCode ?? this.joinCode,
     pinnedNote: pinnedNote.present ? pinnedNote.value : this.pinnedNote,
     maxMembers: maxMembers ?? this.maxMembers,
@@ -440,6 +791,33 @@ class KhatmasTableData extends DataClass
       gender: data.gender.present ? data.gender.value : this.gender,
       adminId: data.adminId.present ? data.adminId.value : this.adminId,
       startDate: data.startDate.present ? data.startDate.value : this.startDate,
+      scheduleVersion: data.scheduleVersion.present
+          ? data.scheduleVersion.value
+          : this.scheduleVersion,
+      scheduleCity: data.scheduleCity.present
+          ? data.scheduleCity.value
+          : this.scheduleCity,
+      scheduleLatitude: data.scheduleLatitude.present
+          ? data.scheduleLatitude.value
+          : this.scheduleLatitude,
+      scheduleLongitude: data.scheduleLongitude.present
+          ? data.scheduleLongitude.value
+          : this.scheduleLongitude,
+      scheduleTimezoneId: data.scheduleTimezoneId.present
+          ? data.scheduleTimezoneId.value
+          : this.scheduleTimezoneId,
+      scheduleMethod: data.scheduleMethod.present
+          ? data.scheduleMethod.value
+          : this.scheduleMethod,
+      scheduleDate: data.scheduleDate.present
+          ? data.scheduleDate.value
+          : this.scheduleDate,
+      firstStartUtc: data.firstStartUtc.present
+          ? data.firstStartUtc.value
+          : this.firstStartUtc,
+      firstEndUtc: data.firstEndUtc.present
+          ? data.firstEndUtc.value
+          : this.firstEndUtc,
       joinCode: data.joinCode.present ? data.joinCode.value : this.joinCode,
       pinnedNote: data.pinnedNote.present
           ? data.pinnedNote.value
@@ -461,6 +839,15 @@ class KhatmasTableData extends DataClass
           ..write('gender: $gender, ')
           ..write('adminId: $adminId, ')
           ..write('startDate: $startDate, ')
+          ..write('scheduleVersion: $scheduleVersion, ')
+          ..write('scheduleCity: $scheduleCity, ')
+          ..write('scheduleLatitude: $scheduleLatitude, ')
+          ..write('scheduleLongitude: $scheduleLongitude, ')
+          ..write('scheduleTimezoneId: $scheduleTimezoneId, ')
+          ..write('scheduleMethod: $scheduleMethod, ')
+          ..write('scheduleDate: $scheduleDate, ')
+          ..write('firstStartUtc: $firstStartUtc, ')
+          ..write('firstEndUtc: $firstEndUtc, ')
           ..write('joinCode: $joinCode, ')
           ..write('pinnedNote: $pinnedNote, ')
           ..write('maxMembers: $maxMembers, ')
@@ -478,6 +865,15 @@ class KhatmasTableData extends DataClass
     gender,
     adminId,
     startDate,
+    scheduleVersion,
+    scheduleCity,
+    scheduleLatitude,
+    scheduleLongitude,
+    scheduleTimezoneId,
+    scheduleMethod,
+    scheduleDate,
+    firstStartUtc,
+    firstEndUtc,
     joinCode,
     pinnedNote,
     maxMembers,
@@ -494,6 +890,15 @@ class KhatmasTableData extends DataClass
           other.gender == this.gender &&
           other.adminId == this.adminId &&
           other.startDate == this.startDate &&
+          other.scheduleVersion == this.scheduleVersion &&
+          other.scheduleCity == this.scheduleCity &&
+          other.scheduleLatitude == this.scheduleLatitude &&
+          other.scheduleLongitude == this.scheduleLongitude &&
+          other.scheduleTimezoneId == this.scheduleTimezoneId &&
+          other.scheduleMethod == this.scheduleMethod &&
+          other.scheduleDate == this.scheduleDate &&
+          other.firstStartUtc == this.firstStartUtc &&
+          other.firstEndUtc == this.firstEndUtc &&
           other.joinCode == this.joinCode &&
           other.pinnedNote == this.pinnedNote &&
           other.maxMembers == this.maxMembers &&
@@ -508,6 +913,15 @@ class KhatmasTableCompanion extends UpdateCompanion<KhatmasTableData> {
   final Value<KhatmaGender> gender;
   final Value<String> adminId;
   final Value<DateTime> startDate;
+  final Value<int?> scheduleVersion;
+  final Value<String?> scheduleCity;
+  final Value<double?> scheduleLatitude;
+  final Value<double?> scheduleLongitude;
+  final Value<String?> scheduleTimezoneId;
+  final Value<String?> scheduleMethod;
+  final Value<DateTime?> scheduleDate;
+  final Value<DateTime?> firstStartUtc;
+  final Value<DateTime?> firstEndUtc;
   final Value<String> joinCode;
   final Value<String?> pinnedNote;
   final Value<int> maxMembers;
@@ -521,6 +935,15 @@ class KhatmasTableCompanion extends UpdateCompanion<KhatmasTableData> {
     this.gender = const Value.absent(),
     this.adminId = const Value.absent(),
     this.startDate = const Value.absent(),
+    this.scheduleVersion = const Value.absent(),
+    this.scheduleCity = const Value.absent(),
+    this.scheduleLatitude = const Value.absent(),
+    this.scheduleLongitude = const Value.absent(),
+    this.scheduleTimezoneId = const Value.absent(),
+    this.scheduleMethod = const Value.absent(),
+    this.scheduleDate = const Value.absent(),
+    this.firstStartUtc = const Value.absent(),
+    this.firstEndUtc = const Value.absent(),
     this.joinCode = const Value.absent(),
     this.pinnedNote = const Value.absent(),
     this.maxMembers = const Value.absent(),
@@ -535,6 +958,15 @@ class KhatmasTableCompanion extends UpdateCompanion<KhatmasTableData> {
     required KhatmaGender gender,
     required String adminId,
     required DateTime startDate,
+    this.scheduleVersion = const Value.absent(),
+    this.scheduleCity = const Value.absent(),
+    this.scheduleLatitude = const Value.absent(),
+    this.scheduleLongitude = const Value.absent(),
+    this.scheduleTimezoneId = const Value.absent(),
+    this.scheduleMethod = const Value.absent(),
+    this.scheduleDate = const Value.absent(),
+    this.firstStartUtc = const Value.absent(),
+    this.firstEndUtc = const Value.absent(),
     required String joinCode,
     this.pinnedNote = const Value.absent(),
     required int maxMembers,
@@ -557,6 +989,15 @@ class KhatmasTableCompanion extends UpdateCompanion<KhatmasTableData> {
     Expression<String>? gender,
     Expression<String>? adminId,
     Expression<DateTime>? startDate,
+    Expression<int>? scheduleVersion,
+    Expression<String>? scheduleCity,
+    Expression<double>? scheduleLatitude,
+    Expression<double>? scheduleLongitude,
+    Expression<String>? scheduleTimezoneId,
+    Expression<String>? scheduleMethod,
+    Expression<DateTime>? scheduleDate,
+    Expression<DateTime>? firstStartUtc,
+    Expression<DateTime>? firstEndUtc,
     Expression<String>? joinCode,
     Expression<String>? pinnedNote,
     Expression<int>? maxMembers,
@@ -571,6 +1012,16 @@ class KhatmasTableCompanion extends UpdateCompanion<KhatmasTableData> {
       if (gender != null) 'gender': gender,
       if (adminId != null) 'admin_id': adminId,
       if (startDate != null) 'start_date': startDate,
+      if (scheduleVersion != null) 'schedule_version': scheduleVersion,
+      if (scheduleCity != null) 'schedule_city': scheduleCity,
+      if (scheduleLatitude != null) 'schedule_latitude': scheduleLatitude,
+      if (scheduleLongitude != null) 'schedule_longitude': scheduleLongitude,
+      if (scheduleTimezoneId != null)
+        'schedule_timezone_id': scheduleTimezoneId,
+      if (scheduleMethod != null) 'schedule_method': scheduleMethod,
+      if (scheduleDate != null) 'schedule_date': scheduleDate,
+      if (firstStartUtc != null) 'first_start_utc': firstStartUtc,
+      if (firstEndUtc != null) 'first_end_utc': firstEndUtc,
       if (joinCode != null) 'join_code': joinCode,
       if (pinnedNote != null) 'pinned_note': pinnedNote,
       if (maxMembers != null) 'max_members': maxMembers,
@@ -587,6 +1038,15 @@ class KhatmasTableCompanion extends UpdateCompanion<KhatmasTableData> {
     Value<KhatmaGender>? gender,
     Value<String>? adminId,
     Value<DateTime>? startDate,
+    Value<int?>? scheduleVersion,
+    Value<String?>? scheduleCity,
+    Value<double?>? scheduleLatitude,
+    Value<double?>? scheduleLongitude,
+    Value<String?>? scheduleTimezoneId,
+    Value<String?>? scheduleMethod,
+    Value<DateTime?>? scheduleDate,
+    Value<DateTime?>? firstStartUtc,
+    Value<DateTime?>? firstEndUtc,
     Value<String>? joinCode,
     Value<String?>? pinnedNote,
     Value<int>? maxMembers,
@@ -601,6 +1061,15 @@ class KhatmasTableCompanion extends UpdateCompanion<KhatmasTableData> {
       gender: gender ?? this.gender,
       adminId: adminId ?? this.adminId,
       startDate: startDate ?? this.startDate,
+      scheduleVersion: scheduleVersion ?? this.scheduleVersion,
+      scheduleCity: scheduleCity ?? this.scheduleCity,
+      scheduleLatitude: scheduleLatitude ?? this.scheduleLatitude,
+      scheduleLongitude: scheduleLongitude ?? this.scheduleLongitude,
+      scheduleTimezoneId: scheduleTimezoneId ?? this.scheduleTimezoneId,
+      scheduleMethod: scheduleMethod ?? this.scheduleMethod,
+      scheduleDate: scheduleDate ?? this.scheduleDate,
+      firstStartUtc: firstStartUtc ?? this.firstStartUtc,
+      firstEndUtc: firstEndUtc ?? this.firstEndUtc,
       joinCode: joinCode ?? this.joinCode,
       pinnedNote: pinnedNote ?? this.pinnedNote,
       maxMembers: maxMembers ?? this.maxMembers,
@@ -635,6 +1104,33 @@ class KhatmasTableCompanion extends UpdateCompanion<KhatmasTableData> {
     if (startDate.present) {
       map['start_date'] = Variable<DateTime>(startDate.value);
     }
+    if (scheduleVersion.present) {
+      map['schedule_version'] = Variable<int>(scheduleVersion.value);
+    }
+    if (scheduleCity.present) {
+      map['schedule_city'] = Variable<String>(scheduleCity.value);
+    }
+    if (scheduleLatitude.present) {
+      map['schedule_latitude'] = Variable<double>(scheduleLatitude.value);
+    }
+    if (scheduleLongitude.present) {
+      map['schedule_longitude'] = Variable<double>(scheduleLongitude.value);
+    }
+    if (scheduleTimezoneId.present) {
+      map['schedule_timezone_id'] = Variable<String>(scheduleTimezoneId.value);
+    }
+    if (scheduleMethod.present) {
+      map['schedule_method'] = Variable<String>(scheduleMethod.value);
+    }
+    if (scheduleDate.present) {
+      map['schedule_date'] = Variable<DateTime>(scheduleDate.value);
+    }
+    if (firstStartUtc.present) {
+      map['first_start_utc'] = Variable<DateTime>(firstStartUtc.value);
+    }
+    if (firstEndUtc.present) {
+      map['first_end_utc'] = Variable<DateTime>(firstEndUtc.value);
+    }
     if (joinCode.present) {
       map['join_code'] = Variable<String>(joinCode.value);
     }
@@ -667,6 +1163,15 @@ class KhatmasTableCompanion extends UpdateCompanion<KhatmasTableData> {
           ..write('gender: $gender, ')
           ..write('adminId: $adminId, ')
           ..write('startDate: $startDate, ')
+          ..write('scheduleVersion: $scheduleVersion, ')
+          ..write('scheduleCity: $scheduleCity, ')
+          ..write('scheduleLatitude: $scheduleLatitude, ')
+          ..write('scheduleLongitude: $scheduleLongitude, ')
+          ..write('scheduleTimezoneId: $scheduleTimezoneId, ')
+          ..write('scheduleMethod: $scheduleMethod, ')
+          ..write('scheduleDate: $scheduleDate, ')
+          ..write('firstStartUtc: $firstStartUtc, ')
+          ..write('firstEndUtc: $firstEndUtc, ')
           ..write('joinCode: $joinCode, ')
           ..write('pinnedNote: $pinnedNote, ')
           ..write('maxMembers: $maxMembers, ')
@@ -1649,6 +2154,17 @@ class $HomeReadingsTable extends HomeReadings
       'REFERENCES khatmas_table (id)',
     ),
   );
+  static const VerificationMeta _assignmentIdMeta = const VerificationMeta(
+    'assignmentId',
+  );
+  @override
+  late final GeneratedColumn<String> assignmentId = GeneratedColumn<String>(
+    'assignment_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
   static const VerificationMeta _cycleMeta = const VerificationMeta('cycle');
   @override
   late final GeneratedColumn<int> cycle = GeneratedColumn<int>(
@@ -1742,6 +2258,7 @@ class $HomeReadingsTable extends HomeReadings
   @override
   List<GeneratedColumn> get $columns => [
     khatmaId,
+    assignmentId,
     cycle,
     uid,
     slot,
@@ -1771,6 +2288,17 @@ class $HomeReadingsTable extends HomeReadings
       );
     } else if (isInserting) {
       context.missing(_khatmaIdMeta);
+    }
+    if (data.containsKey('assignment_id')) {
+      context.handle(
+        _assignmentIdMeta,
+        assignmentId.isAcceptableOrUnknown(
+          data['assignment_id']!,
+          _assignmentIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_assignmentIdMeta);
     }
     if (data.containsKey('cycle')) {
       context.handle(
@@ -1848,7 +2376,7 @@ class $HomeReadingsTable extends HomeReadings
   }
 
   @override
-  Set<GeneratedColumn> get $primaryKey => {khatmaId, cycle, uid};
+  Set<GeneratedColumn> get $primaryKey => {khatmaId, assignmentId};
   @override
   HomeReading map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
@@ -1856,6 +2384,10 @@ class $HomeReadingsTable extends HomeReadings
       khatmaId: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}khatma_id'],
+      )!,
+      assignmentId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}assignment_id'],
       )!,
       cycle: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
@@ -1904,6 +2436,7 @@ class $HomeReadingsTable extends HomeReadings
 
 class HomeReading extends DataClass implements Insertable<HomeReading> {
   final String khatmaId;
+  final String assignmentId;
   final int cycle;
   final String uid;
   final int slot;
@@ -1915,6 +2448,7 @@ class HomeReading extends DataClass implements Insertable<HomeReading> {
   final String? syncError;
   const HomeReading({
     required this.khatmaId,
+    required this.assignmentId,
     required this.cycle,
     required this.uid,
     required this.slot,
@@ -1929,6 +2463,7 @@ class HomeReading extends DataClass implements Insertable<HomeReading> {
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
     map['khatma_id'] = Variable<String>(khatmaId);
+    map['assignment_id'] = Variable<String>(assignmentId);
     map['cycle'] = Variable<int>(cycle);
     map['uid'] = Variable<String>(uid);
     map['slot'] = Variable<int>(slot);
@@ -1950,6 +2485,7 @@ class HomeReading extends DataClass implements Insertable<HomeReading> {
   HomeReadingsCompanion toCompanion(bool nullToAbsent) {
     return HomeReadingsCompanion(
       khatmaId: Value(khatmaId),
+      assignmentId: Value(assignmentId),
       cycle: Value(cycle),
       uid: Value(uid),
       slot: Value(slot),
@@ -1973,6 +2509,7 @@ class HomeReading extends DataClass implements Insertable<HomeReading> {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return HomeReading(
       khatmaId: serializer.fromJson<String>(json['khatmaId']),
+      assignmentId: serializer.fromJson<String>(json['assignmentId']),
       cycle: serializer.fromJson<int>(json['cycle']),
       uid: serializer.fromJson<String>(json['uid']),
       slot: serializer.fromJson<int>(json['slot']),
@@ -1989,6 +2526,7 @@ class HomeReading extends DataClass implements Insertable<HomeReading> {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
       'khatmaId': serializer.toJson<String>(khatmaId),
+      'assignmentId': serializer.toJson<String>(assignmentId),
       'cycle': serializer.toJson<int>(cycle),
       'uid': serializer.toJson<String>(uid),
       'slot': serializer.toJson<int>(slot),
@@ -2003,6 +2541,7 @@ class HomeReading extends DataClass implements Insertable<HomeReading> {
 
   HomeReading copyWith({
     String? khatmaId,
+    String? assignmentId,
     int? cycle,
     String? uid,
     int? slot,
@@ -2014,6 +2553,7 @@ class HomeReading extends DataClass implements Insertable<HomeReading> {
     Value<String?> syncError = const Value.absent(),
   }) => HomeReading(
     khatmaId: khatmaId ?? this.khatmaId,
+    assignmentId: assignmentId ?? this.assignmentId,
     cycle: cycle ?? this.cycle,
     uid: uid ?? this.uid,
     slot: slot ?? this.slot,
@@ -2029,6 +2569,9 @@ class HomeReading extends DataClass implements Insertable<HomeReading> {
   HomeReading copyWithCompanion(HomeReadingsCompanion data) {
     return HomeReading(
       khatmaId: data.khatmaId.present ? data.khatmaId.value : this.khatmaId,
+      assignmentId: data.assignmentId.present
+          ? data.assignmentId.value
+          : this.assignmentId,
       cycle: data.cycle.present ? data.cycle.value : this.cycle,
       uid: data.uid.present ? data.uid.value : this.uid,
       slot: data.slot.present ? data.slot.value : this.slot,
@@ -2049,6 +2592,7 @@ class HomeReading extends DataClass implements Insertable<HomeReading> {
   String toString() {
     return (StringBuffer('HomeReading(')
           ..write('khatmaId: $khatmaId, ')
+          ..write('assignmentId: $assignmentId, ')
           ..write('cycle: $cycle, ')
           ..write('uid: $uid, ')
           ..write('slot: $slot, ')
@@ -2065,6 +2609,7 @@ class HomeReading extends DataClass implements Insertable<HomeReading> {
   @override
   int get hashCode => Object.hash(
     khatmaId,
+    assignmentId,
     cycle,
     uid,
     slot,
@@ -2080,6 +2625,7 @@ class HomeReading extends DataClass implements Insertable<HomeReading> {
       identical(this, other) ||
       (other is HomeReading &&
           other.khatmaId == this.khatmaId &&
+          other.assignmentId == this.assignmentId &&
           other.cycle == this.cycle &&
           other.uid == this.uid &&
           other.slot == this.slot &&
@@ -2093,6 +2639,7 @@ class HomeReading extends DataClass implements Insertable<HomeReading> {
 
 class HomeReadingsCompanion extends UpdateCompanion<HomeReading> {
   final Value<String> khatmaId;
+  final Value<String> assignmentId;
   final Value<int> cycle;
   final Value<String> uid;
   final Value<int> slot;
@@ -2105,6 +2652,7 @@ class HomeReadingsCompanion extends UpdateCompanion<HomeReading> {
   final Value<int> rowid;
   const HomeReadingsCompanion({
     this.khatmaId = const Value.absent(),
+    this.assignmentId = const Value.absent(),
     this.cycle = const Value.absent(),
     this.uid = const Value.absent(),
     this.slot = const Value.absent(),
@@ -2118,6 +2666,7 @@ class HomeReadingsCompanion extends UpdateCompanion<HomeReading> {
   });
   HomeReadingsCompanion.insert({
     required String khatmaId,
+    required String assignmentId,
     required int cycle,
     required String uid,
     required int slot,
@@ -2129,6 +2678,7 @@ class HomeReadingsCompanion extends UpdateCompanion<HomeReading> {
     this.syncError = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : khatmaId = Value(khatmaId),
+       assignmentId = Value(assignmentId),
        cycle = Value(cycle),
        uid = Value(uid),
        slot = Value(slot),
@@ -2137,6 +2687,7 @@ class HomeReadingsCompanion extends UpdateCompanion<HomeReading> {
        pendingSync = Value(pendingSync);
   static Insertable<HomeReading> custom({
     Expression<String>? khatmaId,
+    Expression<String>? assignmentId,
     Expression<int>? cycle,
     Expression<String>? uid,
     Expression<int>? slot,
@@ -2150,6 +2701,7 @@ class HomeReadingsCompanion extends UpdateCompanion<HomeReading> {
   }) {
     return RawValuesInsertable({
       if (khatmaId != null) 'khatma_id': khatmaId,
+      if (assignmentId != null) 'assignment_id': assignmentId,
       if (cycle != null) 'cycle': cycle,
       if (uid != null) 'uid': uid,
       if (slot != null) 'slot': slot,
@@ -2165,6 +2717,7 @@ class HomeReadingsCompanion extends UpdateCompanion<HomeReading> {
 
   HomeReadingsCompanion copyWith({
     Value<String>? khatmaId,
+    Value<String>? assignmentId,
     Value<int>? cycle,
     Value<String>? uid,
     Value<int>? slot,
@@ -2178,6 +2731,7 @@ class HomeReadingsCompanion extends UpdateCompanion<HomeReading> {
   }) {
     return HomeReadingsCompanion(
       khatmaId: khatmaId ?? this.khatmaId,
+      assignmentId: assignmentId ?? this.assignmentId,
       cycle: cycle ?? this.cycle,
       uid: uid ?? this.uid,
       slot: slot ?? this.slot,
@@ -2196,6 +2750,9 @@ class HomeReadingsCompanion extends UpdateCompanion<HomeReading> {
     final map = <String, Expression>{};
     if (khatmaId.present) {
       map['khatma_id'] = Variable<String>(khatmaId.value);
+    }
+    if (assignmentId.present) {
+      map['assignment_id'] = Variable<String>(assignmentId.value);
     }
     if (cycle.present) {
       map['cycle'] = Variable<int>(cycle.value);
@@ -2234,6 +2791,7 @@ class HomeReadingsCompanion extends UpdateCompanion<HomeReading> {
   String toString() {
     return (StringBuffer('HomeReadingsCompanion(')
           ..write('khatmaId: $khatmaId, ')
+          ..write('assignmentId: $assignmentId, ')
           ..write('cycle: $cycle, ')
           ..write('uid: $uid, ')
           ..write('slot: $slot, ')
@@ -5203,6 +5761,15 @@ typedef $$KhatmasTableTableCreateCompanionBuilder =
       required KhatmaGender gender,
       required String adminId,
       required DateTime startDate,
+      Value<int?> scheduleVersion,
+      Value<String?> scheduleCity,
+      Value<double?> scheduleLatitude,
+      Value<double?> scheduleLongitude,
+      Value<String?> scheduleTimezoneId,
+      Value<String?> scheduleMethod,
+      Value<DateTime?> scheduleDate,
+      Value<DateTime?> firstStartUtc,
+      Value<DateTime?> firstEndUtc,
       required String joinCode,
       Value<String?> pinnedNote,
       required int maxMembers,
@@ -5218,6 +5785,15 @@ typedef $$KhatmasTableTableUpdateCompanionBuilder =
       Value<KhatmaGender> gender,
       Value<String> adminId,
       Value<DateTime> startDate,
+      Value<int?> scheduleVersion,
+      Value<String?> scheduleCity,
+      Value<double?> scheduleLatitude,
+      Value<double?> scheduleLongitude,
+      Value<String?> scheduleTimezoneId,
+      Value<String?> scheduleMethod,
+      Value<DateTime?> scheduleDate,
+      Value<DateTime?> firstStartUtc,
+      Value<DateTime?> firstEndUtc,
       Value<String> joinCode,
       Value<String?> pinnedNote,
       Value<int> maxMembers,
@@ -5324,6 +5900,51 @@ class $$KhatmasTableTableFilterComposer
 
   ColumnFilters<DateTime> get startDate => $composableBuilder(
     column: $table.startDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get scheduleVersion => $composableBuilder(
+    column: $table.scheduleVersion,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get scheduleCity => $composableBuilder(
+    column: $table.scheduleCity,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get scheduleLatitude => $composableBuilder(
+    column: $table.scheduleLatitude,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get scheduleLongitude => $composableBuilder(
+    column: $table.scheduleLongitude,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get scheduleTimezoneId => $composableBuilder(
+    column: $table.scheduleTimezoneId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get scheduleMethod => $composableBuilder(
+    column: $table.scheduleMethod,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get scheduleDate => $composableBuilder(
+    column: $table.scheduleDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get firstStartUtc => $composableBuilder(
+    column: $table.firstStartUtc,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get firstEndUtc => $composableBuilder(
+    column: $table.firstEndUtc,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -5468,6 +6089,51 @@ class $$KhatmasTableTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<int> get scheduleVersion => $composableBuilder(
+    column: $table.scheduleVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get scheduleCity => $composableBuilder(
+    column: $table.scheduleCity,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get scheduleLatitude => $composableBuilder(
+    column: $table.scheduleLatitude,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get scheduleLongitude => $composableBuilder(
+    column: $table.scheduleLongitude,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get scheduleTimezoneId => $composableBuilder(
+    column: $table.scheduleTimezoneId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get scheduleMethod => $composableBuilder(
+    column: $table.scheduleMethod,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get scheduleDate => $composableBuilder(
+    column: $table.scheduleDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get firstStartUtc => $composableBuilder(
+    column: $table.firstStartUtc,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get firstEndUtc => $composableBuilder(
+    column: $table.firstEndUtc,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get joinCode => $composableBuilder(
     column: $table.joinCode,
     builder: (column) => ColumnOrderings(column),
@@ -5520,6 +6186,51 @@ class $$KhatmasTableTableAnnotationComposer
 
   GeneratedColumn<DateTime> get startDate =>
       $composableBuilder(column: $table.startDate, builder: (column) => column);
+
+  GeneratedColumn<int> get scheduleVersion => $composableBuilder(
+    column: $table.scheduleVersion,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get scheduleCity => $composableBuilder(
+    column: $table.scheduleCity,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get scheduleLatitude => $composableBuilder(
+    column: $table.scheduleLatitude,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get scheduleLongitude => $composableBuilder(
+    column: $table.scheduleLongitude,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get scheduleTimezoneId => $composableBuilder(
+    column: $table.scheduleTimezoneId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get scheduleMethod => $composableBuilder(
+    column: $table.scheduleMethod,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get scheduleDate => $composableBuilder(
+    column: $table.scheduleDate,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get firstStartUtc => $composableBuilder(
+    column: $table.firstStartUtc,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get firstEndUtc => $composableBuilder(
+    column: $table.firstEndUtc,
+    builder: (column) => column,
+  );
 
   GeneratedColumn<String> get joinCode =>
       $composableBuilder(column: $table.joinCode, builder: (column) => column);
@@ -5654,6 +6365,15 @@ class $$KhatmasTableTableTableManager
                 Value<KhatmaGender> gender = const Value.absent(),
                 Value<String> adminId = const Value.absent(),
                 Value<DateTime> startDate = const Value.absent(),
+                Value<int?> scheduleVersion = const Value.absent(),
+                Value<String?> scheduleCity = const Value.absent(),
+                Value<double?> scheduleLatitude = const Value.absent(),
+                Value<double?> scheduleLongitude = const Value.absent(),
+                Value<String?> scheduleTimezoneId = const Value.absent(),
+                Value<String?> scheduleMethod = const Value.absent(),
+                Value<DateTime?> scheduleDate = const Value.absent(),
+                Value<DateTime?> firstStartUtc = const Value.absent(),
+                Value<DateTime?> firstEndUtc = const Value.absent(),
                 Value<String> joinCode = const Value.absent(),
                 Value<String?> pinnedNote = const Value.absent(),
                 Value<int> maxMembers = const Value.absent(),
@@ -5667,6 +6387,15 @@ class $$KhatmasTableTableTableManager
                 gender: gender,
                 adminId: adminId,
                 startDate: startDate,
+                scheduleVersion: scheduleVersion,
+                scheduleCity: scheduleCity,
+                scheduleLatitude: scheduleLatitude,
+                scheduleLongitude: scheduleLongitude,
+                scheduleTimezoneId: scheduleTimezoneId,
+                scheduleMethod: scheduleMethod,
+                scheduleDate: scheduleDate,
+                firstStartUtc: firstStartUtc,
+                firstEndUtc: firstEndUtc,
                 joinCode: joinCode,
                 pinnedNote: pinnedNote,
                 maxMembers: maxMembers,
@@ -5682,6 +6411,15 @@ class $$KhatmasTableTableTableManager
                 required KhatmaGender gender,
                 required String adminId,
                 required DateTime startDate,
+                Value<int?> scheduleVersion = const Value.absent(),
+                Value<String?> scheduleCity = const Value.absent(),
+                Value<double?> scheduleLatitude = const Value.absent(),
+                Value<double?> scheduleLongitude = const Value.absent(),
+                Value<String?> scheduleTimezoneId = const Value.absent(),
+                Value<String?> scheduleMethod = const Value.absent(),
+                Value<DateTime?> scheduleDate = const Value.absent(),
+                Value<DateTime?> firstStartUtc = const Value.absent(),
+                Value<DateTime?> firstEndUtc = const Value.absent(),
                 required String joinCode,
                 Value<String?> pinnedNote = const Value.absent(),
                 required int maxMembers,
@@ -5695,6 +6433,15 @@ class $$KhatmasTableTableTableManager
                 gender: gender,
                 adminId: adminId,
                 startDate: startDate,
+                scheduleVersion: scheduleVersion,
+                scheduleCity: scheduleCity,
+                scheduleLatitude: scheduleLatitude,
+                scheduleLongitude: scheduleLongitude,
+                scheduleTimezoneId: scheduleTimezoneId,
+                scheduleMethod: scheduleMethod,
+                scheduleDate: scheduleDate,
+                firstStartUtc: firstStartUtc,
+                firstEndUtc: firstEndUtc,
                 joinCode: joinCode,
                 pinnedNote: pinnedNote,
                 maxMembers: maxMembers,
@@ -6614,6 +7361,7 @@ typedef $$KhatmaProfilesTableProcessedTableManager =
 typedef $$HomeReadingsTableCreateCompanionBuilder =
     HomeReadingsCompanion Function({
       required String khatmaId,
+      required String assignmentId,
       required int cycle,
       required String uid,
       required int slot,
@@ -6628,6 +7376,7 @@ typedef $$HomeReadingsTableCreateCompanionBuilder =
 typedef $$HomeReadingsTableUpdateCompanionBuilder =
     HomeReadingsCompanion Function({
       Value<String> khatmaId,
+      Value<String> assignmentId,
       Value<int> cycle,
       Value<String> uid,
       Value<int> slot,
@@ -6672,6 +7421,11 @@ class $$HomeReadingsTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  ColumnFilters<String> get assignmentId => $composableBuilder(
+    column: $table.assignmentId,
+    builder: (column) => ColumnFilters(column),
+  );
+
   ColumnFilters<int> get cycle => $composableBuilder(
     column: $table.cycle,
     builder: (column) => ColumnFilters(column),
@@ -6750,6 +7504,11 @@ class $$HomeReadingsTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  ColumnOrderings<String> get assignmentId => $composableBuilder(
+    column: $table.assignmentId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<int> get cycle => $composableBuilder(
     column: $table.cycle,
     builder: (column) => ColumnOrderings(column),
@@ -6828,6 +7587,11 @@ class $$HomeReadingsTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  GeneratedColumn<String> get assignmentId => $composableBuilder(
+    column: $table.assignmentId,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<int> get cycle =>
       $composableBuilder(column: $table.cycle, builder: (column) => column);
 
@@ -6912,6 +7676,7 @@ class $$HomeReadingsTableTableManager
           updateCompanionCallback:
               ({
                 Value<String> khatmaId = const Value.absent(),
+                Value<String> assignmentId = const Value.absent(),
                 Value<int> cycle = const Value.absent(),
                 Value<String> uid = const Value.absent(),
                 Value<int> slot = const Value.absent(),
@@ -6924,6 +7689,7 @@ class $$HomeReadingsTableTableManager
                 Value<int> rowid = const Value.absent(),
               }) => HomeReadingsCompanion(
                 khatmaId: khatmaId,
+                assignmentId: assignmentId,
                 cycle: cycle,
                 uid: uid,
                 slot: slot,
@@ -6938,6 +7704,7 @@ class $$HomeReadingsTableTableManager
           createCompanionCallback:
               ({
                 required String khatmaId,
+                required String assignmentId,
                 required int cycle,
                 required String uid,
                 required int slot,
@@ -6950,6 +7717,7 @@ class $$HomeReadingsTableTableManager
                 Value<int> rowid = const Value.absent(),
               }) => HomeReadingsCompanion.insert(
                 khatmaId: khatmaId,
+                assignmentId: assignmentId,
                 cycle: cycle,
                 uid: uid,
                 slot: slot,

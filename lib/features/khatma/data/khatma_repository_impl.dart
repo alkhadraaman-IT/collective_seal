@@ -8,6 +8,7 @@ import '../../../core/errors/failure.dart';
 import '../../../core/utils/app_logger.dart';
 import '../domain/khatma.dart';
 import '../domain/khatma_repository.dart';
+import '../domain/khatma_schedule.dart';
 import 'khatma_database.dart';
 import 'khatma_local_data_source.dart';
 import 'khatma_model.dart';
@@ -89,7 +90,10 @@ class KhatmaRepositoryImpl implements KhatmaRepository {
   }
 
   @override
-  Future<Either<Failure, Khatma>> create(KhatmaDraft draft) async {
+  Future<Either<Failure, Khatma>> create(
+    KhatmaDraft draft,
+    KhatmaSchedule schedule,
+  ) async {
     final remote = _remote;
     if (remote == null) {
       return left(const Failure('إعداد اتصال التطبيق مطلوب.'));
@@ -108,7 +112,8 @@ class KhatmaRepositoryImpl implements KhatmaRepository {
         type: draft.type,
         gender: draft.gender,
         adminId: uid,
-        startDate: draft.startDate,
+        startDate: schedule.firstStartUtc,
+        schedule: schedule,
         joinCode: const Uuid()
             .v4()
             .replaceAll('-', '')

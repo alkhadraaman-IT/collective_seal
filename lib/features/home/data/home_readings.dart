@@ -4,6 +4,7 @@ import '../../khatma/data/khatma_database.dart';
 
 class HomeReadings extends Table {
   TextColumn get khatmaId => text().references(KhatmasTable, #id)();
+  TextColumn get assignmentId => text()();
   IntColumn get cycle => integer()();
   TextColumn get uid => text()();
   IntColumn get slot => integer()();
@@ -15,5 +16,5 @@ class HomeReadings extends Table {
   TextColumn get syncError => text().nullable()();
 
   @override
-  Set<Column> get primaryKey => {khatmaId, cycle, uid};
+  Set<Column> get primaryKey => {khatmaId, assignmentId};
 }

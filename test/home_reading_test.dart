@@ -10,10 +10,13 @@ import 'package:collective_seal/features/home/presentation/home_notifier.dart';
 import 'package:collective_seal/features/khatma/data/khatma_database.dart';
 import 'package:collective_seal/features/khatma/data/khatma_model.dart';
 import 'package:collective_seal/features/khatma/domain/khatma.dart';
+import 'package:collective_seal/features/khatma/domain/khatma_schedule.dart';
+import 'package:collective_seal/features/prayer_reminder/domain/prayer_settings.dart';
 import 'package:drift/native.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:timezone/data/latest_all.dart' as tz;
 
 class _Remote implements HomeRemoteDataSource {
   _Remote(this.group, this.member);
@@ -77,14 +80,21 @@ void main() {
   test(
     'notifier queues once offline, updates progress and syncs after reopening',
     () async {
-      final start = DateTime.utc(2026, 12, 4);
+      tz.initializeTimeZones();
+      final schedule = KhatmaSchedule.forDate(
+        const PrayerPlace('دمشق', 33.51, 36.29, 'Asia/Damascus'),
+        DateTime.utc(2026, 12, 4),
+        KhatmaType.weekly,
+      );
+      final now = schedule.firstEndUtc.add(const Duration(hours: 1));
       final group = KhatmaModel(
         id: 'group',
         name: 'ختمة الأصدقاء',
         type: KhatmaType.weekly,
         gender: KhatmaGender.female,
         adminId: 'member',
-        startDate: start,
+        startDate: schedule.firstStartUtc,
+        schedule: schedule,
         joinCode: 'code',
         sync: KhatmaSync.synced,
       );
@@ -105,11 +115,12 @@ void main() {
           .insert(
             HomeReading(
               khatmaId: 'group',
+              assignmentId: 'c2_s2',
               cycle: 2,
               uid: 'peer',
               slot: 2,
               juz: 4,
-              doneAt: start.add(const Duration(days: 7)),
+              doneAt: schedule.firstEndUtc,
               pendingSync: false,
             ),
           );
@@ -124,7 +135,7 @@ void main() {
         HomeLocalDataSource(db),
         remote,
         sessions,
-        clock: () => start.add(const Duration(days: 8)),
+        clock: () => now,
       );
       final provider = ProviderContainer(
         overrides: [
@@ -173,6 +184,7 @@ void main() {
       )).khatmas.single;
       expect(synced.isDone, isTrue);
       expect(remote.synced[2]!.uid, member.uid);
+      expect(remote.synced[2]!.assignmentId, 'c2_s29');
       expect(
         (await db.select(db.homeReadings).get()).any((row) => row.pendingSync),
         isFalse,

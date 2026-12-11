@@ -1,10 +1,10 @@
 import 'package:drift/drift.dart';
 
-import '../../home/data/home_reading_model.dart';
 import '../../home/domain/home_state.dart';
 import '../../khatma/data/khatma_database.dart';
 import '../../khatma/data/khatma_model.dart';
 import '../../khatma/domain/khatma.dart';
+import '../../khatma/domain/khatma_cycle.dart';
 import '../domain/stats_state.dart';
 import 'stats_history_cache.dart';
 
@@ -111,14 +111,11 @@ class StatsLocalDataSource {
     KhatmasTableData group,
   ) => StatsAssignment(
     _key(reading),
-    group.startDate.add(group.type.cycleDuration * reading.cycle),
+    KhatmaCycle.deadline(KhatmaModel.fromDrift(group), reading.cycle),
   );
 
   StatsReading _localReading(HomeReading row) => StatsReading(
-    (
-      khatmaId: row.khatmaId,
-      id: HomeReadingModel.documentId(row.cycle, row.uid),
-    ),
+    (khatmaId: row.khatmaId, id: row.assignmentId),
     _key(row),
     row.doneAt,
     pending: row.pendingSync,

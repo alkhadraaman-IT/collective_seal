@@ -4,6 +4,7 @@ import '../../../core/errors/failure.dart';
 import '../../../core/utils/app_logger.dart';
 import 'khatma.dart';
 import 'khatma_repository.dart';
+import 'khatma_schedule.dart';
 
 class CreateKhatmaUseCase {
   const CreateKhatmaUseCase(this._repository);
@@ -16,13 +17,24 @@ class CreateKhatmaUseCase {
     if (name.isEmpty) return left(const Failure('أدخل اسم الختمة.'));
 
     final date = draft.startDate;
+    if (draft.type == KhatmaType.weekly && date.weekday != DateTime.friday) {
+      return left(const Failure('اختر يوم جمعة لبدء الختمة الأسبوعية.'));
+    }
+    late final KhatmaSchedule schedule;
+    try {
+      schedule = KhatmaSchedule.forDate(draft.city, date, draft.type);
+    } on Exception {
+      return left(const Failure('تعذّر حساب وقت المغرب للمدينة المحددة.'));
+    }
     return _repository.create(
       KhatmaDraft(
         name: name,
         type: draft.type,
         gender: draft.gender,
-        startDate: DateTime.utc(date.year, date.month, date.day),
+        startDate: date,
+        city: draft.city,
       ),
+      schedule,
     );
   }
 }

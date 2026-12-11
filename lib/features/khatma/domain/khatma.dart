@@ -1,6 +1,16 @@
 import 'package:equatable/equatable.dart';
 
-enum KhatmaType { daily, weekly, monthly }
+import '../../prayer_reminder/domain/prayer_settings.dart';
+import 'khatma_schedule.dart';
+
+enum KhatmaType {
+  daily(1),
+  weekly(7),
+  monthly(30);
+
+  const KhatmaType(this.cycleDays);
+  final int cycleDays;
+}
 
 enum KhatmaGender { male, female }
 
@@ -16,6 +26,7 @@ class Khatma extends Equatable {
     required this.startDate,
     required this.joinCode,
     required this.sync,
+    this.schedule,
     this.pinnedNote,
     this.syncError,
   });
@@ -30,6 +41,7 @@ class Khatma extends Equatable {
   final KhatmaGender gender;
   final String adminId;
   final DateTime startDate;
+  final KhatmaSchedule? schedule;
   final String joinCode;
   final KhatmaSync sync;
   final String? pinnedNote;
@@ -43,6 +55,7 @@ class Khatma extends Equatable {
     gender,
     adminId,
     startDate,
+    schedule,
     joinCode,
     sync,
     pinnedNote,
@@ -56,13 +69,15 @@ class KhatmaDraft extends Equatable {
     required this.type,
     required this.gender,
     required this.startDate,
+    required this.city,
   });
 
   final String name;
   final KhatmaType type;
   final KhatmaGender gender;
   final DateTime startDate;
+  final PrayerPlace city;
 
   @override
-  List<Object?> get props => [name, type, gender, startDate];
+  List<Object?> get props => [name, type, gender, startDate, city];
 }

@@ -23,6 +23,7 @@ void main() {
       version: 6,
       featureTables: {..._statsTables, ..._themeTables},
     ),
+    'integrated v7': (version: 7, featureTables: _featureTables),
   };
 
   for (final MapEntry(key: name, value: variant) in variants.entries) {
@@ -32,6 +33,49 @@ void main() {
       final file = File('${directory.path}/khatma.sqlite');
       final original = KhatmaDatabase(NativeDatabase(file));
       try {
+        for (final column in [
+          'schedule_version',
+          'schedule_city',
+          'schedule_latitude',
+          'schedule_longitude',
+          'schedule_timezone_id',
+          'schedule_method',
+          'schedule_date',
+          'first_start_utc',
+          'first_end_utc',
+        ]) {
+          await original.customStatement(
+            'ALTER TABLE khatmas_table DROP COLUMN $column',
+          );
+        }
+        await original.customStatement(
+          "INSERT INTO khatmas_table "
+          "(id, name, type, gender, admin_id, start_date, join_code, max_members, sync) "
+          "VALUES ('group', 'Group', 'weekly', 'male', 'reader', 123, 'join', 30, 'pending')",
+        );
+        if (variant.version >= 2) {
+          await original.customStatement('DROP TABLE home_readings');
+          await original.customStatement('''
+            CREATE TABLE home_readings (
+              khatma_id TEXT NOT NULL REFERENCES khatmas_table (id),
+              cycle INTEGER NOT NULL,
+              uid TEXT NOT NULL,
+              slot INTEGER NOT NULL,
+              juz INTEGER NOT NULL,
+              done_at INTEGER NOT NULL,
+              note TEXT,
+              substitute_for TEXT,
+              pending_sync INTEGER NOT NULL,
+              sync_error TEXT,
+              PRIMARY KEY (khatma_id, cycle, uid)
+            )
+          ''');
+          await original.customStatement(
+            "INSERT INTO home_readings VALUES "
+            "('group', 1, 'reader', 0, 1, 124, NULL, NULL, 1, NULL), "
+            "('group', 1, 'previous', 0, 1, 125, NULL, NULL, 0, 'rejected')",
+          );
+        }
         await original.customStatement(
           "INSERT INTO khatma_profiles VALUES ('reader', 'Reader', 'male')",
         );
@@ -75,7 +119,27 @@ void main() {
       final version = await upgraded
           .customSelect('PRAGMA user_version')
           .getSingle();
-      expect(version.read<int>('user_version'), 7);
+      expect(version.read<int>('user_version'), 8);
+      final group = await upgraded.select(upgraded.khatmasTable).getSingle();
+      expect(group.scheduleCity, isNull);
+      expect(group.startDate.millisecondsSinceEpoch, 123000);
+      final readings = await upgraded.select(upgraded.homeReadings).get();
+      if (variant.version == 1) {
+        expect(readings, isEmpty);
+      } else {
+        expect(
+          readings.map((row) => row.assignmentId),
+          unorderedEquals(['1_reader', '1_previous']),
+        );
+        expect(
+          readings.singleWhere((row) => row.uid == 'reader').pendingSync,
+          isTrue,
+        );
+        expect(
+          readings.singleWhere((row) => row.uid == 'previous').syncError,
+          'rejected',
+        );
+      }
       expect(
         (await upgraded.select(upgraded.khatmaProfiles).getSingle()).name,
         'Reader',

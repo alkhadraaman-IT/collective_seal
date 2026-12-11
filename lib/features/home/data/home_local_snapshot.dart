@@ -101,7 +101,16 @@ class HomeLocalSnapshot {
           if (reading.cycle == cycle.number && reading.syncError == null)
             reading.slot,
       }.length,
-      isDone: own.any((reading) => reading.cycle == cycle.number),
+      isDone:
+          (khatma.schedule == null
+                  ? own
+                  : readings.where(
+                      (reading) =>
+                          reading.slot == member.slot &&
+                          (reading.uid == member.uid ||
+                              reading.syncError == null),
+                    ))
+              .any((reading) => reading.cycle == cycle.number),
       pendingSync: own.any((reading) => reading.pendingSync),
       syncError:
           own

@@ -4,6 +4,10 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../core/theme/app_colors.dart';
+import '../../prayer_reminder/domain/prayer_cities.dart';
+import '../../prayer_reminder/domain/prayer_settings.dart';
+import '../../prayer_reminder/presentation/prayer_city_picker.dart';
+import '../../prayer_reminder/presentation/prayer_providers.dart';
 import '../domain/khatma.dart';
 import 'create_khatma_notifier.dart';
 import 'widgets/khatma_form.dart';
@@ -21,8 +25,22 @@ class _CreateKhatmaPageState extends ConsumerState<CreateKhatmaPage> {
   final _name = TextEditingController();
   KhatmaType _type = KhatmaType.weekly;
   KhatmaGender _gender = KhatmaGender.male;
-  DateTime _date = DateUtils.dateOnly(DateTime.now());
+  static final _lastDate = DateTime(2200, 12, 31);
+  DateTime _date = _weeklyDate(DateTime.now());
+  PrayerPlace? _city;
   bool _invite = true;
+
+  static DateTime _weeklyDate(DateTime date) {
+    final offset = (DateTime.friday - date.weekday) % DateTime.daysPerWeek;
+    final friday = DateTime(date.year, date.month, date.day + offset);
+    return friday.isAfter(_lastDate)
+        ? DateTime(
+            date.year,
+            date.month,
+            date.day + offset - DateTime.daysPerWeek,
+          )
+        : friday;
+  }
 
   @override
   void dispose() {
@@ -35,14 +53,39 @@ class _CreateKhatmaPageState extends ConsumerState<CreateKhatmaPage> {
       context: context,
       initialDate: _date,
       firstDate: DateTime(1900),
-      lastDate: DateTime(2200),
+      lastDate: _lastDate,
+      selectableDayPredicate: _type == KhatmaType.weekly
+          ? (date) => date.weekday == DateTime.friday
+          : null,
     );
     if (selected == null || !mounted) return;
     setState(() => _date = selected);
   }
 
-  void _submit() {
+  Future<void> _pickCity() async {
+    final city = await showPrayerCityPicker(context);
+    if (city != null && mounted) setState(() => _city = city);
+  }
+
+  PrayerPlace? _selectedCity(PrayerPlace? prayerPlace) =>
+      _city ??
+      prayerCities.values
+          .expand((cities) => cities)
+          .where(
+            (city) =>
+                city.cityName == prayerPlace?.cityName &&
+                city.timezoneId == prayerPlace?.timezoneId,
+          )
+          .firstOrNull;
+
+  void _changeType(KhatmaType type) => setState(() {
+    _type = type;
+    if (type == KhatmaType.weekly) _date = _weeklyDate(_date);
+  });
+
+  void _submit(PrayerPlace? city) {
     if (!_formKey.currentState!.validate()) return;
+    if (city == null) return;
     FocusScope.of(context).unfocus();
     ref
         .read(createKhatmaProvider.notifier)
@@ -52,6 +95,7 @@ class _CreateKhatmaPageState extends ConsumerState<CreateKhatmaPage> {
             type: _type,
             gender: _gender,
             startDate: _date,
+            city: city,
           ),
         );
   }
@@ -61,7 +105,8 @@ class _CreateKhatmaPageState extends ConsumerState<CreateKhatmaPage> {
       _name.clear();
       _type = KhatmaType.weekly;
       _gender = KhatmaGender.male;
-      _date = DateUtils.dateOnly(DateTime.now());
+      _date = _weeklyDate(DateTime.now());
+      _city = null;
       _invite = true;
     });
     ref.read(createKhatmaProvider.notifier).reset();
@@ -70,6 +115,7 @@ class _CreateKhatmaPageState extends ConsumerState<CreateKhatmaPage> {
   @override
   Widget build(BuildContext context) {
     final state = ref.watch(createKhatmaProvider);
+    final city = _selectedCity(ref.watch(prayerSettingsProvider).value?.place);
     final editable = !state.isLoading && state.value == null;
     final colors = context.colors;
     return Scaffold(
@@ -106,14 +152,14 @@ class _CreateKhatmaPageState extends ConsumerState<CreateKhatmaPage> {
                   type: _type,
                   gender: _gender,
                   date: _date,
+                  cityName: city?.cityName,
                   invite: _invite,
-                  onType: editable
-                      ? (value) => setState(() => _type = value)
-                      : null,
+                  onType: editable ? _changeType : null,
                   onGender: editable
                       ? (value) => setState(() => _gender = value)
                       : null,
                   onDate: editable ? _pickDate : null,
+                  onCity: editable ? _pickCity : null,
                   onInvite: editable
                       ? (value) => setState(() => _invite = value)
                       : null,
@@ -122,7 +168,7 @@ class _CreateKhatmaPageState extends ConsumerState<CreateKhatmaPage> {
                 KhatmaSubmit(
                   state: state,
                   invite: _invite,
-                  onSubmit: _submit,
+                  onSubmit: () => _submit(city),
                   onReset: _reset,
                 ),
               ],

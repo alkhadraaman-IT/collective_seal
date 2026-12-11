@@ -325,6 +325,7 @@ void main() {
           .insert(
             HomeReading(
               khatmaId: group.id,
+              assignmentId: '1_first',
               cycle: 1,
               uid: 'first',
               slot: 1,

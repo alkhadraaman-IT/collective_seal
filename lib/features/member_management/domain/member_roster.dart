@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 
 import '../../khatma/domain/khatma.dart';
+import '../../khatma/domain/khatma_schedule.dart';
 
 typedef RosterKey = ({String khatmaId, String adminId});
 
@@ -53,6 +54,7 @@ class MemberRosterSnapshot extends Equatable {
     required this.activeCount,
     required this.waitlistCount,
     required this.members,
+    this.schedule,
   });
 
   final KhatmaType type;
@@ -61,15 +63,17 @@ class MemberRosterSnapshot extends Equatable {
   final int activeCount;
   final int waitlistCount;
   final List<RosterMember> members;
+  final KhatmaSchedule? schedule;
 
   @override
-  List<Object> get props => [
+  List<Object?> get props => [
     type,
     startDate,
     cyclesPassed,
     activeCount,
     waitlistCount,
     members,
+    schedule,
   ];
 }
 

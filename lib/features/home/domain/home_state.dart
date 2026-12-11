@@ -2,48 +2,9 @@ import 'package:equatable/equatable.dart';
 
 import '../../khatma/domain/khatma.dart';
 
-extension KhatmaCycleDuration on KhatmaType {
-  Duration get cycleDuration => Duration(
-    days: switch (this) {
-      KhatmaType.daily => 1,
-      KhatmaType.weekly => 7,
-      KhatmaType.monthly => 30,
-    },
-  );
-}
+import '../../khatma/domain/khatma_cycle.dart';
 
-class HomeCycle extends Equatable {
-  const HomeCycle(this.number, this.end, this.remaining);
-
-  factory HomeCycle.at(Khatma khatma, DateTime now) =>
-      HomeCycle.forSchedule(khatma.startDate, khatma.type, now);
-
-  factory HomeCycle.forSchedule(
-    DateTime startDate,
-    KhatmaType type,
-    DateTime now,
-  ) {
-    final elapsed = now.difference(startDate);
-    final duration = type.cycleDuration;
-    final number = elapsed.isNegative
-        ? 0
-        : elapsed.inMicroseconds ~/ duration.inMicroseconds + 1;
-    final end = startDate.add(duration * number);
-    return HomeCycle(number, end, end.difference(now));
-  }
-
-  final int number;
-  final DateTime end;
-  final Duration remaining;
-
-  int juzFor(int slot, {bool next = false}) {
-    final cycle = number == 0 ? 1 : number + (next ? 1 : 0);
-    return (slot + cycle - 1) % Khatma.maxMembers + 1;
-  }
-
-  @override
-  List<Object> get props => [number, end, remaining];
-}
+typedef HomeCycle = KhatmaCycle;
 
 class HomeKhatma extends Equatable {
   const HomeKhatma({

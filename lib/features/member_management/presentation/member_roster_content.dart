@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../core/theme/app_colors.dart';
-import '../../home/domain/home_state.dart';
 import '../../home/presentation/widgets/home_ui.dart';
+import '../../khatma/domain/khatma_cycle.dart';
 import '../domain/member_roster.dart';
 import 'roster_icon.dart';
 import 'roster_section.dart';
@@ -30,7 +30,12 @@ class MemberRosterContent extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final now = DateTime.now();
-    final cycle = HomeCycle.forSchedule(snapshot.startDate, snapshot.type, now);
+    final cycle = KhatmaCycle.forSchedule(
+      snapshot.startDate,
+      snapshot.type,
+      now,
+      snapshot.schedule,
+    ).number;
     final active = snapshot.members.where((member) => !member.standby);
     final waitlist = snapshot.members.where((member) => member.standby);
     final searchBorder = OutlineInputBorder(

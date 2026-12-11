@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart';
 
 import '../../khatma/data/khatma_database.dart';
+import '../../khatma/data/khatma_model.dart';
 import '../domain/member_roster.dart';
 import 'roster_member_model.dart';
 
@@ -11,9 +12,11 @@ class MemberRosterLocalDataSource {
   Stream<MemberRosterSnapshot?> watch(RosterKey key, String query) {
     final headers = _db.memberRosterHeaders;
     final entries = _db.memberRosterEntries;
+    final khatmas = _db.khatmasTable;
     // Keep the header when a roster is empty or the search matches no rows.
     final statement =
         _db.select(headers).join([
+            leftOuterJoin(khatmas, khatmas.id.equalsExp(headers.khatmaId)),
             leftOuterJoin(
               entries,
               entries.adminId.equalsExp(headers.adminId) &
@@ -38,9 +41,13 @@ class MemberRosterLocalDataSource {
     return statement.watch().map((rows) {
       if (rows.isEmpty) return null;
       final header = rows.first.readTable(headers);
+      final khatma = rows.first.readTableOrNull(khatmas);
       return MemberRosterSnapshot(
         type: header.type,
         startDate: header.startDate,
+        schedule: khatma == null
+            ? null
+            : KhatmaModel.fromDrift(khatma).schedule,
         cyclesPassed: header.cyclesPassed,
         activeCount: header.activeCount,
         waitlistCount: header.waitlistCount,

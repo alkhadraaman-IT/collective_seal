@@ -139,7 +139,7 @@ class FirestoreHomeDataSource implements HomeRemoteDataSource {
       cycle: cycle,
       readings: cycle == 0
           ? <HomeReading>[]
-          : await _readings(ref, cycle, slots),
+          : await _readings(ref, cycle, slots, khatma.schedule != null),
     );
   }
 
@@ -147,32 +147,40 @@ class FirestoreHomeDataSource implements HomeRemoteDataSource {
     DocumentReference<Map<String, dynamic>> group,
     int cycle,
     Map<String, int> slots,
+    bool bySeat,
   ) async {
-    final owners = slots.keys.toList();
+    final assignments = {
+      for (final entry in slots.entries)
+        (bySeat
+                ? HomeReadingModel.assignmentId(cycle, entry.value)
+                : HomeReadingModel.legacyId(cycle, entry.key)):
+            entry,
+    };
+    final ids = assignments.keys.toList();
     final batches = await Future.wait([
-      for (var start = 0; start < owners.length; start += 10)
+      for (var start = 0; start < ids.length; start += 10)
         group
             .collection('readings')
             .where(
               FieldPath.documentId,
-              whereIn: owners
-                  .skip(start)
-                  .take(10)
-                  .map((uid) => HomeReadingModel.documentId(cycle, uid))
-                  .toList(),
+              whereIn: ids.skip(start).take(10).toList(),
             )
             .get(_server),
     ]);
-    final prefix = '${cycle}_';
     return [
       for (final batch in batches)
         for (final doc in batch.docs)
-          if (doc.data()['doneAt'] is Timestamp && doc.data()['juz'] is int)
+          if (doc.data()['doneAt'] is Timestamp &&
+              doc.data()['juz'] is int &&
+              (!bySeat || doc.data()['uid'] is String))
             HomeReadingModel.fromFirestore(
               khatmaId: group.id,
+              assignmentId: doc.id,
               cycle: cycle,
-              uid: doc.id.substring(prefix.length),
-              slot: slots[doc.id.substring(prefix.length)]!,
+              uid: bySeat
+                  ? doc.data()['uid'] as String
+                  : assignments[doc.id]!.key,
+              slot: assignments[doc.id]!.value,
               data: doc.data(),
             ),
     ];
@@ -186,7 +194,7 @@ class FirestoreHomeDataSource implements HomeRemoteDataSource {
         .collection('khatmas')
         .doc(reading.khatmaId)
         .collection('readings')
-        .doc(HomeReadingModel.documentId(reading.cycle, reading.uid));
+        .doc(reading.assignmentId);
     try {
       await _firestore.runTransaction((transaction) async {
         _sessions.validate(session, 'Home reading transaction attempt');

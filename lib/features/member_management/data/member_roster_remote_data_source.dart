@@ -1,9 +1,9 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 import '../../../core/utils/app_logger.dart';
-import '../../home/domain/home_state.dart';
+import '../../khatma/data/khatma_model.dart';
 import '../../khatma/data/khatma_remote_data_source.dart';
-import '../../khatma/domain/khatma.dart';
+import '../../khatma/domain/khatma_cycle.dart';
 import '../domain/member_roster.dart';
 import '../domain/member_roster_use_cases.dart';
 import 'roster_member_model.dart';
@@ -36,9 +36,8 @@ class FirestoreMemberRosterDataSource implements MemberRosterRemoteDataSource {
           uid != key.adminId) {
         throw rosterAccessDenied;
       }
-      final type = KhatmaType.values.byName(khatma['type'] as String);
-      final startDate = (khatma['startDate'] as Timestamp).toDate();
-      final cycle = HomeCycle.forSchedule(startDate, type, now);
+      final model = KhatmaModel.fromFirestore(key.khatmaId, khatma);
+      final cycle = KhatmaCycle.at(model, now);
       final cyclesPassed = cycle.number > 0 ? cycle.number - 1 : 0;
       final members = (await group.collection('members').get(_server)).docs;
       final active = {
@@ -50,8 +49,9 @@ class FirestoreMemberRosterDataSource implements MemberRosterRemoteDataSource {
           : await _completedReadings(group, active, cyclesPassed);
       AppLogger.log('FirestoreMemberRosterDataSource.fetch: success');
       return MemberRosterSnapshot(
-        type: type,
-        startDate: startDate,
+        type: model.type,
+        startDate: model.startDate,
+        schedule: model.schedule,
         cyclesPassed: cyclesPassed,
         activeCount: active.length,
         waitlistCount: members.length - active.length,
@@ -83,11 +83,16 @@ class FirestoreMemberRosterDataSource implements MemberRosterRemoteDataSource {
     for (final doc in readings.docs) {
       final separator = doc.id.indexOf('_');
       if (separator <= 0) continue;
-      final cycle = int.tryParse(doc.id.substring(0, separator));
-      final owner = doc.id.substring(separator + 1);
-      if (cycle == null ||
+      final data = doc.data();
+      final legacyCycle = int.tryParse(doc.id.substring(0, separator));
+      final cycle = legacyCycle ?? data['cycle'];
+      final owner = legacyCycle == null
+          ? data['uid']
+          : doc.id.substring(separator + 1);
+      if (cycle is! int ||
           cycle < 1 ||
           cycle > cyclesPassed ||
+          owner is! String ||
           !active.contains(owner) ||
           doc.data()['doneAt'] is! Timestamp) {
         continue;

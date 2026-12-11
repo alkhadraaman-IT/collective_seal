@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../core/theme/app_colors.dart';
-import '../../home/domain/home_state.dart';
 import '../../home/presentation/widgets/home_ui.dart';
+import '../../khatma/domain/khatma_cycle.dart';
 import '../domain/member_roster.dart';
 import 'roster_member_tile.dart';
 
@@ -21,7 +21,7 @@ class RosterSection extends StatelessWidget {
   final String title;
   final int total;
   final Iterable<RosterMember> members;
-  final HomeCycle cycle;
+  final int cycle;
   final int cyclesPassed;
   final DateTime now;
 
@@ -38,8 +38,8 @@ class RosterSection extends StatelessWidget {
         RosterMemberTile(
           key: ValueKey(member.uid),
           member: member,
-          juz: cycle.number > 0 && member.slot != null
-              ? cycle.juzFor(member.slot!)
+          juz: cycle > 0 && member.slot != null
+              ? KhatmaCycle.juzForAssignment(cycle, member.slot!)
               : null,
           adherence: member.adherence(cyclesPassed),
           waitDays: member.waitDays(now),

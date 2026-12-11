@@ -1,7 +1,7 @@
-import 'package:adhan_dart/adhan_dart.dart' as adhan;
 import 'package:timezone/timezone.dart' as tz;
 
 import '../domain/prayer_settings.dart';
+import '../domain/prayer_times.dart';
 
 class PrayerTimeCalculator {
   const PrayerTimeCalculator();
@@ -26,26 +26,7 @@ class PrayerTimeCalculator {
 
   List<PrayerTime> timesForDate(PrayerSettings settings, tz.TZDateTime date) {
     final place = settings.place!;
-    final params = switch (settings.calculationMethod) {
-      PrayerCalculationMethod.muslimWorldLeague =>
-        adhan.CalculationMethodParameters.muslimWorldLeague(),
-      PrayerCalculationMethod.jordan =>
-        adhan.CalculationMethodParameters.jordan(),
-      PrayerCalculationMethod.egyptian =>
-        adhan.CalculationMethodParameters.egyptian(),
-      PrayerCalculationMethod.ummAlQura =>
-        adhan.CalculationMethodParameters.ummAlQura(),
-      PrayerCalculationMethod.karachi =>
-        adhan.CalculationMethodParameters.karachi(),
-      PrayerCalculationMethod.northAmerica =>
-        adhan.CalculationMethodParameters.northAmerica(),
-    };
-    params.polarCircleResolution = adhan.PolarCircleResolution.aqrabBalad;
-    final times = adhan.PrayerTimes(
-      coordinates: adhan.Coordinates(place.latitude, place.longitude),
-      date: date,
-      calculationParameters: params,
-    );
+    final times = calculatePrayerTimes(place, settings.calculationMethod, date);
     return [
       PrayerTime(
         PrayerName.fajr,

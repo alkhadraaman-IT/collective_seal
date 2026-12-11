@@ -17,6 +17,15 @@ class KhatmasTable extends Table {
   TextColumn get gender => textEnum<KhatmaGender>()();
   TextColumn get adminId => text()();
   DateTimeColumn get startDate => dateTime()();
+  IntColumn get scheduleVersion => integer().nullable()();
+  TextColumn get scheduleCity => text().nullable()();
+  RealColumn get scheduleLatitude => real().nullable()();
+  RealColumn get scheduleLongitude => real().nullable()();
+  TextColumn get scheduleTimezoneId => text().nullable()();
+  TextColumn get scheduleMethod => text().nullable()();
+  DateTimeColumn get scheduleDate => dateTime().nullable()();
+  DateTimeColumn get firstStartUtc => dateTime().nullable()();
+  DateTimeColumn get firstEndUtc => dateTime().nullable()();
   TextColumn get joinCode => text()();
   TextColumn get pinnedNote => text().nullable()();
   IntColumn get maxMembers =>
@@ -79,7 +88,7 @@ class KhatmaDatabase extends _$KhatmaDatabase {
   KhatmaDatabase(super.executor);
 
   @override
-  int get schemaVersion => 7;
+  int get schemaVersion => 8;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -96,6 +105,30 @@ class KhatmaDatabase extends _$KhatmaDatabase {
         await migrator.createTable(memberRosterHeaders);
         await migrator.createTable(memberRosterEntries);
         await migrator.createTable(appSettings);
+      }
+      if (from < 8) {
+        await migrator.addColumn(khatmasTable, khatmasTable.scheduleVersion);
+        await migrator.addColumn(khatmasTable, khatmasTable.scheduleCity);
+        await migrator.addColumn(khatmasTable, khatmasTable.scheduleLatitude);
+        await migrator.addColumn(khatmasTable, khatmasTable.scheduleLongitude);
+        await migrator.addColumn(khatmasTable, khatmasTable.scheduleTimezoneId);
+        await migrator.addColumn(khatmasTable, khatmasTable.scheduleMethod);
+        await migrator.addColumn(khatmasTable, khatmasTable.scheduleDate);
+        await migrator.addColumn(khatmasTable, khatmasTable.firstStartUtc);
+        await migrator.addColumn(khatmasTable, khatmasTable.firstEndUtc);
+        if (from >= 2) {
+          await migrator.alterTable(
+            TableMigration(
+              homeReadings,
+              newColumns: [homeReadings.assignmentId],
+              columnTransformer: {
+                homeReadings.assignmentId: const CustomExpression<String>(
+                  "cycle || '_' || uid",
+                ),
+              },
+            ),
+          );
+        }
       }
     }),
   );
