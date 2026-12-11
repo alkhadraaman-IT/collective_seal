@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:dartz/dartz.dart';
 
+import '../../../core/auth/session_coordinator.dart';
 import '../../../core/errors/failure.dart';
 import '../../../core/utils/app_logger.dart';
 import '../domain/member_roster.dart';
@@ -15,29 +16,40 @@ class MemberRosterRepositoryImpl implements MemberRosterRepository {
     this._local,
     this._remote, {
     DateTime Function()? now,
+    this.sessions,
   }) : _now = now ?? DateTime.now;
 
   final MemberRosterLocalDataSource _local;
   final MemberRosterRemoteDataSource? _remote;
   final DateTime Function() _now;
-  final _inFlight = <RosterKey, Future<Either<Failure, RosterConnection>>>{};
+  final SessionCoordinator? sessions;
+  final _inFlight =
+      <(RosterKey, SessionToken?), Future<Either<Failure, RosterConnection>>>{};
+
+  bool _isCurrent(RosterKey key, SessionToken? session) =>
+      _remote?.uid == key.adminId &&
+      (sessions == null ||
+          session != null && sessions!.allows(session, 'Roster access'));
 
   @override
   Stream<String?> watchSession() =>
-      _remote?.accountChanges ?? Stream.value(null);
+      sessions?.sessions.map((session) => session?.uid) ??
+      _remote?.accountChanges ??
+      Stream.value(null);
 
   @override
   Stream<Either<Failure, MemberRosterSnapshot?>> watch(
     RosterKey key,
     String query,
   ) async* {
-    if (_remote?.uid != key.adminId) {
+    final session = sessions?.capture(key.adminId, 'Roster watch');
+    if (!_isCurrent(key, session)) {
       yield const Left(rosterAccessDenied);
       return;
     }
     try {
       await for (final snapshot in _local.watch(key, query)) {
-        if (_remote?.uid != key.adminId) return;
+        if (!_isCurrent(key, session)) return;
         yield Right(snapshot);
       }
     } catch (_) {
@@ -47,34 +59,41 @@ class MemberRosterRepositoryImpl implements MemberRosterRepository {
   }
 
   @override
-  Future<Either<Failure, RosterConnection>> refresh(RosterKey key) =>
-      _inFlight.putIfAbsent(
-        key,
-        () => _refresh(key).whenComplete(() {
-          _inFlight.remove(key);
-        }),
-      );
+  Future<Either<Failure, RosterConnection>> refresh(RosterKey key) {
+    final session = sessions?.capture(key.adminId, 'Roster refresh');
+    final request = (key, session);
+    return _inFlight.putIfAbsent(
+      request,
+      () => _refresh(key, session).whenComplete(() {
+        _inFlight.remove(request);
+      }),
+    );
+  }
 
-  Future<Either<Failure, RosterConnection>> _refresh(RosterKey key) async {
+  Future<Either<Failure, RosterConnection>> _refresh(
+    RosterKey key,
+    SessionToken? session,
+  ) async {
     final remote = _remote;
-    if (remote == null || remote.uid != key.adminId) {
+    bool isCurrent() => _isCurrent(key, session);
+    if (remote == null || !isCurrent()) {
       return const Left(rosterAccessDenied);
     }
     try {
       final snapshot = await remote
           .fetch(key, _now())
           .timeout(const Duration(seconds: 10));
-      if (remote.uid != key.adminId) return const Left(rosterAccessDenied);
-      await _local.replace(key, snapshot, () => remote.uid == key.adminId);
+      if (!isCurrent()) return const Left(rosterAccessDenied);
+      await _local.replace(key, snapshot, isCurrent);
       return const Right(RosterConnection.online);
     } on Failure catch (failure) {
-      if (failure == rosterAccessDenied) return _deny(key);
+      if (failure == rosterAccessDenied) return _deny(key, isCurrent);
       return Left(failure);
     } on TimeoutException {
       return const Right(RosterConnection.offline);
     } on FirebaseException catch (error) {
       return switch (error.code) {
-        'permission-denied' || 'unauthenticated' => _deny(key),
+        'permission-denied' || 'unauthenticated' => _deny(key, isCurrent),
         'unavailable' ||
         'deadline-exceeded' ||
         'network-request-failed' => const Right(RosterConnection.offline),
@@ -86,9 +105,12 @@ class MemberRosterRepositoryImpl implements MemberRosterRepository {
     }
   }
 
-  Future<Either<Failure, RosterConnection>> _deny(RosterKey key) async {
+  Future<Either<Failure, RosterConnection>> _deny(
+    RosterKey key,
+    bool Function() isCurrent,
+  ) async {
     try {
-      await _local.clear(key);
+      await _local.clear(key, isCurrent: isCurrent);
     } catch (_) {
       AppLogger.log('MemberRosterRepositoryImpl.clear: failed');
     }

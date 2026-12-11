@@ -6,9 +6,7 @@ import 'account_profile.dart';
 
 abstract interface class AccountRepository {
   Stream<Either<Failure, AccountProfile>> watch();
-  Future<Either<Failure, AccountSignOut>> signOut({
-    required bool discardPending,
-  });
+  Future<Either<Failure, AccountSignOut>> signOut({Object? confirmation});
   Future<void> retrySync();
 }
 
@@ -26,9 +24,9 @@ class SignOutAccountUseCase {
   const SignOutAccountUseCase(this._repository);
   final AccountRepository _repository;
 
-  Future<Either<Failure, AccountSignOut>> call({bool discardPending = false}) {
+  Future<Either<Failure, AccountSignOut>> call({Object? confirmation}) {
     AppLogger.log('🚀 Executing: SignOutAccountUseCase');
-    return _repository.signOut(discardPending: discardPending);
+    return _repository.signOut(confirmation: confirmation);
   }
 }
 

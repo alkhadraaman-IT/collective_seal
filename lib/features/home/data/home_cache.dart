@@ -30,19 +30,20 @@ class HomeCache {
   Future<void> replace(
     String uid,
     Set<String> previouslySynced,
-    List<HomeRemoteGroup> groups, {
+    HomeRemoteSnapshot snapshot, {
     bool Function()? isCurrent,
   }) => _db.transaction(() async {
     if (isCurrent != null && !isCurrent()) return;
-    final removed = previouslySynced.difference(
-      groups.map((group) => group.khatma.id).toSet(),
-    );
+    final removed = previouslySynced.difference({
+      ...snapshot.unavailable,
+      for (final group in snapshot.groups) group.khatma.id,
+    })..addAll(snapshot.revoked);
     if (removed.isNotEmpty) {
       await (_db.delete(
         _db.khatmaMembers,
       )..where((row) => row.uid.equals(uid) & row.khatmaId.isIn(removed))).go();
     }
-    for (final group in groups) {
+    for (final group in snapshot.groups) {
       await _db
           .into(_db.khatmasTable)
           .insertOnConflictUpdate(group.khatma.toDrift());
@@ -56,7 +57,16 @@ class HomeCache {
           ))
           .go();
       for (final reading in group.readings) {
-        await _db.into(_db.homeReadings).insertOnConflictUpdate(reading);
+        await _db
+            .into(_db.homeReadings)
+            .insert(
+              reading,
+              onConflict: DoUpdate(
+                (_) => reading,
+                where: (existing) =>
+                    existing.pendingSync.not() | existing.uid.equals(uid),
+              ),
+            );
       }
     }
   });

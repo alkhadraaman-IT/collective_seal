@@ -83,15 +83,17 @@ class MemberRosterLocalDataSource {
     );
   });
 
-  Future<void> clear(RosterKey key) => _db.transaction(() async {
-    await _deleteEntries(key);
-    await (_db.delete(_db.memberRosterHeaders)..where(
-          (row) =>
-              row.adminId.equals(key.adminId) &
-              row.khatmaId.equals(key.khatmaId),
-        ))
-        .go();
-  });
+  Future<void> clear(RosterKey key, {bool Function()? isCurrent}) =>
+      _db.transaction(() async {
+        if (isCurrent != null && !isCurrent()) return;
+        await _deleteEntries(key);
+        await (_db.delete(_db.memberRosterHeaders)..where(
+              (row) =>
+                  row.adminId.equals(key.adminId) &
+                  row.khatmaId.equals(key.khatmaId),
+            ))
+            .go();
+      });
 
   Future<int> _deleteEntries(RosterKey key) =>
       (_db.delete(_db.memberRosterEntries)..where(

@@ -6,6 +6,7 @@ import '../../features/member_management/data/member_roster_local_data_source.da
 import '../../features/member_management/data/member_roster_remote_data_source.dart';
 import '../../features/member_management/data/member_roster_repository_impl.dart';
 import '../../features/member_management/domain/member_roster_use_cases.dart';
+import '../auth/session_coordinator.dart';
 
 void configureMemberManagementDependencies(GetIt services) {
   services.registerLazySingleton(() => MemberRosterLocalDataSource(services()));
@@ -21,6 +22,7 @@ void configureMemberManagementDependencies(GetIt services) {
     () => MemberRosterRepositoryImpl(
       services(),
       services.isRegistered<MemberRosterRemoteDataSource>() ? services() : null,
+      sessions: services<SessionCoordinator>(),
     ),
   );
   services.registerLazySingleton(() => WatchRosterSessionUseCase(services()));

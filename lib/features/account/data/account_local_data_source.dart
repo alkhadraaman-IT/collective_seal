@@ -17,6 +17,22 @@ class AccountLocalDataSource {
 
   final KhatmaDatabase db;
 
+  static const _cleanupKey = 'account.signOutCleanupUid';
+
+  Future<String?> pendingCleanup() async => (await (db.select(
+    db.appSettings,
+  )..where((row) => row.key.equals(_cleanupKey))).getSingleOrNull())?.value;
+
+  Future<void> recordCleanup(String uid) => db
+      .into(db.appSettings)
+      .insertOnConflictUpdate(AppSetting(key: _cleanupKey, value: uid));
+
+  Future<void> forgetCleanup(String uid) async {
+    await (db.delete(db.appSettings)
+          ..where((row) => row.key.equals(_cleanupKey) & row.value.equals(uid)))
+        .go();
+  }
+
   Stream<String?> watchName(String uid) =>
       (db.select(db.accountProfiles)..where((row) => row.uid.equals(uid)))
           .watchSingleOrNull()

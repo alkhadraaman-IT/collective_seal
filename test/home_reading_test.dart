@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:collective_seal/core/auth/session_coordinator.dart';
 import 'package:collective_seal/features/home/data/home_local_data_source.dart';
 import 'package:collective_seal/features/home/data/home_remote_data_source.dart';
 import 'package:collective_seal/features/home/data/home_repository_impl.dart';
@@ -35,20 +36,20 @@ class _Remote implements HomeRemoteDataSource {
   }
 
   @override
-  Future<List<HomeRemoteGroup>> fetch(String uid, DateTime now) async {
+  Future<HomeRemoteSnapshot> fetch(SessionToken session, DateTime now) async {
     _requireOnline();
-    return [
+    return HomeRemoteSnapshot([
       (
         khatma: group,
         member: member,
         cycle: 2,
         readings: synced.values.toList(),
       ),
-    ];
+    ]);
   }
 
   @override
-  Future<void> syncReading(HomeReading reading) async {
+  Future<void> syncReading(SessionToken session, HomeReading reading) async {
     _requireOnline();
     synced.putIfAbsent(reading.cycle, () => reading);
   }
@@ -114,9 +115,15 @@ void main() {
           );
 
       final remote = _Remote(group, member);
+      final sessions = SessionCoordinator(
+        () => remote.uid,
+        remote.accountChanges,
+      );
+      addTearDown(sessions.close);
       final repository = HomeRepositoryImpl(
         HomeLocalDataSource(db),
         remote,
+        sessions,
         clock: () => start.add(const Duration(days: 8)),
       );
       final provider = ProviderContainer(

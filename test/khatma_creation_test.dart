@@ -1,3 +1,4 @@
+import 'package:collective_seal/core/auth/session_coordinator.dart';
 import 'package:collective_seal/features/khatma/data/khatma_database.dart';
 import 'package:collective_seal/features/khatma/data/khatma_local_data_source.dart';
 import 'package:collective_seal/features/khatma/data/khatma_model.dart';
@@ -27,7 +28,12 @@ class _Remote implements KhatmaRemoteDataSource {
   }
 
   @override
-  Future<void> create(KhatmaModel khatma, KhatmaMember creator) async {
+  Future<void> create(
+    KhatmaModel khatma,
+    KhatmaMember creator, {
+    required void Function() validateSession,
+  }) async {
+    validateSession();
     if (!online) {
       throw FirebaseException(plugin: 'cloud_firestore', code: 'unavailable');
     }
@@ -41,6 +47,7 @@ void main() {
   late _Remote remote;
   late KhatmaRepositoryImpl repository;
   late CreateKhatmaUseCase create;
+  late SessionCoordinator sessions;
 
   KhatmaDraft draft({
     String name = '  ختمة الأصدقاء  ',
@@ -63,12 +70,14 @@ void main() {
       ),
     );
     remote = _Remote();
-    repository = KhatmaRepositoryImpl(local, remote);
+    sessions = SessionCoordinator(() => remote.uid, remote.accountChanges);
+    repository = KhatmaRepositoryImpl(local, remote, sessions);
     create = CreateKhatmaUseCase(repository);
   });
 
   tearDown(() async {
     await repository.close();
+    await sessions.close();
     await db.close();
   });
 
@@ -90,7 +99,7 @@ void main() {
     expect(remote.documents, isEmpty);
 
     await repository.close();
-    repository = KhatmaRepositoryImpl(local, remote);
+    repository = KhatmaRepositoryImpl(local, remote, sessions);
     final updates = local.watch(saved.id, 'creator');
     expect((await updates.first)!.sync, KhatmaSync.pending);
     remote.online = true;

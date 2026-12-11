@@ -21,6 +21,7 @@ import '../../features/khatma/domain/khatma_repository.dart';
 import '../../features/khatma/domain/khatma_use_cases.dart';
 import '../../features/wird/data/drift_wird_repository.dart';
 import '../../features/wird/domain/wird_use_cases.dart';
+import '../auth/session_coordinator.dart';
 import '../auth/sign_in_for_khatma.dart';
 import '../theme/data/drift_theme_preference.dart';
 import '../theme/domain/theme_preference.dart';
@@ -34,6 +35,12 @@ final services = GetIt.instance;
 Future<void> configureDependencies() async {
   configurePrayerDependencies(services);
   await _initializeFirebase();
+  final auth = Firebase.apps.isEmpty ? null : FirebaseAuth.instance;
+  final sessions = SessionCoordinator(
+    () => auth?.currentUser?.uid,
+    auth?.authStateChanges().map((user) => user?.uid) ?? const Stream.empty(),
+  );
+  services.registerSingleton(sessions, dispose: (value) => value.close());
   services.registerLazySingleton(
     () => KhatmaDatabase(
       driftDatabase(
@@ -57,7 +64,7 @@ Future<void> configureDependencies() async {
   services.registerLazySingleton(() => KhatmaLocalDataSource(services()));
   if (Firebase.apps.isNotEmpty) {
     services.registerLazySingleton(
-      () => SignInForKhatma(FirebaseAuth.instance),
+      () => SignInForKhatma(FirebaseAuth.instance, sessions),
     );
     services.registerLazySingleton<KhatmaRemoteDataSource>(
       () => FirestoreKhatmaDataSource(
@@ -72,7 +79,8 @@ Future<void> configureDependencies() async {
     services.isRegistered<KhatmaRemoteDataSource>()
         ? services<KhatmaRemoteDataSource>()
         : null,
-  )..start();
+    sessions,
+  );
   services.registerSingleton<KhatmaRepository>(
     repository,
     dispose: (_) => repository.close(),
@@ -82,7 +90,11 @@ Future<void> configureDependencies() async {
   services.registerLazySingleton(() => HomeLocalDataSource(services()));
   if (services.isRegistered<KhatmaRemoteDataSource>()) {
     services.registerLazySingleton<HomeRemoteDataSource>(
-      () => FirestoreHomeDataSource(FirebaseFirestore.instance, services()),
+      () => FirestoreHomeDataSource(
+        FirebaseFirestore.instance,
+        services(),
+        sessions,
+      ),
     );
   }
   services.registerLazySingleton<HomeRepositoryImpl>(
@@ -91,6 +103,7 @@ Future<void> configureDependencies() async {
       services.isRegistered<HomeRemoteDataSource>()
           ? services<HomeRemoteDataSource>()
           : null,
+      sessions,
     ),
   );
   services.registerLazySingleton<HomeRepository>(
@@ -101,8 +114,8 @@ Future<void> configureDependencies() async {
   services.registerLazySingleton<WirdRepository>(
     () => DriftWirdRepository(
       services(),
-      () =>
-          Firebase.apps.isEmpty ? null : FirebaseAuth.instance.currentUser?.uid,
+      () => auth?.currentUser?.uid,
+      sessions: sessions,
     ),
   );
   services.registerLazySingleton(() => WatchWirdJournalUseCase(services()));
@@ -117,16 +130,20 @@ Future<void> configureDependencies() async {
       ),
     );
   }
-  services.registerLazySingleton<AccountRepository>(
-    () => AccountRepositoryImpl(
-      services(),
-      services.isRegistered<AccountRemoteDataSource>() ? services() : null,
-      (uid) async {
-        await repository.syncPending();
-        await services<HomeRepositoryImpl>().syncPending(uid);
-      },
-    ),
+  final account = AccountRepositoryImpl(
+    services(),
+    services.isRegistered<AccountRemoteDataSource>() ? services() : null,
+    (session) async {
+      await Future.wait([
+        repository.syncPending(session),
+        services<HomeRepositoryImpl>().syncPending(session),
+      ]);
+    },
+    sessions,
   );
+  await account.recoverPendingSignOut();
+  services.registerSingleton<AccountRepository>(account);
+  repository.start();
   services.registerLazySingleton(() => WatchAccountUseCase(services()));
   services.registerLazySingleton(() => SignOutAccountUseCase(services()));
   services.registerLazySingleton(() => RetryAccountSyncUseCase(services()));

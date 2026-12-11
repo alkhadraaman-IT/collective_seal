@@ -9,6 +9,7 @@ import '../../features/stats/data/stats_remote_data_source.dart';
 import '../../features/stats/data/stats_repository_impl.dart';
 import '../../features/stats/data/stats_timezone.dart';
 import '../../features/stats/domain/stats_use_cases.dart';
+import '../auth/session_coordinator.dart';
 
 void configureStatsDependencies(GetIt services) {
   services.registerLazySingleton(() => StatsLocalDataSource(services()));
@@ -27,6 +28,7 @@ void configureStatsDependencies(GetIt services) {
       services(),
       services.isRegistered<StatsRemoteDataSource>() ? services() : null,
       statsDeviceTimezone,
+      sessions: services<SessionCoordinator>(),
     ),
   );
   services.registerLazySingleton(() => WatchStatsUseCase(services()));

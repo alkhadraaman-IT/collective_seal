@@ -6,7 +6,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../core/errors/failure.dart';
 import '../../home/presentation/widgets/home_navigation.dart';
-import '../domain/account_profile.dart';
 import 'account_notifier.dart';
 import 'account_profile_card.dart';
 import 'account_menu.dart';
@@ -65,14 +64,15 @@ class _AccountPageState extends ConsumerState<AccountPage> {
     try {
       final status = await account.signOut();
       if (!mounted) return;
-      if (status == AccountSignOut.confirmationRequired) {
+      final confirmation = status.confirmation;
+      if (confirmation != null) {
         final discard = await confirmAccountSignOut(context);
         if (!mounted) return;
         if (discard != true) {
           unawaited(account.retrySync());
           return;
         }
-        await account.signOut(discardPending: true);
+        await account.signOut(confirmation: confirmation);
       }
       if (mounted) Navigator.popUntil(context, ModalRoute.withName('/'));
     } on Failure catch (failure) {

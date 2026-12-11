@@ -15,8 +15,12 @@ class HomeLocalDataSource {
     String uid,
     String id,
     int expectedCycle,
-    DateTime now,
-  ) => db.transaction(() async {
+    DateTime now, {
+    bool Function()? isCurrent,
+  }) => db.transaction(() async {
+    if (isCurrent != null && !isCurrent()) {
+      throw const Failure('تغيّر الحساب. حاول مجددًا.');
+    }
     final member =
         await (db.select(db.khatmaMembers)
               ..where((row) => row.uid.equals(uid) & row.khatmaId.equals(id)))
@@ -77,18 +81,24 @@ class HomeLocalDataSource {
     return rows.map((row) => row.readTable(reading)).toList();
   }
 
-  Future<void> finish(HomeReading reading, {String? error}) =>
-      (db.update(db.homeReadings)..where(
-            (row) =>
-                row.khatmaId.equals(reading.khatmaId) &
-                row.cycle.equals(reading.cycle) &
-                row.uid.equals(reading.uid) &
-                row.pendingSync,
-          ))
-          .write(
-            HomeReadingsCompanion(
-              pendingSync: const Value(false),
-              syncError: Value(error),
-            ),
-          );
+  Future<void> finish(
+    HomeReading reading, {
+    required bool Function() isCurrent,
+    String? error,
+  }) => db.transaction(() async {
+    if (!isCurrent()) return;
+    await (db.update(db.homeReadings)..where(
+          (row) =>
+              row.khatmaId.equals(reading.khatmaId) &
+              row.cycle.equals(reading.cycle) &
+              row.uid.equals(reading.uid) &
+              row.pendingSync,
+        ))
+        .write(
+          HomeReadingsCompanion(
+            pendingSync: const Value(false),
+            syncError: Value(error),
+          ),
+        );
+  });
 }

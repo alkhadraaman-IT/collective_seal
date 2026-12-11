@@ -24,9 +24,10 @@ class StatsAccountWatch {
   final StatsRemoteDataSource _remote;
   final Future<tz.Location?> Function() _timezone;
 
-  Stream<Either<Failure, StatsState>> watch(String uid) => Stream.multi((
-    output,
-  ) {
+  Stream<Either<Failure, StatsState>> watch(
+    String uid,
+    bool Function() sessionIsCurrent,
+  ) => Stream.multi((output) {
     var stopped = false;
     var refreshing = false;
     var refreshed = false;
@@ -35,7 +36,7 @@ class StatsAccountWatch {
     StatsSnapshot? snapshot;
     final location = _timezone();
 
-    bool isCurrent() => !stopped && _remote.uid == uid;
+    bool isCurrent() => !stopped && sessionIsCurrent();
 
     Future<void> emit() async {
       final zone = await location;
