@@ -78,8 +78,8 @@ class HomeCache {
             _db.homeReadings,
             reading,
             onConflict: DoUpdate(
-              (_) => reading,
-              where: (existing) =>
+              (_) => reading.toCompanion(false),
+              where: ($HomeReadingsTable existing) =>
                   existing.pendingSync.not() | existing.uid.equals(uid),
             ),
           );

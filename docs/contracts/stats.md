@@ -30,10 +30,4 @@ python scripts/backfill_stats_history.py --project PROJECT_ID --assignments ledg
 
 يقبل ملف التكليفات `assignments`، وهي قائمة من `uid` و`khatmaId` و`cycle` و`deadline` بتنسيق ISO 8601 مع منطقة زمنية، و`substituteFor` عند النيابة. تحتوي قائمة `completeAccounts` فقط على الحسابات التي يغطي سجلها جميع التكليفات، بما فيها الفائتة. يمكن تشغيل الترحيل دون ملف التكليفات وتبقى التغطية غير مكتملة للحسابات التي لم يُنشر لها سجل كامل.
 
-تُضاف قاعدة القراءة الآتية إلى قواعد Firestore المنشورة ضمن نطاق `/databases/{database}/documents`.
-
-```text
-match /users/{uid}/statsHistory/{entry} {
-  allow read: if request.auth != null && request.auth.uid == uid;
-}
-```
+تحصر [قواعد Firestore](firestore.md) قراءة `users/{uid}/statsHistory/{entry}` بصاحب الحساب. يكتب برنامج الترحيل باستخدام بيانات اعتماد إدارية.

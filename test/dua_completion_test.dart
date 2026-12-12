@@ -1,15 +1,102 @@
 import 'dart:io';
 
+import 'package:collective_seal/core/theme/app_theme.dart';
 import 'package:collective_seal/features/dua/data/dua_acknowledgements.dart';
 import 'package:collective_seal/features/dua/domain/dua_prompt.dart';
+import 'package:collective_seal/features/dua/presentation/dua_presenter.dart';
 import 'package:collective_seal/features/home/data/home_local_snapshot.dart';
+import 'package:collective_seal/features/home/domain/home_state.dart';
+import 'package:collective_seal/features/home/presentation/home_notifier.dart';
 import 'package:collective_seal/features/khatma/data/khatma_database.dart';
 import 'package:collective_seal/features/khatma/data/khatma_model.dart';
 import 'package:collective_seal/features/khatma/domain/khatma.dart';
 import 'package:drift/native.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+class _CompletedHome extends Home {
+  @override
+  Stream<HomeState> build() {
+    final now = DateTime.utc(2026, 12, 4, 12);
+    final khatma = KhatmaModel(
+      id: 'group',
+      name: 'ختمة',
+      type: KhatmaType.weekly,
+      gender: KhatmaGender.female,
+      adminId: 'reader',
+      startDate: now,
+      joinCode: 'code',
+      sync: KhatmaSync.synced,
+    );
+    return Stream.value(
+      HomeState(
+        khatmas: [
+          HomeKhatma(
+            khatma: khatma,
+            cycle: HomeCycle.at(khatma, now),
+            slot: 29,
+            memberUid: 'reader',
+            completedSlots: 30,
+            isDone: true,
+            pendingSync: false,
+            duaTriggers: const {DuaTrigger.personal, DuaTrigger.group},
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Acknowledgements implements DuaAcknowledgementStore {
+  final saved = <DuaPrompt>[];
+
+  @override
+  Future<Set<DuaTrigger>> acknowledged(DuaCycle key) async => {
+    for (final prompt in saved)
+      if (prompt.key == key) ...prompt.triggers,
+  };
+
+  @override
+  Future<void> acknowledge(DuaPrompt prompt) async => saved.add(prompt);
+}
+
 void main() {
+  testWidgets('a combined prompt opens once and closing acknowledges both', (
+    tester,
+  ) async {
+    final store = _Acknowledgements();
+    final container = ProviderContainer(
+      overrides: [
+        homeProvider.overrideWith(_CompletedHome.new),
+        duaAcknowledgementStoreProvider.overrideWithValue(store),
+      ],
+    );
+    addTearDown(container.dispose);
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: MaterialApp(
+          theme: AppTheme.light(),
+          home: const DuaPresenter(child: Scaffold()),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('دعاء ختم القرآن'), findsOneWidget);
+    expect(find.byType(SingleChildScrollView), findsOneWidget);
+    expect(store.saved, isEmpty);
+    await tester.tap(find.text('إغلاق'));
+    await tester.pumpAndSettle();
+    expect(store.saved.single.triggers, {
+      DuaTrigger.personal,
+      DuaTrigger.group,
+    });
+    container.invalidate(homeProvider);
+    await tester.pumpAndSettle();
+    expect(find.text('دعاء ختم القرآن'), findsNothing);
+  });
+
   test(
     'only confirmed distinct Juz qualify, including a volunteer Juz 30',
     () async {
@@ -72,7 +159,9 @@ void main() {
           .into(db.homeReadings)
           .insertOnConflictUpdate(reading(30, error: 'rejected'));
       expect(await triggers(), isEmpty);
-      await db.into(db.homeReadings).insertOnConflictUpdate(reading(30));
+      await db
+          .into(db.homeReadings)
+          .insertOnConflictUpdate(reading(30).toCompanion(false));
       expect(await triggers(), {DuaTrigger.personal, DuaTrigger.group});
     },
   );

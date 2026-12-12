@@ -1,0 +1,406 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function self(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    function userPath(uid) {
+      return /databases/$(database)/documents/users/$(uid);
+    }
+
+    function groupPath(id) {
+      return /databases/$(database)/documents/khatmas/$(id);
+    }
+
+    function memberPath(id, uid) {
+      return /databases/$(database)/documents/khatmas/$(id)/members/$(uid);
+    }
+
+    function slotPath(id, slot) {
+      return /databases/$(database)/documents/khatmas/$(id)/slots/$(string(slot));
+    }
+
+    function indexPath(id, uid) {
+      return /databases/$(database)/documents/users/$(uid)/memberships/$(id);
+    }
+
+    function assignmentPath(id, key) {
+      return /databases/$(database)/documents/khatmas/$(id)/assignments/$(key);
+    }
+
+    function readingPath(id, key) {
+      return /databases/$(database)/documents/khatmas/$(id)/readings/$(key);
+    }
+
+    function helpPath(id, key) {
+      return /databases/$(database)/documents/khatmas/$(id)/helpRequests/$(key);
+    }
+
+    function member(id) {
+      return signedIn() && exists(memberPath(id, request.auth.uid));
+    }
+
+    function admin(id) {
+      return member(id) && get(groupPath(id)).data.adminId == request.auth.uid;
+    }
+
+    function activeSlot(data, slot) {
+      return validSlot(slot) && data.get('standby', false) == false && data.slot == slot;
+    }
+
+    function ownsSlot(id, uid, slot) {
+      return activeSlot(get(memberPath(id, uid)).data, slot)
+        && get(slotPath(id, slot)).data.uid == uid;
+    }
+
+    function activeMember(id, uid) {
+      let roster = get(memberPath(id, uid)).data;
+      return activeSlot(roster, roster.slot) && get(slotPath(id, roster.slot)).data.uid == uid;
+    }
+
+    function validUid(uid) {
+      return uid is string && uid.size() > 0 && uid.size() <= 128 && uid.matches('[^/]+');
+    }
+
+    function gender(value) {
+      return value in ['male', 'female'];
+    }
+
+    function profileFields(data) {
+      return data.get('name', '') is string && data.get('name', '').size() <= 200
+        && (data.get('gender', null) == null || gender(data.gender))
+        && (data.get('fcmToken', null) == null
+          || (data.fcmToken is string && data.fcmToken.size() <= 4096));
+    }
+
+    match /users/{uid} {
+      allow get, delete: if self(uid);
+      allow create: if self(uid) && request.resource.data.keys().hasOnly(['name', 'gender', 'fcmToken'])
+        && profileFields(request.resource.data);
+      allow update: if self(uid)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'gender', 'fcmToken'])
+        && profileFields(request.resource.data);
+
+      match /memberships/{id} {
+        allow read: if self(uid);
+        allow create: if self(uid) && !exists(groupPath(id))
+          && getAfter(groupPath(id)).data.adminId == uid
+          && request.resource.data == {'role': 'admin', 'slot': 0};
+      }
+
+      match /statsHistory/{entry} {
+        allow read: if self(uid);
+      }
+    }
+
+    function groupMetadata(data) {
+      return data.name is string && data.name.size() > 0 && data.name.size() <= 200
+        && data.joinCode is string && data.joinCode.size() > 0 && data.joinCode.size() <= 128
+        && (data.get('pinnedNote', null) == null
+          || (data.pinnedNote is string && data.pinnedNote.size() <= 5000));
+    }
+
+    function validSchedule(data) {
+      let schedule = data.schedule;
+      return schedule.keys().hasOnly(['version', 'city', 'latitude', 'longitude',
+          'timezoneId', 'calculationMethod', 'anchorDate', 'firstStartUtc', 'firstEndUtc'])
+        && schedule.version == 1
+        && schedule.city is string && schedule.city.size() > 0 && schedule.city.size() <= 200
+        && schedule.latitude is number && schedule.latitude >= -90 && schedule.latitude <= 90
+        && schedule.longitude is number && schedule.longitude >= -180 && schedule.longitude <= 180
+        && schedule.timezoneId is string && schedule.timezoneId.size() > 0 && schedule.timezoneId.size() <= 128
+        && schedule.calculationMethod in ['muslimWorldLeague', 'jordan', 'egyptian',
+          'ummAlQura', 'karachi', 'northAmerica']
+        && schedule.anchorDate is timestamp
+        && schedule.firstStartUtc == data.startDate
+        && schedule.firstEndUtc is timestamp && schedule.firstEndUtc > data.startDate;
+    }
+
+    function createsGroup(id, data) {
+      let uid = request.auth.uid;
+      let profile = get(userPath(uid)).data;
+      return data.keys().hasOnly(['name', 'type', 'gender', 'adminId', 'startDate',
+          'schedule', 'joinCode', 'pinnedNote', 'maxMembers'])
+        && data.adminId == uid && data.maxMembers == 30
+        && data.type in ['daily', 'weekly', 'monthly']
+        && gender(data.gender) && profile.gender == data.gender
+        && profile.name is string && profile.name.size() > 0
+        && data.startDate is timestamp && groupMetadata(data) && validSchedule(data)
+        && getAfter(slotPath(id, 0)).data == {'uid': uid}
+        && getAfter(memberPath(id, uid)).data ==
+          {'slot': 0, 'displayName': profile.name, 'role': 'admin', 'standby': false}
+        && getAfter(indexPath(id, uid)).data == {'role': 'admin', 'slot': 0};
+    }
+
+    function successor(id, oldUid, nextUid) {
+      return validUid(nextUid) && oldUid != nextUid
+        && get(memberPath(id, oldUid)).data.role == 'admin'
+        && activeMember(id, nextUid)
+        && get(memberPath(id, nextUid)).data.role == 'member'
+        && getAfter(memberPath(id, nextUid)).data.role == 'admin'
+        && getAfter(memberPath(id, oldUid)).data.role == 'member';
+    }
+
+    function changesOnly(fields) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(fields);
+    }
+
+    function bootstrap(id, uid) {
+      return self(uid) && !exists(groupPath(id)) && getAfter(groupPath(id)).data.adminId == uid;
+    }
+
+    function successionRole(id, uid) {
+      let before = get(groupPath(id)).data.adminId;
+      let after = getAfter(groupPath(id)).data.adminId;
+      return before != after && changesOnly(['role'])
+        && ((uid == before && resource.data.role == 'admin' && request.resource.data.role == 'member')
+          || (uid == after && resource.data.role == 'member' && request.resource.data.role == 'admin'));
+    }
+
+    function validSlot(slot) {
+      return slot is int && slot >= 0 && slot < 30;
+    }
+
+    function validSlotKey(key) {
+      return key.matches('([0-9]|[12][0-9])');
+    }
+
+    function unownedAfter(path) {
+      return !existsAfter(path) || getAfter(path).data.get('uid', null) in [null, ''];
+    }
+
+    function slotClaim(id, key) {
+      let uid = request.auth.uid;
+      let slot = int(key);
+      return request.resource.data == {'uid': uid}
+        && ((slot == 0 && bootstrap(id, uid))
+          || (activeSlot(get(memberPath(id, uid)).data, slot)
+            && get(userPath(uid)).data.gender == get(groupPath(id)).data.gender));
+    }
+
+    function validCycle(cycle) {
+      return cycle is int && cycle >= 1;
+    }
+
+    function assignmentKey(cycle, slot) {
+      return 'c' + string(cycle) + '_s' + string(slot);
+    }
+
+    function legacyKey(cycle, uid) {
+      return string(cycle) + '_' + uid;
+    }
+
+    function expectedJuz(cycle, slot) {
+      return ((slot + (cycle - 1) % 30) % 30) + 1;
+    }
+
+    function slotFor(cycle, juz) {
+      return (juz - 1 - (cycle - 1) % 30 + 30) % 30;
+    }
+
+    function readerUnset(id, key) {
+      let path = assignmentPath(id, key);
+      return !exists(path) || get(path).data.get('readerUid', null) == null;
+    }
+
+    function legacyGroup(id) {
+      return get(groupPath(id)).data.get('schedule', null) == null;
+    }
+
+    function unread(id, key, cycle, uid) {
+      return !exists(readingPath(id, key))
+        && (!legacyGroup(id) || !exists(readingPath(id, legacyKey(cycle, uid))));
+    }
+
+    function vacancy(id, key, data) {
+      return data.keys().hasAll(['cycle', 'slot', 'juz', 'uid', 'readerUid', 'status'])
+        && data.keys().hasOnly(['cycle', 'slot', 'juz', 'uid', 'readerUid', 'status'])
+        && validCycle(data.cycle) && validSlot(data.slot) && data.slot > 0
+        && key == assignmentKey(data.cycle, data.slot)
+        && data.juz == expectedJuz(data.cycle, data.slot)
+        && data.uid == null && data.status == 'شاغر'
+        && unownedAfter(slotPath(id, data.slot));
+    }
+
+    function validReading(data) {
+      return data.juz is int && data.juz >= 1 && data.juz <= 30
+        && data.doneAt is timestamp && data.doneAt <= request.time + duration.value(5, 'm')
+        && data.get('note', '') == '';
+    }
+
+    function ownerShape(data, uid) {
+      return data.uid == uid
+        && data.keys().hasOnly(['cycle', 'slot', 'juz', 'uid', 'doneAt', 'note']);
+    }
+
+    function legacyShape(data) {
+      return data.keys().hasOnly(['juz', 'doneAt', 'note']);
+    }
+
+    function closedOwnerHelp(id, key, uid) {
+      let path = helpPath(id, key);
+      return !exists(path) || get(path).data.requesterId != uid
+        || !(get(path).data.status in ['open', 'claimed'])
+        || getAfter(path).data.status == 'canceled';
+    }
+
+    function ownerReading(id, key, data) {
+      let uid = request.auth.uid;
+      return ownerShape(data, uid) && ownsSlot(id, uid, data.slot)
+        && (!legacyGroup(id) || !existsAfter(readingPath(id, legacyKey(data.cycle, uid))))
+        && readerUnset(id, key) && closedOwnerHelp(id, key, uid);
+    }
+
+    function legacyReading(id, key, data) {
+      let uid = request.auth.uid;
+      let slot = get(memberPath(id, uid)).data.slot;
+      let cycleText = key.split('_')[0];
+      let cycle = int(cycleText);
+      let assignment = assignmentKey(cycle, slot);
+      return legacyShape(data) && validCycle(cycle) && key == legacyKey(cycle, uid)
+        && legacyGroup(id) && data.juz == expectedJuz(cycle, slot)
+        && ownsSlot(id, uid, slot) && !existsAfter(readingPath(id, assignment))
+        && readerUnset(id, assignment) && closedOwnerHelp(id, assignment, uid);
+    }
+
+    function volunteerReading(id, key, data) {
+      let assignment = get(assignmentPath(id, key)).data;
+      return data.keys().hasOnly(['cycle', 'slot', 'juz', 'uid', 'readerUid', 'doneAt', 'note'])
+        && data.uid == null && data.readerUid == request.auth.uid
+        && assignment.readerUid == request.auth.uid && assignment.uid == null
+        && assignment.status == 'شاغر' && assignment.juz == data.juz
+        && assignment.cycle == data.cycle && assignment.slot == data.slot;
+    }
+
+    function substituteShape(data, uid, helper) {
+      return data.keys().hasOnly(['cycle', 'slot', 'juz', 'uid', 'readerUid',
+          'substituteFor', 'doneAt', 'note'])
+        && data.uid == uid && data.substituteFor == uid && data.readerUid == helper
+        && data.doneAt == request.time;
+    }
+
+    function substituteReading(id, key, assignment, data) {
+      let path = helpPath(id, assignment);
+      let help = get(path).data;
+      return key == (legacyGroup(id) ? legacyKey(data.cycle, help.requesterId) : assignment)
+        && help.status == 'claimed' && help.claimerId == request.auth.uid
+        && help.requesterId != request.auth.uid && help.cycle == data.cycle && help.juz == data.juz
+        && substituteShape(data, help.requesterId, request.auth.uid)
+        && getAfter(path).data.status == 'fulfilled';
+    }
+
+    function structuredReading(id, key, data) {
+      let assignment = assignmentKey(data.cycle, data.slot);
+      return validCycle(data.cycle) && validSlot(data.slot)
+        && data.juz == expectedJuz(data.cycle, data.slot)
+        && (data.keys().hasAny(['substituteFor'])
+          ? substituteReading(id, key, assignment, data)
+          : key == assignment
+            && (data.uid == null ? volunteerReading(id, key, data) : ownerReading(id, key, data)));
+    }
+
+    function validHelpKey(key, data) {
+      return validCycle(data.cycle) && data.juz is int && data.juz >= 1 && data.juz <= 30
+        && key == assignmentKey(data.cycle, slotFor(data.cycle, data.juz));
+    }
+
+    function availableHelp(id, key, data) {
+      return validHelpKey(key, data)
+        && ownsSlot(id, data.requesterId, slotFor(data.cycle, data.juz))
+        && unread(id, key, data.cycle, data.requesterId) && readerUnset(id, key);
+    }
+
+    function createsHelp(id, key, data) {
+      return self(data.requesterId)
+        && data.keys().hasOnly(['cycle', 'juz', 'requesterId', 'status', 'claimerId', 'createdAt'])
+        && data.status == 'open' && data.claimerId == null && data.createdAt == request.time
+        && validHelpKey(key, data)
+        && ownsSlot(id, data.requesterId, slotFor(data.cycle, data.juz))
+        && readerUnset(id, key) && !existsAfter(readingPath(id, key))
+        && (!legacyGroup(id) || !existsAfter(readingPath(id, legacyKey(data.cycle, data.requesterId))));
+    }
+
+    function fulfilled(id, key, before) {
+      let readingKey = legacyGroup(id) ? legacyKey(before.cycle, before.requesterId) : key;
+      let reading = getAfter(readingPath(id, readingKey)).data;
+      return before.status == 'claimed' && before.claimerId == request.auth.uid
+        && before.requesterId != request.auth.uid && changesOnly(['status'])
+        && substituteShape(reading, before.requesterId, request.auth.uid)
+        && reading.cycle == before.cycle && reading.juz == before.juz;
+    }
+
+    function matchingOwnerReading(id, key, before) {
+      let path = readingPath(id, key);
+      let legacy = readingPath(id, legacyKey(before.cycle, before.requesterId));
+      return existsAfter(path)
+        ? ownerShape(getAfter(path).data, before.requesterId) && getAfter(path).data.juz == before.juz
+        : legacyGroup(id) && legacyShape(getAfter(legacy).data) && getAfter(legacy).data.juz == before.juz;
+    }
+
+    function cancelsHelp(id, key, before) {
+      return self(before.requesterId) && before.status in ['open', 'claimed']
+        && changesOnly(['status']) && validHelpKey(key, before)
+        && unread(id, key, before.cycle, before.requesterId)
+        && matchingOwnerReading(id, key, before);
+    }
+
+    match /khatmas/{id} {
+      // The creator reads the missing ID before committing the bootstrap transaction.
+      allow get: if signedIn() && (resource == null || member(id));
+      allow create: if signedIn() && createsGroup(id, request.resource.data);
+      allow update: if admin(id)
+        && (changesOnly(['name', 'joinCode', 'pinnedNote']) && groupMetadata(request.resource.data)
+          || changesOnly(['adminId']) && successor(id, resource.data.adminId, request.resource.data.adminId));
+
+      match /slots/{key} {
+        allow read: if member(id);
+        allow create: if signedIn() && validSlotKey(key) && slotClaim(id, key);
+        allow update: if signedIn() && validSlotKey(key)
+          && resource.data.get('uid', null) in [null, ''] && slotClaim(id, key);
+      }
+
+      match /members/{uid} {
+        allow read: if member(id);
+        allow create: if bootstrap(id, uid);
+        allow update: if admin(id) && successionRole(id, uid);
+      }
+
+      match /assignments/{key} {
+        allow read: if member(id);
+        allow create: if member(id) && vacancy(id, key, request.resource.data)
+          && request.resource.data.readerUid == null;
+        allow update: if member(id) && vacancy(id, key, resource.data)
+          && changesOnly(['readerUid']) && resource.data.readerUid == null
+          && self(request.resource.data.readerUid) && !exists(readingPath(id, key));
+      }
+
+      match /readings/{key} {
+        allow read: if member(id);
+        allow create: if member(id) && validReading(request.resource.data)
+          && (request.resource.data.keys().hasAny(['cycle', 'slot', 'uid', 'readerUid', 'substituteFor'])
+            ? structuredReading(id, key, request.resource.data)
+            : key.matches('[1-9][0-9]*_.+') && legacyReading(id, key, request.resource.data));
+      }
+
+      match /helpRequests/{key} {
+        allow read: if signedIn() && activeMember(id, request.auth.uid);
+        allow create: if signedIn() && createsHelp(id, key, request.resource.data);
+        allow update: if signedIn()
+          && (request.resource.data.status == 'canceled'
+            ? cancelsHelp(id, key, resource.data)
+            : activeMember(id, request.auth.uid) && availableHelp(id, key, resource.data)
+              && (request.resource.data.status == 'claimed'
+                ? resource.data.status == 'open' && resource.data.claimerId == null
+                  && request.auth.uid != resource.data.requesterId && self(request.resource.data.claimerId)
+                  && changesOnly(['status', 'claimerId'])
+                : request.resource.data.status == 'fulfilled' && fulfilled(id, key, resource.data)));
+      }
+    }
+  }
+}
