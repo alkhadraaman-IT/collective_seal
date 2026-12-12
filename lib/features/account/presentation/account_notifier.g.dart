@@ -174,7 +174,7 @@ final class AccountProvider
   Account create() => Account();
 }
 
-String _$accountHash() => r'9e199f2e389e35df9ea650bcd6cac09e510c3000';
+String _$accountHash() => r'88c882a8f195fd1107856f5dc2c93597072b16c0';
 
 abstract class _$Account extends $StreamNotifier<AccountProfile> {
   Stream<AccountProfile> build();

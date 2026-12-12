@@ -36,6 +36,14 @@ abstract interface class HomeRemoteDataSource {
   Future<void> syncReading(SessionToken session, HomeReading reading);
 }
 
+abstract interface class HomeCycleReadingsSource {
+  Future<List<HomeReading>> fetchCycleReadings(
+    SessionToken session,
+    String khatmaId,
+    int cycle,
+  );
+}
+
 abstract interface class VolunteerRemoteDataSource {
   Future<VacantAssignment> claimVacancy(
     SessionToken session,

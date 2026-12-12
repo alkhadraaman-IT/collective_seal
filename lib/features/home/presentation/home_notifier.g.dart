@@ -126,7 +126,7 @@ final class HomeProvider extends $StreamNotifierProvider<Home, HomeState> {
   Home create() => Home();
 }
 
-String _$homeHash() => r'da41aff3b16f8c7e5b5fe0e321c6234ac10ddd0f';
+String _$homeHash() => r'61e9a84e5b7203c4284c88f7bab597ba6b364eca';
 
 abstract class _$Home extends $StreamNotifier<HomeState> {
   Stream<HomeState> build();

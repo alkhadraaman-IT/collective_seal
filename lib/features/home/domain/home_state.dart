@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 
+import '../../dua/domain/dua_prompt.dart';
 import '../../khatma/domain/khatma.dart';
 
 import '../../khatma/domain/khatma_cycle.dart';
@@ -39,6 +40,7 @@ class HomeKhatma extends Equatable {
     this.syncError,
     this.vacanciesKnown = false,
     this.volunteerAssignments = const [],
+    this.duaTriggers = const {},
   });
 
   final Khatma khatma;
@@ -51,6 +53,7 @@ class HomeKhatma extends Equatable {
   final String? syncError;
   final bool vacanciesKnown;
   final List<VolunteerAssignment> volunteerAssignments;
+  final Set<DuaTrigger> duaTriggers;
 
   int get vacantSeats =>
       volunteerAssignments.where((row) => row.isVacant).length;
@@ -75,6 +78,7 @@ class HomeKhatma extends Equatable {
     syncError,
     vacanciesKnown,
     volunteerAssignments,
+    duaTriggers,
   ];
 }
 

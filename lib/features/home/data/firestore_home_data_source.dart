@@ -9,12 +9,17 @@ import '../../khatma/data/khatma_database.dart';
 import '../../khatma/data/khatma_model.dart';
 import '../../khatma/data/khatma_remote_data_source.dart';
 import '../../khatma/domain/khatma.dart';
+import '../../wird/data/firestore_help_requests.dart';
+import '../../wird/domain/help_requests.dart';
 import '../domain/home_state.dart';
 import 'home_reading_model.dart';
 import 'home_remote_data_source.dart';
 
 class FirestoreHomeDataSource
-    implements HomeRemoteDataSource, VolunteerRemoteDataSource {
+    implements
+        HomeRemoteDataSource,
+        HomeCycleReadingsSource,
+        VolunteerRemoteDataSource {
   const FirestoreHomeDataSource(this._firestore, this._account, this._sessions);
   final FirebaseFirestore _firestore;
   final KhatmaRemoteDataSource _account;
@@ -375,12 +380,26 @@ class FirestoreHomeDataSource
                 assignmentId: doc.id,
                 cycle: cycle,
                 uid: assignments.containsKey(doc.id)
-                    ? (doc.data()['readerUid'] ?? doc.data()['uid']) as String?
+                    ? (doc.data()['uid'] ?? doc.data()['readerUid']) as String?
                     : doc.id.substring('${cycle}_'.length),
                 slot: assignments[doc.id] ?? (juz - cycle) % Khatma.maxMembers,
                 data: doc.data(),
               ),
     ];
+  }
+
+  @override
+  Future<List<HomeReading>> fetchCycleReadings(
+    SessionToken session,
+    String khatmaId,
+    int cycle,
+  ) async {
+    _sessions.validate(session, 'Home cycle readings request');
+    final ref = _firestore.collection('khatmas').doc(khatmaId);
+    final group = await ref.get(_server).timeout(_timeout);
+    _sessions.validate(session, 'Home cycle group result');
+    final khatma = KhatmaModel.fromFirestore(khatmaId, group.data()!);
+    return _readings(ref, cycle, khatma.schedule == null).timeout(_timeout);
   }
 
   @override
@@ -419,6 +438,16 @@ class FirestoreHomeDataSource
             plugin: 'cloud_firestore',
             code: 'permission-denied',
           );
+        }
+        if (!volunteer && member.data()?['standby'] != true) {
+          final help = FirestoreHelpRequests.requestRef(group, assignmentId);
+          final request = (await transaction.get(help)).data();
+          _sessions.validate(session, 'Home reading and help request write');
+          if (request?['requesterId'] == session.uid &&
+              (request?['status'] == HelpStatus.open.name ||
+                  request?['status'] == HelpStatus.claimed.name)) {
+            transaction.update(help, {'status': HelpStatus.canceled.name});
+          }
         }
         transaction.set(
           ref,

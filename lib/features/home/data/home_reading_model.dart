@@ -24,6 +24,7 @@ abstract final class HomeReadingModel {
     doneAt: (data['doneAt'] as Timestamp).toDate(),
     note: data['note'] as String?,
     substituteFor: data['substituteFor'] as String?,
+    readerUid: data['readerUid'] as String?,
     pendingSync: false,
   );
 

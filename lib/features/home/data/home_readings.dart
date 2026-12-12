@@ -12,6 +12,7 @@ class HomeReadings extends Table {
   DateTimeColumn get doneAt => dateTime()();
   TextColumn get note => text().nullable()();
   TextColumn get substituteFor => text().nullable()();
+  TextColumn get readerUid => text().nullable()();
   BoolColumn get pendingSync => boolean()();
   TextColumn get syncError => text().nullable()();
 

@@ -5,8 +5,10 @@ import '../../../core/errors/failure.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../home/domain/home_state.dart';
 import '../../home/presentation/widgets/home_ui.dart';
+import '../domain/help_requests.dart';
 import '../domain/wird_use_cases.dart';
 import 'wird_action.dart';
+import 'wird_help_feed.dart';
 import 'wird_visuals.dart';
 
 class WirdContent extends StatefulWidget {
@@ -20,6 +22,11 @@ class WirdContent extends StatefulWidget {
     required this.onHelp,
     this.onClaim,
     this.onVolunteerRead,
+    this.helpFeed,
+    this.helpFeedError = false,
+    this.onRetryHelpFeed,
+    this.onClaimHelp,
+    this.onFulfillHelp,
   });
 
   final HomeKhatma assignment;
@@ -30,6 +37,11 @@ class WirdContent extends StatefulWidget {
   final Future<Failure?> Function() onHelp;
   final Future<Failure?> Function(int)? onClaim;
   final Future<Failure?> Function(int)? onVolunteerRead;
+  final HelpFeed? helpFeed;
+  final bool helpFeedError;
+  final VoidCallback? onRetryHelpFeed;
+  final Future<Failure?> Function(HelpRequest)? onClaimHelp;
+  final Future<Failure?> Function(HelpRequest)? onFulfillHelp;
 
   @override
   State<WirdContent> createState() => _WirdContentState();
@@ -64,7 +76,9 @@ class _WirdContentState extends State<WirdContent> {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final card = widget.assignment;
-    final enabled = card.canRead && !_busy;
+    final helpFeed = widget.offline ? null : widget.helpFeed;
+    final ownStatus = helpFeed?.ownStatus;
+    final enabled = card.canRead && !_busy && ownStatus != HelpStatus.fulfilled;
     final assignments = card.volunteerAssignments
         .where((row) => row.canClaim || row.readerUid == card.memberUid)
         .toList();
@@ -86,6 +100,16 @@ class _WirdContentState extends State<WirdContent> {
               spacing: 16.h,
               children: [
                 WirdAssignment(card: card),
+                if (ownStatus == HelpStatus.open)
+                  const WirdPanel(
+                    padding: 16,
+                    child: Text('طلبك مفتوح - بانتظار مساعدة'),
+                  )
+                else if (ownStatus == HelpStatus.claimed)
+                  const WirdPanel(
+                    padding: 16,
+                    child: Text('تولّى عضو قراءة وردك'),
+                  ),
                 WirdPanel(
                   padding: 16,
                   child: Column(
@@ -130,20 +154,43 @@ class _WirdContentState extends State<WirdContent> {
                     if (card.syncError case final error?) Text(error),
                     WirdAction(
                       icon: 'done',
-                      label: card.isDone ? 'تم تسجيل القراءة' : 'تم القراءة',
+                      label: card.isDone || ownStatus == HelpStatus.fulfilled
+                          ? 'تم تسجيل القراءة'
+                          : 'تم القراءة',
                       onPressed: enabled ? () => _run(widget.onRead) : null,
                     ),
                     WirdAction(
                       icon: 'help',
                       label: widget.journal.helpPending
                           ? 'طلب المساعدة في انتظار المزامنة'
-                          : 'اقرأ عني (للمساعدة)',
-                      onPressed: enabled && !widget.journal.helpPending
+                          : 'اقرأ عني',
+                      onPressed:
+                          enabled &&
+                              !widget.journal.helpPending &&
+                              ownStatus == null
                           ? () => _run(widget.onHelp)
                           : null,
                     ),
                   ],
                 ),
+                if (helpFeed != null)
+                  WirdHelpFeed(
+                    entries: helpFeed.entries,
+                    onClaim: _busy || widget.onClaimHelp == null
+                        ? null
+                        : (request) => _run(() => widget.onClaimHelp!(request)),
+                    onFulfill: _busy || widget.onFulfillHelp == null
+                        ? null
+                        : (request) =>
+                              _run(() => widget.onFulfillHelp!(request)),
+                  )
+                else if (!widget.offline && widget.helpFeedError)
+                  TextButton(
+                    onPressed: widget.onRetryHelpFeed,
+                    child: const Text(
+                      'تعذّر تحديث طلبات المساعدة. إعادة المحاولة',
+                    ),
+                  ),
                 if (assignments.isNotEmpty)
                   WirdPanel(
                     padding: 16,

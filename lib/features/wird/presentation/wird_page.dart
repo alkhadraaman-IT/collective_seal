@@ -85,6 +85,9 @@ class WirdPage extends ConsumerWidget {
             );
             final journal = ref.watch(wirdProvider(key));
             final actions = ref.read(wirdProvider(key).notifier);
+            final help = data.isOffline
+                ? null
+                : ref.watch(wirdHelpFeedProvider(key));
             return journal.when(
               loading: () => const WirdSkeleton(),
               error: (error, _) => _error(
@@ -99,7 +102,13 @@ class WirdPage extends ConsumerWidget {
                 offline: data.isOffline,
                 onNote: actions.saveNote,
                 onRead: actions.markRead,
-                onHelp: actions.queueHelp,
+                helpFeed: help?.asData?.value,
+                helpFeedError: help?.hasError ?? false,
+                onRetryHelpFeed: () =>
+                    ref.invalidate(wirdHelpFeedProvider(key)),
+                onHelp: actions.requestHelp,
+                onClaimHelp: actions.claimHelp,
+                onFulfillHelp: actions.fulfillHelp,
                 onClaim: actions.claimVacancy,
                 onVolunteerRead: actions.markVolunteerRead,
               ),

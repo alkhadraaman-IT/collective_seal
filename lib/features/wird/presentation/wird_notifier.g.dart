@@ -49,7 +49,7 @@ final class WirdProvider extends $StreamNotifierProvider<Wird, WirdJournal> {
   }
 }
 
-String _$wirdHash() => r'a87e1f47ce0c475250e479572fa774c50cc12b2f';
+String _$wirdHash() => r'23993e0b9aad4ece5f6198a7b42b6f3f9fd3b4ec';
 
 final class WirdFamily extends $Family
     with

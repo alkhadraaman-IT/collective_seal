@@ -25,6 +25,7 @@ void main() {
     ),
     'integrated v7': (version: 7, featureTables: _featureTables),
     'Maghrib schedule v8': (version: 8, featureTables: _featureTables),
+    'Volunteer assignments v9': (version: 9, featureTables: _featureTables),
   };
 
   for (final MapEntry(key: name, value: variant) in variants.entries) {
@@ -51,7 +52,10 @@ void main() {
             );
           }
         }
-        await original.customStatement('DROP TABLE vacant_assignments');
+        await original.customStatement('DROP TABLE dua_acknowledgements');
+        if (variant.version < 9) {
+          await original.customStatement('DROP TABLE vacant_assignments');
+        }
         await original.customStatement(
           "INSERT INTO khatmas_table "
           "(id, name, type, gender, admin_id, start_date, join_code, max_members, sync) "
@@ -65,7 +69,7 @@ void main() {
               khatma_id TEXT NOT NULL REFERENCES khatmas_table (id),
               ${hasAssignmentId ? 'assignment_id TEXT NOT NULL,' : ''}
               cycle INTEGER NOT NULL,
-              uid TEXT NOT NULL,
+              uid TEXT ${variant.version < 9 ? 'NOT NULL' : ''},
               slot INTEGER NOT NULL,
               juz INTEGER NOT NULL,
               done_at INTEGER NOT NULL,
@@ -127,12 +131,13 @@ void main() {
           ..._laterSharedTables,
           ..._featureTables,
           'vacant_assignments',
+          'dua_acknowledgements',
         }),
       );
       final version = await upgraded
           .customSelect('PRAGMA user_version')
           .getSingle();
-      expect(version.read<int>('user_version'), 9);
+      expect(version.read<int>('user_version'), 10);
       final group = await upgraded.select(upgraded.khatmasTable).getSingle();
       expect(group.scheduleCity, isNull);
       expect(group.startDate.millisecondsSinceEpoch, 123000);

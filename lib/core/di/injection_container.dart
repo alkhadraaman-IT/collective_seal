@@ -20,6 +20,9 @@ import '../../features/khatma/data/khatma_repository_impl.dart';
 import '../../features/khatma/domain/khatma_repository.dart';
 import '../../features/khatma/domain/khatma_use_cases.dart';
 import '../../features/wird/data/drift_wird_repository.dart';
+import '../../features/wird/data/firestore_help_requests.dart';
+import '../../features/wird/data/help_requests_repository.dart';
+import '../../features/wird/domain/help_requests.dart';
 import '../../features/wird/domain/wird_use_cases.dart';
 import '../auth/session_coordinator.dart';
 import '../auth/sign_in_for_khatma.dart';
@@ -104,6 +107,7 @@ Future<void> configureDependencies() async {
           ? services<HomeRemoteDataSource>()
           : null,
       sessions,
+      flushHelp: services<FirestoreDriftHelpRequestsRepository>().flush,
     ),
   );
   services.registerLazySingleton<HomeRepository>(
@@ -121,7 +125,19 @@ Future<void> configureDependencies() async {
   );
   services.registerLazySingleton(() => WatchWirdJournalUseCase(services()));
   services.registerLazySingleton(() => SaveWirdNoteUseCase(services()));
-  services.registerLazySingleton(() => QueueWirdHelpUseCase(services()));
+  services.registerLazySingleton(
+    () => FirestoreDriftHelpRequestsRepository(
+      services(),
+      services(),
+      sessions,
+      auth == null
+          ? null
+          : FirestoreHelpRequests(FirebaseFirestore.instance, sessions),
+    ),
+  );
+  services.registerLazySingleton(
+    () => WirdHelpUseCases(services<FirestoreDriftHelpRequestsRepository>()),
+  );
   services.registerLazySingleton(() => AccountLocalDataSource(services()));
   if (Firebase.apps.isNotEmpty) {
     services.registerLazySingleton<AccountRemoteDataSource>(

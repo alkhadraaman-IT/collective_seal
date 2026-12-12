@@ -19,8 +19,11 @@ class HomeRepositoryImpl implements HomeRepository {
     this._remote,
     this._sessions, {
     DateTime Function()? clock,
+    Future<void> Function(SessionToken)? flushHelp,
   }) : _clock = clock ?? DateTime.now,
-       _sync = _remote == null ? null : HomeSync(_local, _remote, _sessions);
+       _sync = _remote == null
+           ? null
+           : HomeSync(_local, _remote, _sessions, flushHelp: flushHelp);
 
   final HomeLocalDataSource _local;
   final HomeRemoteDataSource? _remote;

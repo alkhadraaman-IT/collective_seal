@@ -35,8 +35,12 @@ class Home extends _$Home {
         );
   }
 
-  Future<Failure?> markRead(HomeKhatma khatma) async {
-    final result = await ref.read(markReadingUseCaseProvider)(khatma);
+  Future<Failure?> markRead(HomeKhatma khatma, {int? volunteerSlot}) async {
+    // The Home stream publishes dua eligibility when sync confirms the reading.
+    final result = await ref.read(markReadingUseCaseProvider)(
+      khatma,
+      volunteerSlot: volunteerSlot,
+    );
     return result.fold((failure) => failure, (_) => null);
   }
 }

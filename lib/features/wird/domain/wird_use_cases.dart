@@ -31,13 +31,3 @@ class SaveWirdNoteUseCase {
     return repository.saveNote(key, note);
   }
 }
-
-class QueueWirdHelpUseCase {
-  const QueueWirdHelpUseCase(this.repository);
-  final WirdRepository repository;
-
-  Future<Either<Failure, Unit>> call(WirdKey key, int juz) {
-    AppLogger.log('🚀 Executing: QueueWirdHelpUseCase');
-    return repository.queueHelp(key, juz);
-  }
-}

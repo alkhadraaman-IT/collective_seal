@@ -2230,6 +2230,17 @@ class $HomeReadingsTable extends HomeReadings
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _readerUidMeta = const VerificationMeta(
+    'readerUid',
+  );
+  @override
+  late final GeneratedColumn<String> readerUid = GeneratedColumn<String>(
+    'reader_uid',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _pendingSyncMeta = const VerificationMeta(
     'pendingSync',
   );
@@ -2266,6 +2277,7 @@ class $HomeReadingsTable extends HomeReadings
     doneAt,
     note,
     substituteFor,
+    readerUid,
     pendingSync,
     syncError,
   ];
@@ -2353,6 +2365,12 @@ class $HomeReadingsTable extends HomeReadings
         ),
       );
     }
+    if (data.containsKey('reader_uid')) {
+      context.handle(
+        _readerUidMeta,
+        readerUid.isAcceptableOrUnknown(data['reader_uid']!, _readerUidMeta),
+      );
+    }
     if (data.containsKey('pending_sync')) {
       context.handle(
         _pendingSyncMeta,
@@ -2415,6 +2433,10 @@ class $HomeReadingsTable extends HomeReadings
         DriftSqlType.string,
         data['${effectivePrefix}substitute_for'],
       ),
+      readerUid: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}reader_uid'],
+      ),
       pendingSync: attachedDatabase.typeMapping.read(
         DriftSqlType.bool,
         data['${effectivePrefix}pending_sync'],
@@ -2442,6 +2464,7 @@ class HomeReading extends DataClass implements Insertable<HomeReading> {
   final DateTime doneAt;
   final String? note;
   final String? substituteFor;
+  final String? readerUid;
   final bool pendingSync;
   final String? syncError;
   const HomeReading({
@@ -2454,6 +2477,7 @@ class HomeReading extends DataClass implements Insertable<HomeReading> {
     required this.doneAt,
     this.note,
     this.substituteFor,
+    this.readerUid,
     required this.pendingSync,
     this.syncError,
   });
@@ -2475,6 +2499,9 @@ class HomeReading extends DataClass implements Insertable<HomeReading> {
     if (!nullToAbsent || substituteFor != null) {
       map['substitute_for'] = Variable<String>(substituteFor);
     }
+    if (!nullToAbsent || readerUid != null) {
+      map['reader_uid'] = Variable<String>(readerUid);
+    }
     map['pending_sync'] = Variable<bool>(pendingSync);
     if (!nullToAbsent || syncError != null) {
       map['sync_error'] = Variable<String>(syncError);
@@ -2495,6 +2522,9 @@ class HomeReading extends DataClass implements Insertable<HomeReading> {
       substituteFor: substituteFor == null && nullToAbsent
           ? const Value.absent()
           : Value(substituteFor),
+      readerUid: readerUid == null && nullToAbsent
+          ? const Value.absent()
+          : Value(readerUid),
       pendingSync: Value(pendingSync),
       syncError: syncError == null && nullToAbsent
           ? const Value.absent()
@@ -2517,6 +2547,7 @@ class HomeReading extends DataClass implements Insertable<HomeReading> {
       doneAt: serializer.fromJson<DateTime>(json['doneAt']),
       note: serializer.fromJson<String?>(json['note']),
       substituteFor: serializer.fromJson<String?>(json['substituteFor']),
+      readerUid: serializer.fromJson<String?>(json['readerUid']),
       pendingSync: serializer.fromJson<bool>(json['pendingSync']),
       syncError: serializer.fromJson<String?>(json['syncError']),
     );
@@ -2534,6 +2565,7 @@ class HomeReading extends DataClass implements Insertable<HomeReading> {
       'doneAt': serializer.toJson<DateTime>(doneAt),
       'note': serializer.toJson<String?>(note),
       'substituteFor': serializer.toJson<String?>(substituteFor),
+      'readerUid': serializer.toJson<String?>(readerUid),
       'pendingSync': serializer.toJson<bool>(pendingSync),
       'syncError': serializer.toJson<String?>(syncError),
     };
@@ -2549,6 +2581,7 @@ class HomeReading extends DataClass implements Insertable<HomeReading> {
     DateTime? doneAt,
     Value<String?> note = const Value.absent(),
     Value<String?> substituteFor = const Value.absent(),
+    Value<String?> readerUid = const Value.absent(),
     bool? pendingSync,
     Value<String?> syncError = const Value.absent(),
   }) => HomeReading(
@@ -2563,6 +2596,7 @@ class HomeReading extends DataClass implements Insertable<HomeReading> {
     substituteFor: substituteFor.present
         ? substituteFor.value
         : this.substituteFor,
+    readerUid: readerUid.present ? readerUid.value : this.readerUid,
     pendingSync: pendingSync ?? this.pendingSync,
     syncError: syncError.present ? syncError.value : this.syncError,
   );
@@ -2581,6 +2615,7 @@ class HomeReading extends DataClass implements Insertable<HomeReading> {
       substituteFor: data.substituteFor.present
           ? data.substituteFor.value
           : this.substituteFor,
+      readerUid: data.readerUid.present ? data.readerUid.value : this.readerUid,
       pendingSync: data.pendingSync.present
           ? data.pendingSync.value
           : this.pendingSync,
@@ -2600,6 +2635,7 @@ class HomeReading extends DataClass implements Insertable<HomeReading> {
           ..write('doneAt: $doneAt, ')
           ..write('note: $note, ')
           ..write('substituteFor: $substituteFor, ')
+          ..write('readerUid: $readerUid, ')
           ..write('pendingSync: $pendingSync, ')
           ..write('syncError: $syncError')
           ..write(')'))
@@ -2617,6 +2653,7 @@ class HomeReading extends DataClass implements Insertable<HomeReading> {
     doneAt,
     note,
     substituteFor,
+    readerUid,
     pendingSync,
     syncError,
   );
@@ -2633,6 +2670,7 @@ class HomeReading extends DataClass implements Insertable<HomeReading> {
           other.doneAt == this.doneAt &&
           other.note == this.note &&
           other.substituteFor == this.substituteFor &&
+          other.readerUid == this.readerUid &&
           other.pendingSync == this.pendingSync &&
           other.syncError == this.syncError);
 }
@@ -2647,6 +2685,7 @@ class HomeReadingsCompanion extends UpdateCompanion<HomeReading> {
   final Value<DateTime> doneAt;
   final Value<String?> note;
   final Value<String?> substituteFor;
+  final Value<String?> readerUid;
   final Value<bool> pendingSync;
   final Value<String?> syncError;
   final Value<int> rowid;
@@ -2660,6 +2699,7 @@ class HomeReadingsCompanion extends UpdateCompanion<HomeReading> {
     this.doneAt = const Value.absent(),
     this.note = const Value.absent(),
     this.substituteFor = const Value.absent(),
+    this.readerUid = const Value.absent(),
     this.pendingSync = const Value.absent(),
     this.syncError = const Value.absent(),
     this.rowid = const Value.absent(),
@@ -2674,6 +2714,7 @@ class HomeReadingsCompanion extends UpdateCompanion<HomeReading> {
     required DateTime doneAt,
     this.note = const Value.absent(),
     this.substituteFor = const Value.absent(),
+    this.readerUid = const Value.absent(),
     required bool pendingSync,
     this.syncError = const Value.absent(),
     this.rowid = const Value.absent(),
@@ -2694,6 +2735,7 @@ class HomeReadingsCompanion extends UpdateCompanion<HomeReading> {
     Expression<DateTime>? doneAt,
     Expression<String>? note,
     Expression<String>? substituteFor,
+    Expression<String>? readerUid,
     Expression<bool>? pendingSync,
     Expression<String>? syncError,
     Expression<int>? rowid,
@@ -2708,6 +2750,7 @@ class HomeReadingsCompanion extends UpdateCompanion<HomeReading> {
       if (doneAt != null) 'done_at': doneAt,
       if (note != null) 'note': note,
       if (substituteFor != null) 'substitute_for': substituteFor,
+      if (readerUid != null) 'reader_uid': readerUid,
       if (pendingSync != null) 'pending_sync': pendingSync,
       if (syncError != null) 'sync_error': syncError,
       if (rowid != null) 'rowid': rowid,
@@ -2724,6 +2767,7 @@ class HomeReadingsCompanion extends UpdateCompanion<HomeReading> {
     Value<DateTime>? doneAt,
     Value<String?>? note,
     Value<String?>? substituteFor,
+    Value<String?>? readerUid,
     Value<bool>? pendingSync,
     Value<String?>? syncError,
     Value<int>? rowid,
@@ -2738,6 +2782,7 @@ class HomeReadingsCompanion extends UpdateCompanion<HomeReading> {
       doneAt: doneAt ?? this.doneAt,
       note: note ?? this.note,
       substituteFor: substituteFor ?? this.substituteFor,
+      readerUid: readerUid ?? this.readerUid,
       pendingSync: pendingSync ?? this.pendingSync,
       syncError: syncError ?? this.syncError,
       rowid: rowid ?? this.rowid,
@@ -2774,6 +2819,9 @@ class HomeReadingsCompanion extends UpdateCompanion<HomeReading> {
     if (substituteFor.present) {
       map['substitute_for'] = Variable<String>(substituteFor.value);
     }
+    if (readerUid.present) {
+      map['reader_uid'] = Variable<String>(readerUid.value);
+    }
     if (pendingSync.present) {
       map['pending_sync'] = Variable<bool>(pendingSync.value);
     }
@@ -2798,6 +2846,7 @@ class HomeReadingsCompanion extends UpdateCompanion<HomeReading> {
           ..write('doneAt: $doneAt, ')
           ..write('note: $note, ')
           ..write('substituteFor: $substituteFor, ')
+          ..write('readerUid: $readerUid, ')
           ..write('pendingSync: $pendingSync, ')
           ..write('syncError: $syncError, ')
           ..write('rowid: $rowid')
@@ -6080,6 +6129,329 @@ class AppSettingsCompanion extends UpdateCompanion<AppSetting> {
   }
 }
 
+class $DuaAcknowledgementsTable extends DuaAcknowledgements
+    with TableInfo<$DuaAcknowledgementsTable, DuaAcknowledgement> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $DuaAcknowledgementsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _uidMeta = const VerificationMeta('uid');
+  @override
+  late final GeneratedColumn<String> uid = GeneratedColumn<String>(
+    'uid',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _khatmaIdMeta = const VerificationMeta(
+    'khatmaId',
+  );
+  @override
+  late final GeneratedColumn<String> khatmaId = GeneratedColumn<String>(
+    'khatma_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _cycleMeta = const VerificationMeta('cycle');
+  @override
+  late final GeneratedColumn<int> cycle = GeneratedColumn<int>(
+    'cycle',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<DuaTrigger, String> triggerType =
+      GeneratedColumn<String>(
+        'trigger_type',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      ).withConverter<DuaTrigger>(
+        $DuaAcknowledgementsTable.$convertertriggerType,
+      );
+  @override
+  List<GeneratedColumn> get $columns => [uid, khatmaId, cycle, triggerType];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'dua_acknowledgements';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<DuaAcknowledgement> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('uid')) {
+      context.handle(
+        _uidMeta,
+        uid.isAcceptableOrUnknown(data['uid']!, _uidMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_uidMeta);
+    }
+    if (data.containsKey('khatma_id')) {
+      context.handle(
+        _khatmaIdMeta,
+        khatmaId.isAcceptableOrUnknown(data['khatma_id']!, _khatmaIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_khatmaIdMeta);
+    }
+    if (data.containsKey('cycle')) {
+      context.handle(
+        _cycleMeta,
+        cycle.isAcceptableOrUnknown(data['cycle']!, _cycleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_cycleMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {uid, khatmaId, cycle, triggerType};
+  @override
+  DuaAcknowledgement map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return DuaAcknowledgement(
+      uid: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}uid'],
+      )!,
+      khatmaId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}khatma_id'],
+      )!,
+      cycle: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}cycle'],
+      )!,
+      triggerType: $DuaAcknowledgementsTable.$convertertriggerType.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}trigger_type'],
+        )!,
+      ),
+    );
+  }
+
+  @override
+  $DuaAcknowledgementsTable createAlias(String alias) {
+    return $DuaAcknowledgementsTable(attachedDatabase, alias);
+  }
+
+  static JsonTypeConverter2<DuaTrigger, String, String> $convertertriggerType =
+      const EnumNameConverter<DuaTrigger>(DuaTrigger.values);
+}
+
+class DuaAcknowledgement extends DataClass
+    implements Insertable<DuaAcknowledgement> {
+  final String uid;
+  final String khatmaId;
+  final int cycle;
+  final DuaTrigger triggerType;
+  const DuaAcknowledgement({
+    required this.uid,
+    required this.khatmaId,
+    required this.cycle,
+    required this.triggerType,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['uid'] = Variable<String>(uid);
+    map['khatma_id'] = Variable<String>(khatmaId);
+    map['cycle'] = Variable<int>(cycle);
+    {
+      map['trigger_type'] = Variable<String>(
+        $DuaAcknowledgementsTable.$convertertriggerType.toSql(triggerType),
+      );
+    }
+    return map;
+  }
+
+  DuaAcknowledgementsCompanion toCompanion(bool nullToAbsent) {
+    return DuaAcknowledgementsCompanion(
+      uid: Value(uid),
+      khatmaId: Value(khatmaId),
+      cycle: Value(cycle),
+      triggerType: Value(triggerType),
+    );
+  }
+
+  factory DuaAcknowledgement.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return DuaAcknowledgement(
+      uid: serializer.fromJson<String>(json['uid']),
+      khatmaId: serializer.fromJson<String>(json['khatmaId']),
+      cycle: serializer.fromJson<int>(json['cycle']),
+      triggerType: $DuaAcknowledgementsTable.$convertertriggerType.fromJson(
+        serializer.fromJson<String>(json['triggerType']),
+      ),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'uid': serializer.toJson<String>(uid),
+      'khatmaId': serializer.toJson<String>(khatmaId),
+      'cycle': serializer.toJson<int>(cycle),
+      'triggerType': serializer.toJson<String>(
+        $DuaAcknowledgementsTable.$convertertriggerType.toJson(triggerType),
+      ),
+    };
+  }
+
+  DuaAcknowledgement copyWith({
+    String? uid,
+    String? khatmaId,
+    int? cycle,
+    DuaTrigger? triggerType,
+  }) => DuaAcknowledgement(
+    uid: uid ?? this.uid,
+    khatmaId: khatmaId ?? this.khatmaId,
+    cycle: cycle ?? this.cycle,
+    triggerType: triggerType ?? this.triggerType,
+  );
+  DuaAcknowledgement copyWithCompanion(DuaAcknowledgementsCompanion data) {
+    return DuaAcknowledgement(
+      uid: data.uid.present ? data.uid.value : this.uid,
+      khatmaId: data.khatmaId.present ? data.khatmaId.value : this.khatmaId,
+      cycle: data.cycle.present ? data.cycle.value : this.cycle,
+      triggerType: data.triggerType.present
+          ? data.triggerType.value
+          : this.triggerType,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DuaAcknowledgement(')
+          ..write('uid: $uid, ')
+          ..write('khatmaId: $khatmaId, ')
+          ..write('cycle: $cycle, ')
+          ..write('triggerType: $triggerType')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(uid, khatmaId, cycle, triggerType);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is DuaAcknowledgement &&
+          other.uid == this.uid &&
+          other.khatmaId == this.khatmaId &&
+          other.cycle == this.cycle &&
+          other.triggerType == this.triggerType);
+}
+
+class DuaAcknowledgementsCompanion extends UpdateCompanion<DuaAcknowledgement> {
+  final Value<String> uid;
+  final Value<String> khatmaId;
+  final Value<int> cycle;
+  final Value<DuaTrigger> triggerType;
+  final Value<int> rowid;
+  const DuaAcknowledgementsCompanion({
+    this.uid = const Value.absent(),
+    this.khatmaId = const Value.absent(),
+    this.cycle = const Value.absent(),
+    this.triggerType = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  DuaAcknowledgementsCompanion.insert({
+    required String uid,
+    required String khatmaId,
+    required int cycle,
+    required DuaTrigger triggerType,
+    this.rowid = const Value.absent(),
+  }) : uid = Value(uid),
+       khatmaId = Value(khatmaId),
+       cycle = Value(cycle),
+       triggerType = Value(triggerType);
+  static Insertable<DuaAcknowledgement> custom({
+    Expression<String>? uid,
+    Expression<String>? khatmaId,
+    Expression<int>? cycle,
+    Expression<String>? triggerType,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (uid != null) 'uid': uid,
+      if (khatmaId != null) 'khatma_id': khatmaId,
+      if (cycle != null) 'cycle': cycle,
+      if (triggerType != null) 'trigger_type': triggerType,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  DuaAcknowledgementsCompanion copyWith({
+    Value<String>? uid,
+    Value<String>? khatmaId,
+    Value<int>? cycle,
+    Value<DuaTrigger>? triggerType,
+    Value<int>? rowid,
+  }) {
+    return DuaAcknowledgementsCompanion(
+      uid: uid ?? this.uid,
+      khatmaId: khatmaId ?? this.khatmaId,
+      cycle: cycle ?? this.cycle,
+      triggerType: triggerType ?? this.triggerType,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (uid.present) {
+      map['uid'] = Variable<String>(uid.value);
+    }
+    if (khatmaId.present) {
+      map['khatma_id'] = Variable<String>(khatmaId.value);
+    }
+    if (cycle.present) {
+      map['cycle'] = Variable<int>(cycle.value);
+    }
+    if (triggerType.present) {
+      map['trigger_type'] = Variable<String>(
+        $DuaAcknowledgementsTable.$convertertriggerType.toSql(
+          triggerType.value,
+        ),
+      );
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DuaAcknowledgementsCompanion(')
+          ..write('uid: $uid, ')
+          ..write('khatmaId: $khatmaId, ')
+          ..write('cycle: $cycle, ')
+          ..write('triggerType: $triggerType, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$KhatmaDatabase extends GeneratedDatabase {
   _$KhatmaDatabase(QueryExecutor e) : super(e);
   $KhatmaDatabaseManager get managers => $KhatmaDatabaseManager(this);
@@ -6104,6 +6476,8 @@ abstract class _$KhatmaDatabase extends GeneratedDatabase {
   late final $MemberRosterEntriesTable memberRosterEntries =
       $MemberRosterEntriesTable(this);
   late final $AppSettingsTable appSettings = $AppSettingsTable(this);
+  late final $DuaAcknowledgementsTable duaAcknowledgements =
+      $DuaAcknowledgementsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -6123,6 +6497,7 @@ abstract class _$KhatmaDatabase extends GeneratedDatabase {
     memberRosterHeaders,
     memberRosterEntries,
     appSettings,
+    duaAcknowledgements,
   ];
 }
 
@@ -7838,6 +8213,7 @@ typedef $$HomeReadingsTableCreateCompanionBuilder =
       required DateTime doneAt,
       Value<String?> note,
       Value<String?> substituteFor,
+      Value<String?> readerUid,
       required bool pendingSync,
       Value<String?> syncError,
       Value<int> rowid,
@@ -7853,6 +8229,7 @@ typedef $$HomeReadingsTableUpdateCompanionBuilder =
       Value<DateTime> doneAt,
       Value<String?> note,
       Value<String?> substituteFor,
+      Value<String?> readerUid,
       Value<bool> pendingSync,
       Value<String?> syncError,
       Value<int> rowid,
@@ -7927,6 +8304,11 @@ class $$HomeReadingsTableFilterComposer
 
   ColumnFilters<String> get substituteFor => $composableBuilder(
     column: $table.substituteFor,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get readerUid => $composableBuilder(
+    column: $table.readerUid,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -8013,6 +8395,11 @@ class $$HomeReadingsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get readerUid => $composableBuilder(
+    column: $table.readerUid,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<bool> get pendingSync => $composableBuilder(
     column: $table.pendingSync,
     builder: (column) => ColumnOrderings(column),
@@ -8084,6 +8471,9 @@ class $$HomeReadingsTableAnnotationComposer
     builder: (column) => column,
   );
 
+  GeneratedColumn<String> get readerUid =>
+      $composableBuilder(column: $table.readerUid, builder: (column) => column);
+
   GeneratedColumn<bool> get pendingSync => $composableBuilder(
     column: $table.pendingSync,
     builder: (column) => column,
@@ -8153,6 +8543,7 @@ class $$HomeReadingsTableTableManager
                 Value<DateTime> doneAt = const Value.absent(),
                 Value<String?> note = const Value.absent(),
                 Value<String?> substituteFor = const Value.absent(),
+                Value<String?> readerUid = const Value.absent(),
                 Value<bool> pendingSync = const Value.absent(),
                 Value<String?> syncError = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
@@ -8166,6 +8557,7 @@ class $$HomeReadingsTableTableManager
                 doneAt: doneAt,
                 note: note,
                 substituteFor: substituteFor,
+                readerUid: readerUid,
                 pendingSync: pendingSync,
                 syncError: syncError,
                 rowid: rowid,
@@ -8181,6 +8573,7 @@ class $$HomeReadingsTableTableManager
                 required DateTime doneAt,
                 Value<String?> note = const Value.absent(),
                 Value<String?> substituteFor = const Value.absent(),
+                Value<String?> readerUid = const Value.absent(),
                 required bool pendingSync,
                 Value<String?> syncError = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
@@ -8194,6 +8587,7 @@ class $$HomeReadingsTableTableManager
                 doneAt: doneAt,
                 note: note,
                 substituteFor: substituteFor,
+                readerUid: readerUid,
                 pendingSync: pendingSync,
                 syncError: syncError,
                 rowid: rowid,
@@ -10329,6 +10723,218 @@ typedef $$AppSettingsTableProcessedTableManager =
       AppSetting,
       PrefetchHooks Function()
     >;
+typedef $$DuaAcknowledgementsTableCreateCompanionBuilder =
+    DuaAcknowledgementsCompanion Function({
+      required String uid,
+      required String khatmaId,
+      required int cycle,
+      required DuaTrigger triggerType,
+      Value<int> rowid,
+    });
+typedef $$DuaAcknowledgementsTableUpdateCompanionBuilder =
+    DuaAcknowledgementsCompanion Function({
+      Value<String> uid,
+      Value<String> khatmaId,
+      Value<int> cycle,
+      Value<DuaTrigger> triggerType,
+      Value<int> rowid,
+    });
+
+class $$DuaAcknowledgementsTableFilterComposer
+    extends Composer<_$KhatmaDatabase, $DuaAcknowledgementsTable> {
+  $$DuaAcknowledgementsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get uid => $composableBuilder(
+    column: $table.uid,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get khatmaId => $composableBuilder(
+    column: $table.khatmaId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get cycle => $composableBuilder(
+    column: $table.cycle,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<DuaTrigger, DuaTrigger, String>
+  get triggerType => $composableBuilder(
+    column: $table.triggerType,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+}
+
+class $$DuaAcknowledgementsTableOrderingComposer
+    extends Composer<_$KhatmaDatabase, $DuaAcknowledgementsTable> {
+  $$DuaAcknowledgementsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get uid => $composableBuilder(
+    column: $table.uid,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get khatmaId => $composableBuilder(
+    column: $table.khatmaId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get cycle => $composableBuilder(
+    column: $table.cycle,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get triggerType => $composableBuilder(
+    column: $table.triggerType,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$DuaAcknowledgementsTableAnnotationComposer
+    extends Composer<_$KhatmaDatabase, $DuaAcknowledgementsTable> {
+  $$DuaAcknowledgementsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get uid =>
+      $composableBuilder(column: $table.uid, builder: (column) => column);
+
+  GeneratedColumn<String> get khatmaId =>
+      $composableBuilder(column: $table.khatmaId, builder: (column) => column);
+
+  GeneratedColumn<int> get cycle =>
+      $composableBuilder(column: $table.cycle, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<DuaTrigger, String> get triggerType =>
+      $composableBuilder(
+        column: $table.triggerType,
+        builder: (column) => column,
+      );
+}
+
+class $$DuaAcknowledgementsTableTableManager
+    extends
+        RootTableManager<
+          _$KhatmaDatabase,
+          $DuaAcknowledgementsTable,
+          DuaAcknowledgement,
+          $$DuaAcknowledgementsTableFilterComposer,
+          $$DuaAcknowledgementsTableOrderingComposer,
+          $$DuaAcknowledgementsTableAnnotationComposer,
+          $$DuaAcknowledgementsTableCreateCompanionBuilder,
+          $$DuaAcknowledgementsTableUpdateCompanionBuilder,
+          (
+            DuaAcknowledgement,
+            BaseReferences<
+              _$KhatmaDatabase,
+              $DuaAcknowledgementsTable,
+              DuaAcknowledgement
+            >,
+          ),
+          DuaAcknowledgement,
+          PrefetchHooks Function()
+        > {
+  $$DuaAcknowledgementsTableTableManager(
+    _$KhatmaDatabase db,
+    $DuaAcknowledgementsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$DuaAcknowledgementsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$DuaAcknowledgementsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$DuaAcknowledgementsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> uid = const Value.absent(),
+                Value<String> khatmaId = const Value.absent(),
+                Value<int> cycle = const Value.absent(),
+                Value<DuaTrigger> triggerType = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => DuaAcknowledgementsCompanion(
+                uid: uid,
+                khatmaId: khatmaId,
+                cycle: cycle,
+                triggerType: triggerType,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String uid,
+                required String khatmaId,
+                required int cycle,
+                required DuaTrigger triggerType,
+                Value<int> rowid = const Value.absent(),
+              }) => DuaAcknowledgementsCompanion.insert(
+                uid: uid,
+                khatmaId: khatmaId,
+                cycle: cycle,
+                triggerType: triggerType,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$DuaAcknowledgementsTable, DuaAcknowledgement>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$KhatmaDatabase,
+                    $DuaAcknowledgementsTable,
+                    DuaAcknowledgement
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$DuaAcknowledgementsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$KhatmaDatabase,
+      $DuaAcknowledgementsTable,
+      DuaAcknowledgement,
+      $$DuaAcknowledgementsTableFilterComposer,
+      $$DuaAcknowledgementsTableOrderingComposer,
+      $$DuaAcknowledgementsTableAnnotationComposer,
+      $$DuaAcknowledgementsTableCreateCompanionBuilder,
+      $$DuaAcknowledgementsTableUpdateCompanionBuilder,
+      (
+        DuaAcknowledgement,
+        BaseReferences<
+          _$KhatmaDatabase,
+          $DuaAcknowledgementsTable,
+          DuaAcknowledgement
+        >,
+      ),
+      DuaAcknowledgement,
+      PrefetchHooks Function()
+    >;
 
 class $KhatmaDatabaseManager {
   final _$KhatmaDatabase _db;
@@ -10361,4 +10967,6 @@ class $KhatmaDatabaseManager {
       $$MemberRosterEntriesTableTableManager(_db, _db.memberRosterEntries);
   $$AppSettingsTableTableManager get appSettings =>
       $$AppSettingsTableTableManager(_db, _db.appSettings);
+  $$DuaAcknowledgementsTableTableManager get duaAcknowledgements =>
+      $$DuaAcknowledgementsTableTableManager(_db, _db.duaAcknowledgements);
 }

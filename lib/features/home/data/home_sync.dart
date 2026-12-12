@@ -11,13 +11,14 @@ import 'home_remote_data_source.dart';
 typedef HomeConnection = ({bool offline, String? error});
 
 class HomeSync {
-  HomeSync(this._local, this._remote, this._sessions)
+  HomeSync(this._local, this._remote, this._sessions, {this.flushHelp})
     : _cache = HomeCache(_local.db);
 
   final HomeLocalDataSource _local;
   final HomeRemoteDataSource _remote;
   final SessionCoordinator _sessions;
   final HomeCache _cache;
+  final Future<void> Function(SessionToken)? flushHelp;
   final _tails = <SessionToken, Future<void>>{};
   static const HomeConnection _idle = (offline: false, error: null);
 
@@ -37,6 +38,7 @@ class HomeSync {
                 _sessions.allows(session, 'Home cache transaction'),
           );
           final synced = await _flush(session);
+          if (synced && !snapshot.offline) await _flushHelp(session);
           return (offline: snapshot.offline || !synced, error: snapshot.error);
         } on StaleSession {
           return _idle;
@@ -53,13 +55,23 @@ class HomeSync {
 
   Future<void> submit(SessionToken session) => _schedule(session, () async {
     try {
-      await _flush(session);
+      if (await _flush(session)) await _flushHelp(session);
     } on StaleSession {
       return;
     } on Exception {
       AppLogger.log('HomeSync.submit: retry scheduled');
     }
   });
+
+  Future<void> _flushHelp(SessionToken session) async {
+    try {
+      await flushHelp?.call(session);
+    } on StaleSession {
+      rethrow;
+    } on Exception {
+      AppLogger.log('HomeSync: help request retry scheduled');
+    }
+  }
 
   Future<void> claimVacancy(
     VolunteerRemoteDataSource remote,
@@ -106,8 +118,6 @@ class HomeSync {
         await _remote
             .syncReading(session, reading)
             .timeout(const Duration(seconds: 10));
-        if (!canAcknowledge()) break;
-        await _local.finish(reading, isCurrent: canAcknowledge);
       } on TimeoutException {
         return false;
       } on FirebaseException catch (error) {
@@ -123,6 +133,38 @@ class HomeSync {
         } else {
           rethrow;
         }
+        continue;
+      }
+      if (!canAcknowledge()) break;
+      final remote = _remote;
+      if (remote is HomeCycleReadingsSource) {
+        // Publish the confirmed reading and group progress together so the
+        // last reader can qualify for both dua triggers in the same snapshot.
+        try {
+          final readings = await (remote as HomeCycleReadingsSource)
+              .fetchCycleReadings(session, reading.khatmaId, reading.cycle);
+          await _local.db.transaction(() async {
+            if (!canAcknowledge()) return;
+            await _cache.mergeReadings(session.uid, readings);
+            await _local.finish(
+              reading,
+              isCurrent: canAcknowledge,
+              error:
+                  readings.any(
+                    (row) => row.assignmentId == reading.assignmentId,
+                  )
+                  ? null
+                  : 'تعذّر تأكيد القراءة من الخادم.',
+            );
+          });
+        } on TimeoutException {
+          return false;
+        } on FirebaseException catch (error) {
+          if (isHomeOffline(error)) return false;
+          rethrow;
+        }
+      } else {
+        await _local.finish(reading, isCurrent: canAcknowledge);
       }
     }
     return true;

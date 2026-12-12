@@ -2,6 +2,8 @@ import 'package:drift/drift.dart';
 
 import '../../../core/theme/data/theme_settings.dart';
 import '../../account/data/account_local_data_source.dart';
+import '../../dua/data/dua_acknowledgements.dart';
+import '../../dua/domain/dua_prompt.dart';
 import '../../home/data/home_readings.dart';
 import '../../home/data/vacant_assignments.dart';
 import '../../member_management/data/member_roster_tables.dart';
@@ -84,13 +86,14 @@ class KhatmaProfiles extends Table {
     MemberRosterHeaders,
     MemberRosterEntries,
     AppSettings,
+    DuaAcknowledgements,
   ],
 )
 class KhatmaDatabase extends _$KhatmaDatabase {
   KhatmaDatabase(super.executor);
 
   @override
-  int get schemaVersion => 9;
+  int get schemaVersion => 10;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -122,7 +125,7 @@ class KhatmaDatabase extends _$KhatmaDatabase {
           await migrator.alterTable(
             TableMigration(
               homeReadings,
-              newColumns: [homeReadings.assignmentId],
+              newColumns: [homeReadings.assignmentId, homeReadings.readerUid],
               columnTransformer: {
                 homeReadings.assignmentId: const CustomExpression<String>(
                   "cycle || '_' || uid",
@@ -134,9 +137,17 @@ class KhatmaDatabase extends _$KhatmaDatabase {
       }
       if (from < 9) {
         if (from == 8) {
-          await migrator.alterTable(TableMigration(homeReadings));
+          await migrator.alterTable(
+            TableMigration(homeReadings, newColumns: [homeReadings.readerUid]),
+          );
         }
         await migrator.createTable(vacantAssignments);
+      }
+      if (from < 10) {
+        if (from == 9) {
+          await migrator.addColumn(homeReadings, homeReadings.readerUid);
+        }
+        await migrator.createTable(duaAcknowledgements);
       }
     }),
   );

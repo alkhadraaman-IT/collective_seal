@@ -22,7 +22,7 @@ void main() {
 
   test('private note and pending help survive independent updates', () async {
     final save = SaveWirdNoteUseCase(repository);
-    final queue = QueueWirdHelpUseCase(repository);
+    final queue = repository.queueHelp;
     expect((await save(key, 'مسودة')).isRight(), isTrue);
     expect((await queue(key, 12)).isRight(), isTrue);
     expect((await queue(key, 12)).isRight(), isTrue);

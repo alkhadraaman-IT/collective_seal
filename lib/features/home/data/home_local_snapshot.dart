@@ -1,5 +1,6 @@
 import 'package:drift/drift.dart';
 
+import '../../dua/domain/dua_prompt.dart';
 import '../../khatma/data/khatma_database.dart';
 import '../../khatma/data/khatma_model.dart';
 import '../../khatma/domain/khatma.dart';
@@ -109,6 +110,27 @@ class HomeLocalSnapshot {
     List<VacantAssignment> vacancies,
   ) {
     final own = readings.where((reading) => reading.uid == member.uid);
+    final synced = readings.where(
+      (row) =>
+          row.cycle == cycle.number &&
+          !row.pendingSync &&
+          row.syncError == null &&
+          row.juz >= 1 &&
+          row.juz <= Khatma.maxMembers,
+    );
+    final duaTriggers = {
+      if (cycle.number > 0 && khatma.sync == KhatmaSync.synced) ...{
+        if (synced.any(
+          (row) =>
+              row.juz == Khatma.maxMembers &&
+              (row.readerUid ?? (row.substituteFor == null ? row.uid : null)) ==
+                  member.uid,
+        ))
+          DuaTrigger.personal,
+        if (synced.map((row) => row.juz).toSet().length == Khatma.maxMembers)
+          DuaTrigger.group,
+      },
+    };
     final completed = {
       for (final reading in readings)
         if (reading.cycle == cycle.number && reading.syncError == null)
@@ -122,6 +144,7 @@ class HomeLocalSnapshot {
       slot: member.slot,
       memberUid: member.uid,
       completedSlots: completed.length,
+      duaTriggers: Set.unmodifiable(duaTriggers),
       isDone: readings.any(
         (reading) =>
             reading.cycle == cycle.number &&

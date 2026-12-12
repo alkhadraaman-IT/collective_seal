@@ -1,3 +1,4 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart' show StreamProvider;
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/di/injection_container.dart';
@@ -6,9 +7,19 @@ import '../../../core/utils/app_logger.dart';
 import '../../home/domain/home_state.dart';
 import '../../home/domain/home_use_cases.dart';
 import '../../home/presentation/home_notifier.dart';
+import '../domain/help_requests.dart';
 import '../domain/wird_use_cases.dart';
 
 part 'wird_notifier.g.dart';
+
+final wirdHelpFeedProvider = StreamProvider.autoDispose
+    .family<HelpFeed?, WirdKey>(
+      (ref, key) => services<WirdHelpUseCases>()
+          .watch(key)
+          .map(
+            (result) => result.fold((failure) => throw failure, (feed) => feed),
+          ),
+    );
 
 @riverpod
 class Wird extends _$Wird {
@@ -34,22 +45,36 @@ class Wird extends _$Wird {
     return result.fold((failure) => failure, (_) => null);
   }
 
-  Future<Failure?> queueHelp() async {
+  Future<Failure?> requestHelp() async {
     final current = _currentAssignment();
     if (current == null || !current.canRead) return _assignmentChanged;
-    final result = await services<QueueWirdHelpUseCase>()(
+    final result = await services<WirdHelpUseCases>().request(
       key,
       current.cycle.juzFor(current.slot),
+      ref.read(homeProvider).asData!.value.isOffline,
     );
     return result.fold((failure) => failure, (_) => null);
+  }
+
+  Future<Failure?> claimHelp(HelpRequest request) async {
+    if (_currentAssignment() == null) return _assignmentChanged;
+    final result = await services<WirdHelpUseCases>().claim(key, request);
+    return result.fold((failure) => failure, (_) => null);
+  }
+
+  Future<Failure?> fulfillHelp(HelpRequest request) async {
+    if (_currentAssignment() == null) return _assignmentChanged;
+    final result = await services<WirdHelpUseCases>().fulfill(key, request);
+    return result.fold((failure) => failure, (_) {
+      if (ref.mounted) ref.invalidate(homeProvider);
+      return null;
+    });
   }
 
   Future<Failure?> markRead() async {
     final current = _currentAssignment();
     if (current == null || !current.canRead) return _assignmentChanged;
-    return ref
-        .read(markReadingUseCaseProvider)(current)
-        .then((result) => result.fold((failure) => failure, (_) => null));
+    return ref.read(homeProvider.notifier).markRead(current);
   }
 
   Future<Failure?> claimVacancy(int slot) async {
@@ -72,11 +97,9 @@ class Wird extends _$Wird {
         )) {
       return _assignmentChanged;
     }
-    final result = await ref.read(markReadingUseCaseProvider)(
-      current,
-      volunteerSlot: slot,
-    );
-    return result.fold((failure) => failure, (_) => null);
+    return ref
+        .read(homeProvider.notifier)
+        .markRead(current, volunteerSlot: slot);
   }
 
   static const _assignmentChanged = Failure('تغيّر الورد. حاول مجددًا.');
