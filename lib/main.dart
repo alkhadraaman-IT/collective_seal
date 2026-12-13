@@ -7,6 +7,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'core/auth/sign_in_for_khatma.dart';
 import 'core/di/injection_container.dart';
+import 'core/notifications/push_notifications.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/domain/theme_preference.dart';
@@ -31,6 +32,11 @@ Future<void> main() async {
       child: const _SessionScope(),
     ),
   );
+  if (services.isRegistered<PushNotifications>()) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      services<PushNotifications>().start();
+    });
+  }
 }
 
 class _SessionScope extends StatefulWidget {

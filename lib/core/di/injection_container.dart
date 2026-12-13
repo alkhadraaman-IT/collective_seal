@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:drift_flutter/drift_flutter.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:get_it/get_it.dart';
 
 import '../../features/account/data/account_local_data_source.dart';
@@ -26,6 +27,7 @@ import '../../features/wird/domain/help_requests.dart';
 import '../../features/wird/domain/wird_use_cases.dart';
 import '../auth/session_coordinator.dart';
 import '../auth/sign_in_for_khatma.dart';
+import '../notifications/push_notifications.dart';
 import '../theme/data/drift_theme_preference.dart';
 import '../theme/domain/theme_preference.dart';
 import '../utils/app_logger.dart';
@@ -44,6 +46,16 @@ Future<void> configureDependencies() async {
     auth?.authStateChanges().map((user) => user?.uid) ?? const Stream.empty(),
   );
   services.registerSingleton(sessions, dispose: (value) => value.close());
+  final push = auth != null && PushNotifications.supported
+      ? PushNotifications(
+          FirebaseMessaging.instance,
+          FirebaseFirestore.instance,
+          sessions,
+        )
+      : null;
+  if (push != null) {
+    services.registerSingleton(push, dispose: (value) => value.dispose());
+  }
   services.registerLazySingleton(
     () => KhatmaDatabase(
       driftDatabase(
@@ -144,6 +156,7 @@ Future<void> configureDependencies() async {
       () => FirebaseAccountDataSource(
         FirebaseAuth.instance,
         FirebaseFirestore.instance,
+        unregisterPush: push?.unregister,
       ),
     );
   }

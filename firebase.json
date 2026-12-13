@@ -7,5 +7,15 @@
       "host": "127.0.0.1",
       "port": 8080
     }
+  },
+  "functions": {
+    "source": "functions",
+    "runtime": "nodejs22",
+    "ignore": [
+      "node_modules",
+      ".git",
+      "*.log",
+      "test"
+    ]
   }
 }
