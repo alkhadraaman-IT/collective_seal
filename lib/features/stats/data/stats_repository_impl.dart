@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:dartz/dartz.dart';
 import 'package:timezone/timezone.dart' as tz;
 
+import '../../../core/auth/session_coordinator.dart';
 import '../../../core/errors/failure.dart';
 import '../domain/stats_state.dart';
 import '../domain/stats_use_cases.dart';
@@ -16,9 +17,11 @@ class StatsRepositoryImpl implements StatsRepository {
     this._local,
     this._history,
     this._remote,
-    this._timezone,
-  );
+    this._timezone, {
+    this.sessions,
+  });
 
+  final SessionCoordinator? sessions;
   final StatsLocalDataSource _local;
   final StatsHistoryCache _history;
   final StatsRemoteDataSource? _remote;
@@ -33,8 +36,15 @@ class StatsRepositoryImpl implements StatsRepository {
     return Stream.multi((output) {
       StreamSubscription<Either<Failure, StatsState>>? active;
       var generation = 0;
-      final accounts = remote.accounts.distinct().listen(
-        (uid) {
+      final changes =
+          sessions?.sessions.map((session) => (session?.uid, session)) ??
+          remote.accounts.distinct().map((uid) => (uid, null));
+      final accounts = changes.listen(
+        (event) {
+          final (uid, session) = event;
+          bool isCurrent() => session == null
+              ? remote.uid == uid
+              : sessions!.allows(session, 'Stats account result');
           final version = ++generation;
           unawaited(active?.cancel());
           if (uid == null) {
@@ -42,9 +52,9 @@ class StatsRepositoryImpl implements StatsRepository {
           } else {
             if (version > 1) output.add(right(const StatsState(months: [])));
             active = StatsAccountWatch(_local, _history, remote, _timezone)
-                .watch(uid)
+                .watch(uid, isCurrent)
                 .listen((state) {
-                  if (version == generation && remote.uid == uid) {
+                  if (version == generation && isCurrent()) {
                     output.add(state);
                   }
                 });

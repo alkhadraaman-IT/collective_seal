@@ -40,9 +40,9 @@ class Account extends _$Account {
         );
   }
 
-  Future<AccountSignOut> signOut({bool discardPending = false}) async {
+  Future<AccountSignOut> signOut({Object? confirmation}) async {
     final result = await ref.read(signOutAccountProvider)(
-      discardPending: discardPending,
+      confirmation: confirmation,
     );
     return result.fold((Failure failure) => throw failure, (status) => status);
   }

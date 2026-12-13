@@ -11,4 +11,11 @@ class AccountProfile extends Equatable {
   List<Object?> get props => [name, email, isOffline];
 }
 
-enum AccountSignOut { confirmationRequired, signedOut }
+class AccountSignOut {
+  const AccountSignOut.confirmationRequired(Object token)
+    : confirmation = token;
+  const AccountSignOut._signedOut() : confirmation = null;
+
+  static const signedOut = AccountSignOut._signedOut();
+  final Object? confirmation;
+}

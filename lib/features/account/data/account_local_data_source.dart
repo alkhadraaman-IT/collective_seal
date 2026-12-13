@@ -17,6 +17,22 @@ class AccountLocalDataSource {
 
   final KhatmaDatabase db;
 
+  static const _cleanupKey = 'account.signOutCleanupUid';
+
+  Future<String?> pendingCleanup() async => (await (db.select(
+    db.appSettings,
+  )..where((row) => row.key.equals(_cleanupKey))).getSingleOrNull())?.value;
+
+  Future<void> recordCleanup(String uid) => db
+      .into(db.appSettings)
+      .insertOnConflictUpdate(AppSetting(key: _cleanupKey, value: uid));
+
+  Future<void> forgetCleanup(String uid) async {
+    await (db.delete(db.appSettings)
+          ..where((row) => row.key.equals(_cleanupKey) & row.value.equals(uid)))
+        .go();
+  }
+
   Stream<String?> watchName(String uid) =>
       (db.select(db.accountProfiles)..where((row) => row.uid.equals(uid)))
           .watchSingleOrNull()
@@ -55,6 +71,12 @@ class AccountLocalDataSource {
   }
 
   Future<void> clear(String uid) async {
+    await (db.delete(
+      db.memberRosterEntries,
+    )..where((row) => row.adminId.equals(uid))).go();
+    await (db.delete(
+      db.memberRosterHeaders,
+    )..where((row) => row.adminId.equals(uid))).go();
     final members = db.khatmaMembers;
     final memberships = await (db.select(
       members,
@@ -85,6 +107,15 @@ class AccountLocalDataSource {
     await (db.delete(
       db.khatmaMembers,
     )..where((row) => row.uid.equals(uid))).go();
+    await (db.delete(db.vacantAssignments)..where(
+          (row) =>
+              row.khatmaId.isIn(memberGroupIds) &
+              notExistsQuery(
+                db.select(members)
+                  ..where((member) => member.khatmaId.equalsExp(row.khatmaId)),
+              ),
+        ))
+        .go();
     await (db.delete(db.khatmaSlots)..where((row) => row.uid.equals(uid))).go();
     final group = db.khatmasTable;
     final slots = db.khatmaSlots;

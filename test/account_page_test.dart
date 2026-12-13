@@ -22,13 +22,13 @@ class _Repository implements AccountRepository {
 
   @override
   Future<Either<Failure, AccountSignOut>> signOut({
-    required bool discardPending,
+    Object? confirmation,
   }) async {
-    signedOut = discardPending;
+    signedOut = confirmation != null;
     return right(
-      discardPending
+      signedOut
           ? AccountSignOut.signedOut
-          : AccountSignOut.confirmationRequired,
+          : AccountSignOut.confirmationRequired(this),
     );
   }
 

@@ -7,13 +7,15 @@ import '../../../core/theme/app_colors.dart';
 import '../../home/domain/home_state.dart';
 import '../../home/presentation/home_notifier.dart';
 import '../../home/presentation/widgets/home_ui.dart';
+import '../../member_management/presentation/member_roster_notifier.dart';
 import 'wird_notifier.dart';
 import 'wird_content.dart';
 import 'wird_visuals.dart';
 
 class WirdPage extends ConsumerWidget {
-  const WirdPage({super.key, required this.khatmaId});
+  const WirdPage({super.key, required this.khatmaId, this.onManageMembers});
   final String khatmaId;
+  final void Function(BuildContext, String)? onManageMembers;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -24,6 +26,12 @@ class WirdPage extends ConsumerWidget {
       if (entry.khatma.id == khatmaId) card = entry;
     }
     final assignment = card;
+    final manageMembers = onManageMembers;
+    final isAdmin =
+        manageMembers != null &&
+        assignment != null &&
+        ref.watch(rosterSessionProvider).asData?.value ==
+            assignment.khatma.adminId;
     final colors = context.colors;
     return Scaffold(
       backgroundColor: colors.background,
@@ -38,6 +46,14 @@ class WirdPage extends ConsumerWidget {
           onPressed: () => Navigator.maybePop(context),
           icon: const WirdIcon('back', 24),
         ),
+        actions: [
+          if (isAdmin)
+            IconButton(
+              tooltip: 'إدارة الأعضاء',
+              icon: Icon(Icons.group, size: 24.r),
+              onPressed: () => manageMembers(context, khatmaId),
+            ),
+        ],
         title: Text(
           assignment == null || assignment.cycle.number == 0
               ? 'وردي'
@@ -69,6 +85,9 @@ class WirdPage extends ConsumerWidget {
             );
             final journal = ref.watch(wirdProvider(key));
             final actions = ref.read(wirdProvider(key).notifier);
+            final help = data.isOffline
+                ? null
+                : ref.watch(wirdHelpFeedProvider(key));
             return journal.when(
               loading: () => const WirdSkeleton(),
               error: (error, _) => _error(
@@ -83,7 +102,15 @@ class WirdPage extends ConsumerWidget {
                 offline: data.isOffline,
                 onNote: actions.saveNote,
                 onRead: actions.markRead,
-                onHelp: actions.queueHelp,
+                helpFeed: help?.asData?.value,
+                helpFeedError: help?.hasError ?? false,
+                onRetryHelpFeed: () =>
+                    ref.invalidate(wirdHelpFeedProvider(key)),
+                onHelp: actions.requestHelp,
+                onClaimHelp: actions.claimHelp,
+                onFulfillHelp: actions.fulfillHelp,
+                onClaim: actions.claimVacancy,
+                onVolunteerRead: actions.markVolunteerRead,
               ),
             );
           },

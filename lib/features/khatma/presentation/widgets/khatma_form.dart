@@ -15,10 +15,12 @@ class KhatmaForm extends StatelessWidget {
     required this.type,
     required this.gender,
     required this.date,
+    required this.cityName,
     required this.invite,
     this.onType,
     this.onGender,
     this.onDate,
+    this.onCity,
     this.onInvite,
     super.key,
   });
@@ -28,10 +30,12 @@ class KhatmaForm extends StatelessWidget {
   final KhatmaType type;
   final KhatmaGender gender;
   final DateTime date;
+  final String? cityName;
   final bool invite;
   final ValueChanged<KhatmaType>? onType;
   final ValueChanged<KhatmaGender>? onGender;
   final VoidCallback? onDate;
+  final VoidCallback? onCity;
   final ValueChanged<bool>? onInvite;
 
   @override
@@ -110,7 +114,35 @@ class KhatmaForm extends StatelessWidget {
                 ],
               ),
               _field(
-                'تاريخ البدء',
+                'مدينة الختمة',
+                FormField<String>(
+                  key: ValueKey(cityName),
+                  validator: (_) =>
+                      cityName == null ? 'اختر مدينة لحساب وقت المغرب.' : null,
+                  builder: (field) => Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      OutlinedButton(
+                        onPressed: onCity,
+                        child: Text(cityName ?? 'اختر المدينة'),
+                      ),
+                      if (field.errorText case final error?)
+                        Text(
+                          error,
+                          style: TextStyle(
+                            color: Theme.of(context).colorScheme.error,
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+              _field(
+                switch (type) {
+                  KhatmaType.weekly => 'تاريخ البدء (الجمعة عند المغرب)',
+                  KhatmaType.daily => 'تاريخ البدء عند المغرب',
+                  KhatmaType.monthly => 'تاريخ البدء',
+                },
                 Semantics(
                   button: true,
                   label: 'تاريخ البدء',

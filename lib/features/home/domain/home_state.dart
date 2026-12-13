@@ -1,41 +1,31 @@
 import 'package:equatable/equatable.dart';
 
+import '../../dua/domain/dua_prompt.dart';
 import '../../khatma/domain/khatma.dart';
 
-extension KhatmaCycleDuration on KhatmaType {
-  Duration get cycleDuration => Duration(
-    days: switch (this) {
-      KhatmaType.daily => 1,
-      KhatmaType.weekly => 7,
-      KhatmaType.monthly => 30,
-    },
-  );
-}
+import '../../khatma/domain/khatma_cycle.dart';
 
-class HomeCycle extends Equatable {
-  const HomeCycle(this.number, this.end, this.remaining);
+typedef HomeCycle = KhatmaCycle;
 
-  factory HomeCycle.at(Khatma khatma, DateTime now) {
-    final elapsed = now.difference(khatma.startDate);
-    final duration = khatma.type.cycleDuration;
-    final number = elapsed.isNegative
-        ? 0
-        : elapsed.inMicroseconds ~/ duration.inMicroseconds + 1;
-    final end = khatma.startDate.add(duration * number);
-    return HomeCycle(number, end, end.difference(now));
-  }
+class VolunteerAssignment extends Equatable {
+  const VolunteerAssignment({
+    required this.slot,
+    required this.juz,
+    required this.readerUid,
+    required this.isVacant,
+    required this.isDone,
+  });
 
-  final int number;
-  final DateTime end;
-  final Duration remaining;
+  final int slot;
+  final int juz;
+  final String? readerUid;
+  final bool isVacant;
+  final bool isDone;
 
-  int juzFor(int slot, {bool next = false}) {
-    final cycle = number == 0 ? 1 : number + (next ? 1 : 0);
-    return (slot + cycle - 1) % Khatma.maxMembers + 1;
-  }
+  bool get canClaim => isVacant && readerUid == null && !isDone;
 
   @override
-  List<Object> get props => [number, end, remaining];
+  List<Object?> get props => [slot, juz, readerUid, isVacant, isDone];
 }
 
 class HomeKhatma extends Equatable {
@@ -48,6 +38,9 @@ class HomeKhatma extends Equatable {
     required this.isDone,
     required this.pendingSync,
     this.syncError,
+    this.vacanciesKnown = false,
+    this.volunteerAssignments = const [],
+    this.duaTriggers = const {},
   });
 
   final Khatma khatma;
@@ -58,10 +51,20 @@ class HomeKhatma extends Equatable {
   final bool isDone;
   final bool pendingSync;
   final String? syncError;
+  final bool vacanciesKnown;
+  final List<VolunteerAssignment> volunteerAssignments;
+  final Set<DuaTrigger> duaTriggers;
 
+  int get vacantSeats =>
+      volunteerAssignments.where((row) => row.isVacant).length;
   int get displayedJuz => cycle.juzFor(slot, next: isDone);
   bool get canRead =>
-      cycle.number > 0 && !isDone && khatma.sync != KhatmaSync.rejected;
+      cycle.number > 0 &&
+      !isDone &&
+      khatma.sync != KhatmaSync.rejected &&
+      !volunteerAssignments.any(
+        (row) => row.slot == slot && row.readerUid != null,
+      );
 
   @override
   List<Object?> get props => [
@@ -73,6 +76,9 @@ class HomeKhatma extends Equatable {
     isDone,
     pendingSync,
     syncError,
+    vacanciesKnown,
+    volunteerAssignments,
+    duaTriggers,
   ];
 }
 

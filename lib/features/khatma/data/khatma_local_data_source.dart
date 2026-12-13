@@ -71,15 +71,27 @@ class KhatmaLocalDataSource {
     return rows.map(KhatmaModel.fromDrift).toList();
   }
 
-  Future<KhatmaMember> creator(KhatmaModel khatma) =>
+  Future<KhatmaMember?> creator(KhatmaModel khatma, String uid) =>
       (_db.select(_db.khatmaMembers)..where(
-            (row) =>
-                row.khatmaId.equals(khatma.id) & row.uid.equals(khatma.adminId),
+            (row) => row.khatmaId.equals(khatma.id) & row.uid.equals(uid),
           ))
-          .getSingle();
+          .getSingleOrNull();
 
-  Future<void> setSync(String id, KhatmaSync sync, {String? error}) =>
-      (_db.update(_db.khatmasTable)..where((row) => row.id.equals(id))).write(
-        KhatmasTableCompanion(sync: Value(sync), syncError: Value(error)),
-      );
+  Future<void> setSync(
+    KhatmaModel khatma,
+    KhatmaSync sync, {
+    required bool Function() isCurrent,
+    String? error,
+  }) => _db.transaction(() async {
+    if (!isCurrent()) return;
+    await (_db.update(_db.khatmasTable)..where(
+          (row) =>
+              row.id.equals(khatma.id) &
+              row.adminId.equals(khatma.adminId) &
+              row.sync.equalsValue(KhatmaSync.pending),
+        ))
+        .write(
+          KhatmasTableCompanion(sync: Value(sync), syncError: Value(error)),
+        );
+  });
 }

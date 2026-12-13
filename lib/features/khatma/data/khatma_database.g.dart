@@ -67,6 +67,107 @@ class $KhatmasTableTable extends KhatmasTable
     type: DriftSqlType.dateTime,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _scheduleVersionMeta = const VerificationMeta(
+    'scheduleVersion',
+  );
+  @override
+  late final GeneratedColumn<int> scheduleVersion = GeneratedColumn<int>(
+    'schedule_version',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _scheduleCityMeta = const VerificationMeta(
+    'scheduleCity',
+  );
+  @override
+  late final GeneratedColumn<String> scheduleCity = GeneratedColumn<String>(
+    'schedule_city',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _scheduleLatitudeMeta = const VerificationMeta(
+    'scheduleLatitude',
+  );
+  @override
+  late final GeneratedColumn<double> scheduleLatitude = GeneratedColumn<double>(
+    'schedule_latitude',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _scheduleLongitudeMeta = const VerificationMeta(
+    'scheduleLongitude',
+  );
+  @override
+  late final GeneratedColumn<double> scheduleLongitude =
+      GeneratedColumn<double>(
+        'schedule_longitude',
+        aliasedName,
+        true,
+        type: DriftSqlType.double,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _scheduleTimezoneIdMeta =
+      const VerificationMeta('scheduleTimezoneId');
+  @override
+  late final GeneratedColumn<String> scheduleTimezoneId =
+      GeneratedColumn<String>(
+        'schedule_timezone_id',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _scheduleMethodMeta = const VerificationMeta(
+    'scheduleMethod',
+  );
+  @override
+  late final GeneratedColumn<String> scheduleMethod = GeneratedColumn<String>(
+    'schedule_method',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _scheduleDateMeta = const VerificationMeta(
+    'scheduleDate',
+  );
+  @override
+  late final GeneratedColumn<DateTime> scheduleDate = GeneratedColumn<DateTime>(
+    'schedule_date',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _firstStartUtcMeta = const VerificationMeta(
+    'firstStartUtc',
+  );
+  @override
+  late final GeneratedColumn<DateTime> firstStartUtc =
+      GeneratedColumn<DateTime>(
+        'first_start_utc',
+        aliasedName,
+        true,
+        type: DriftSqlType.dateTime,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _firstEndUtcMeta = const VerificationMeta(
+    'firstEndUtc',
+  );
+  @override
+  late final GeneratedColumn<DateTime> firstEndUtc = GeneratedColumn<DateTime>(
+    'first_end_utc',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _joinCodeMeta = const VerificationMeta(
     'joinCode',
   );
@@ -129,6 +230,15 @@ class $KhatmasTableTable extends KhatmasTable
     gender,
     adminId,
     startDate,
+    scheduleVersion,
+    scheduleCity,
+    scheduleLatitude,
+    scheduleLongitude,
+    scheduleTimezoneId,
+    scheduleMethod,
+    scheduleDate,
+    firstStartUtc,
+    firstEndUtc,
     joinCode,
     pinnedNote,
     maxMembers,
@@ -175,6 +285,87 @@ class $KhatmasTableTable extends KhatmasTable
       );
     } else if (isInserting) {
       context.missing(_startDateMeta);
+    }
+    if (data.containsKey('schedule_version')) {
+      context.handle(
+        _scheduleVersionMeta,
+        scheduleVersion.isAcceptableOrUnknown(
+          data['schedule_version']!,
+          _scheduleVersionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('schedule_city')) {
+      context.handle(
+        _scheduleCityMeta,
+        scheduleCity.isAcceptableOrUnknown(
+          data['schedule_city']!,
+          _scheduleCityMeta,
+        ),
+      );
+    }
+    if (data.containsKey('schedule_latitude')) {
+      context.handle(
+        _scheduleLatitudeMeta,
+        scheduleLatitude.isAcceptableOrUnknown(
+          data['schedule_latitude']!,
+          _scheduleLatitudeMeta,
+        ),
+      );
+    }
+    if (data.containsKey('schedule_longitude')) {
+      context.handle(
+        _scheduleLongitudeMeta,
+        scheduleLongitude.isAcceptableOrUnknown(
+          data['schedule_longitude']!,
+          _scheduleLongitudeMeta,
+        ),
+      );
+    }
+    if (data.containsKey('schedule_timezone_id')) {
+      context.handle(
+        _scheduleTimezoneIdMeta,
+        scheduleTimezoneId.isAcceptableOrUnknown(
+          data['schedule_timezone_id']!,
+          _scheduleTimezoneIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('schedule_method')) {
+      context.handle(
+        _scheduleMethodMeta,
+        scheduleMethod.isAcceptableOrUnknown(
+          data['schedule_method']!,
+          _scheduleMethodMeta,
+        ),
+      );
+    }
+    if (data.containsKey('schedule_date')) {
+      context.handle(
+        _scheduleDateMeta,
+        scheduleDate.isAcceptableOrUnknown(
+          data['schedule_date']!,
+          _scheduleDateMeta,
+        ),
+      );
+    }
+    if (data.containsKey('first_start_utc')) {
+      context.handle(
+        _firstStartUtcMeta,
+        firstStartUtc.isAcceptableOrUnknown(
+          data['first_start_utc']!,
+          _firstStartUtcMeta,
+        ),
+      );
+    }
+    if (data.containsKey('first_end_utc')) {
+      context.handle(
+        _firstEndUtcMeta,
+        firstEndUtc.isAcceptableOrUnknown(
+          data['first_end_utc']!,
+          _firstEndUtcMeta,
+        ),
+      );
     }
     if (data.containsKey('join_code')) {
       context.handle(
@@ -241,6 +432,42 @@ class $KhatmasTableTable extends KhatmasTable
         DriftSqlType.dateTime,
         data['${effectivePrefix}start_date'],
       )!,
+      scheduleVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}schedule_version'],
+      ),
+      scheduleCity: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}schedule_city'],
+      ),
+      scheduleLatitude: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}schedule_latitude'],
+      ),
+      scheduleLongitude: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}schedule_longitude'],
+      ),
+      scheduleTimezoneId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}schedule_timezone_id'],
+      ),
+      scheduleMethod: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}schedule_method'],
+      ),
+      scheduleDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}schedule_date'],
+      ),
+      firstStartUtc: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}first_start_utc'],
+      ),
+      firstEndUtc: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}first_end_utc'],
+      ),
       joinCode: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}join_code'],
@@ -287,6 +514,15 @@ class KhatmasTableData extends DataClass
   final KhatmaGender gender;
   final String adminId;
   final DateTime startDate;
+  final int? scheduleVersion;
+  final String? scheduleCity;
+  final double? scheduleLatitude;
+  final double? scheduleLongitude;
+  final String? scheduleTimezoneId;
+  final String? scheduleMethod;
+  final DateTime? scheduleDate;
+  final DateTime? firstStartUtc;
+  final DateTime? firstEndUtc;
   final String joinCode;
   final String? pinnedNote;
   final int maxMembers;
@@ -299,6 +535,15 @@ class KhatmasTableData extends DataClass
     required this.gender,
     required this.adminId,
     required this.startDate,
+    this.scheduleVersion,
+    this.scheduleCity,
+    this.scheduleLatitude,
+    this.scheduleLongitude,
+    this.scheduleTimezoneId,
+    this.scheduleMethod,
+    this.scheduleDate,
+    this.firstStartUtc,
+    this.firstEndUtc,
     required this.joinCode,
     this.pinnedNote,
     required this.maxMembers,
@@ -322,6 +567,33 @@ class KhatmasTableData extends DataClass
     }
     map['admin_id'] = Variable<String>(adminId);
     map['start_date'] = Variable<DateTime>(startDate);
+    if (!nullToAbsent || scheduleVersion != null) {
+      map['schedule_version'] = Variable<int>(scheduleVersion);
+    }
+    if (!nullToAbsent || scheduleCity != null) {
+      map['schedule_city'] = Variable<String>(scheduleCity);
+    }
+    if (!nullToAbsent || scheduleLatitude != null) {
+      map['schedule_latitude'] = Variable<double>(scheduleLatitude);
+    }
+    if (!nullToAbsent || scheduleLongitude != null) {
+      map['schedule_longitude'] = Variable<double>(scheduleLongitude);
+    }
+    if (!nullToAbsent || scheduleTimezoneId != null) {
+      map['schedule_timezone_id'] = Variable<String>(scheduleTimezoneId);
+    }
+    if (!nullToAbsent || scheduleMethod != null) {
+      map['schedule_method'] = Variable<String>(scheduleMethod);
+    }
+    if (!nullToAbsent || scheduleDate != null) {
+      map['schedule_date'] = Variable<DateTime>(scheduleDate);
+    }
+    if (!nullToAbsent || firstStartUtc != null) {
+      map['first_start_utc'] = Variable<DateTime>(firstStartUtc);
+    }
+    if (!nullToAbsent || firstEndUtc != null) {
+      map['first_end_utc'] = Variable<DateTime>(firstEndUtc);
+    }
     map['join_code'] = Variable<String>(joinCode);
     if (!nullToAbsent || pinnedNote != null) {
       map['pinned_note'] = Variable<String>(pinnedNote);
@@ -346,6 +618,33 @@ class KhatmasTableData extends DataClass
       gender: Value(gender),
       adminId: Value(adminId),
       startDate: Value(startDate),
+      scheduleVersion: scheduleVersion == null && nullToAbsent
+          ? const Value.absent()
+          : Value(scheduleVersion),
+      scheduleCity: scheduleCity == null && nullToAbsent
+          ? const Value.absent()
+          : Value(scheduleCity),
+      scheduleLatitude: scheduleLatitude == null && nullToAbsent
+          ? const Value.absent()
+          : Value(scheduleLatitude),
+      scheduleLongitude: scheduleLongitude == null && nullToAbsent
+          ? const Value.absent()
+          : Value(scheduleLongitude),
+      scheduleTimezoneId: scheduleTimezoneId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(scheduleTimezoneId),
+      scheduleMethod: scheduleMethod == null && nullToAbsent
+          ? const Value.absent()
+          : Value(scheduleMethod),
+      scheduleDate: scheduleDate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(scheduleDate),
+      firstStartUtc: firstStartUtc == null && nullToAbsent
+          ? const Value.absent()
+          : Value(firstStartUtc),
+      firstEndUtc: firstEndUtc == null && nullToAbsent
+          ? const Value.absent()
+          : Value(firstEndUtc),
       joinCode: Value(joinCode),
       pinnedNote: pinnedNote == null && nullToAbsent
           ? const Value.absent()
@@ -374,6 +673,19 @@ class KhatmasTableData extends DataClass
       ),
       adminId: serializer.fromJson<String>(json['adminId']),
       startDate: serializer.fromJson<DateTime>(json['startDate']),
+      scheduleVersion: serializer.fromJson<int?>(json['scheduleVersion']),
+      scheduleCity: serializer.fromJson<String?>(json['scheduleCity']),
+      scheduleLatitude: serializer.fromJson<double?>(json['scheduleLatitude']),
+      scheduleLongitude: serializer.fromJson<double?>(
+        json['scheduleLongitude'],
+      ),
+      scheduleTimezoneId: serializer.fromJson<String?>(
+        json['scheduleTimezoneId'],
+      ),
+      scheduleMethod: serializer.fromJson<String?>(json['scheduleMethod']),
+      scheduleDate: serializer.fromJson<DateTime?>(json['scheduleDate']),
+      firstStartUtc: serializer.fromJson<DateTime?>(json['firstStartUtc']),
+      firstEndUtc: serializer.fromJson<DateTime?>(json['firstEndUtc']),
       joinCode: serializer.fromJson<String>(json['joinCode']),
       pinnedNote: serializer.fromJson<String?>(json['pinnedNote']),
       maxMembers: serializer.fromJson<int>(json['maxMembers']),
@@ -397,6 +709,15 @@ class KhatmasTableData extends DataClass
       ),
       'adminId': serializer.toJson<String>(adminId),
       'startDate': serializer.toJson<DateTime>(startDate),
+      'scheduleVersion': serializer.toJson<int?>(scheduleVersion),
+      'scheduleCity': serializer.toJson<String?>(scheduleCity),
+      'scheduleLatitude': serializer.toJson<double?>(scheduleLatitude),
+      'scheduleLongitude': serializer.toJson<double?>(scheduleLongitude),
+      'scheduleTimezoneId': serializer.toJson<String?>(scheduleTimezoneId),
+      'scheduleMethod': serializer.toJson<String?>(scheduleMethod),
+      'scheduleDate': serializer.toJson<DateTime?>(scheduleDate),
+      'firstStartUtc': serializer.toJson<DateTime?>(firstStartUtc),
+      'firstEndUtc': serializer.toJson<DateTime?>(firstEndUtc),
       'joinCode': serializer.toJson<String>(joinCode),
       'pinnedNote': serializer.toJson<String?>(pinnedNote),
       'maxMembers': serializer.toJson<int>(maxMembers),
@@ -414,6 +735,15 @@ class KhatmasTableData extends DataClass
     KhatmaGender? gender,
     String? adminId,
     DateTime? startDate,
+    Value<int?> scheduleVersion = const Value.absent(),
+    Value<String?> scheduleCity = const Value.absent(),
+    Value<double?> scheduleLatitude = const Value.absent(),
+    Value<double?> scheduleLongitude = const Value.absent(),
+    Value<String?> scheduleTimezoneId = const Value.absent(),
+    Value<String?> scheduleMethod = const Value.absent(),
+    Value<DateTime?> scheduleDate = const Value.absent(),
+    Value<DateTime?> firstStartUtc = const Value.absent(),
+    Value<DateTime?> firstEndUtc = const Value.absent(),
     String? joinCode,
     Value<String?> pinnedNote = const Value.absent(),
     int? maxMembers,
@@ -426,6 +756,27 @@ class KhatmasTableData extends DataClass
     gender: gender ?? this.gender,
     adminId: adminId ?? this.adminId,
     startDate: startDate ?? this.startDate,
+    scheduleVersion: scheduleVersion.present
+        ? scheduleVersion.value
+        : this.scheduleVersion,
+    scheduleCity: scheduleCity.present ? scheduleCity.value : this.scheduleCity,
+    scheduleLatitude: scheduleLatitude.present
+        ? scheduleLatitude.value
+        : this.scheduleLatitude,
+    scheduleLongitude: scheduleLongitude.present
+        ? scheduleLongitude.value
+        : this.scheduleLongitude,
+    scheduleTimezoneId: scheduleTimezoneId.present
+        ? scheduleTimezoneId.value
+        : this.scheduleTimezoneId,
+    scheduleMethod: scheduleMethod.present
+        ? scheduleMethod.value
+        : this.scheduleMethod,
+    scheduleDate: scheduleDate.present ? scheduleDate.value : this.scheduleDate,
+    firstStartUtc: firstStartUtc.present
+        ? firstStartUtc.value
+        : this.firstStartUtc,
+    firstEndUtc: firstEndUtc.present ? firstEndUtc.value : this.firstEndUtc,
     joinCode: joinCode ?? this.joinCode,
     pinnedNote: pinnedNote.present ? pinnedNote.value : this.pinnedNote,
     maxMembers: maxMembers ?? this.maxMembers,
@@ -440,6 +791,33 @@ class KhatmasTableData extends DataClass
       gender: data.gender.present ? data.gender.value : this.gender,
       adminId: data.adminId.present ? data.adminId.value : this.adminId,
       startDate: data.startDate.present ? data.startDate.value : this.startDate,
+      scheduleVersion: data.scheduleVersion.present
+          ? data.scheduleVersion.value
+          : this.scheduleVersion,
+      scheduleCity: data.scheduleCity.present
+          ? data.scheduleCity.value
+          : this.scheduleCity,
+      scheduleLatitude: data.scheduleLatitude.present
+          ? data.scheduleLatitude.value
+          : this.scheduleLatitude,
+      scheduleLongitude: data.scheduleLongitude.present
+          ? data.scheduleLongitude.value
+          : this.scheduleLongitude,
+      scheduleTimezoneId: data.scheduleTimezoneId.present
+          ? data.scheduleTimezoneId.value
+          : this.scheduleTimezoneId,
+      scheduleMethod: data.scheduleMethod.present
+          ? data.scheduleMethod.value
+          : this.scheduleMethod,
+      scheduleDate: data.scheduleDate.present
+          ? data.scheduleDate.value
+          : this.scheduleDate,
+      firstStartUtc: data.firstStartUtc.present
+          ? data.firstStartUtc.value
+          : this.firstStartUtc,
+      firstEndUtc: data.firstEndUtc.present
+          ? data.firstEndUtc.value
+          : this.firstEndUtc,
       joinCode: data.joinCode.present ? data.joinCode.value : this.joinCode,
       pinnedNote: data.pinnedNote.present
           ? data.pinnedNote.value
@@ -461,6 +839,15 @@ class KhatmasTableData extends DataClass
           ..write('gender: $gender, ')
           ..write('adminId: $adminId, ')
           ..write('startDate: $startDate, ')
+          ..write('scheduleVersion: $scheduleVersion, ')
+          ..write('scheduleCity: $scheduleCity, ')
+          ..write('scheduleLatitude: $scheduleLatitude, ')
+          ..write('scheduleLongitude: $scheduleLongitude, ')
+          ..write('scheduleTimezoneId: $scheduleTimezoneId, ')
+          ..write('scheduleMethod: $scheduleMethod, ')
+          ..write('scheduleDate: $scheduleDate, ')
+          ..write('firstStartUtc: $firstStartUtc, ')
+          ..write('firstEndUtc: $firstEndUtc, ')
           ..write('joinCode: $joinCode, ')
           ..write('pinnedNote: $pinnedNote, ')
           ..write('maxMembers: $maxMembers, ')
@@ -478,6 +865,15 @@ class KhatmasTableData extends DataClass
     gender,
     adminId,
     startDate,
+    scheduleVersion,
+    scheduleCity,
+    scheduleLatitude,
+    scheduleLongitude,
+    scheduleTimezoneId,
+    scheduleMethod,
+    scheduleDate,
+    firstStartUtc,
+    firstEndUtc,
     joinCode,
     pinnedNote,
     maxMembers,
@@ -494,6 +890,15 @@ class KhatmasTableData extends DataClass
           other.gender == this.gender &&
           other.adminId == this.adminId &&
           other.startDate == this.startDate &&
+          other.scheduleVersion == this.scheduleVersion &&
+          other.scheduleCity == this.scheduleCity &&
+          other.scheduleLatitude == this.scheduleLatitude &&
+          other.scheduleLongitude == this.scheduleLongitude &&
+          other.scheduleTimezoneId == this.scheduleTimezoneId &&
+          other.scheduleMethod == this.scheduleMethod &&
+          other.scheduleDate == this.scheduleDate &&
+          other.firstStartUtc == this.firstStartUtc &&
+          other.firstEndUtc == this.firstEndUtc &&
           other.joinCode == this.joinCode &&
           other.pinnedNote == this.pinnedNote &&
           other.maxMembers == this.maxMembers &&
@@ -508,6 +913,15 @@ class KhatmasTableCompanion extends UpdateCompanion<KhatmasTableData> {
   final Value<KhatmaGender> gender;
   final Value<String> adminId;
   final Value<DateTime> startDate;
+  final Value<int?> scheduleVersion;
+  final Value<String?> scheduleCity;
+  final Value<double?> scheduleLatitude;
+  final Value<double?> scheduleLongitude;
+  final Value<String?> scheduleTimezoneId;
+  final Value<String?> scheduleMethod;
+  final Value<DateTime?> scheduleDate;
+  final Value<DateTime?> firstStartUtc;
+  final Value<DateTime?> firstEndUtc;
   final Value<String> joinCode;
   final Value<String?> pinnedNote;
   final Value<int> maxMembers;
@@ -521,6 +935,15 @@ class KhatmasTableCompanion extends UpdateCompanion<KhatmasTableData> {
     this.gender = const Value.absent(),
     this.adminId = const Value.absent(),
     this.startDate = const Value.absent(),
+    this.scheduleVersion = const Value.absent(),
+    this.scheduleCity = const Value.absent(),
+    this.scheduleLatitude = const Value.absent(),
+    this.scheduleLongitude = const Value.absent(),
+    this.scheduleTimezoneId = const Value.absent(),
+    this.scheduleMethod = const Value.absent(),
+    this.scheduleDate = const Value.absent(),
+    this.firstStartUtc = const Value.absent(),
+    this.firstEndUtc = const Value.absent(),
     this.joinCode = const Value.absent(),
     this.pinnedNote = const Value.absent(),
     this.maxMembers = const Value.absent(),
@@ -535,6 +958,15 @@ class KhatmasTableCompanion extends UpdateCompanion<KhatmasTableData> {
     required KhatmaGender gender,
     required String adminId,
     required DateTime startDate,
+    this.scheduleVersion = const Value.absent(),
+    this.scheduleCity = const Value.absent(),
+    this.scheduleLatitude = const Value.absent(),
+    this.scheduleLongitude = const Value.absent(),
+    this.scheduleTimezoneId = const Value.absent(),
+    this.scheduleMethod = const Value.absent(),
+    this.scheduleDate = const Value.absent(),
+    this.firstStartUtc = const Value.absent(),
+    this.firstEndUtc = const Value.absent(),
     required String joinCode,
     this.pinnedNote = const Value.absent(),
     required int maxMembers,
@@ -557,6 +989,15 @@ class KhatmasTableCompanion extends UpdateCompanion<KhatmasTableData> {
     Expression<String>? gender,
     Expression<String>? adminId,
     Expression<DateTime>? startDate,
+    Expression<int>? scheduleVersion,
+    Expression<String>? scheduleCity,
+    Expression<double>? scheduleLatitude,
+    Expression<double>? scheduleLongitude,
+    Expression<String>? scheduleTimezoneId,
+    Expression<String>? scheduleMethod,
+    Expression<DateTime>? scheduleDate,
+    Expression<DateTime>? firstStartUtc,
+    Expression<DateTime>? firstEndUtc,
     Expression<String>? joinCode,
     Expression<String>? pinnedNote,
     Expression<int>? maxMembers,
@@ -571,6 +1012,16 @@ class KhatmasTableCompanion extends UpdateCompanion<KhatmasTableData> {
       if (gender != null) 'gender': gender,
       if (adminId != null) 'admin_id': adminId,
       if (startDate != null) 'start_date': startDate,
+      if (scheduleVersion != null) 'schedule_version': scheduleVersion,
+      if (scheduleCity != null) 'schedule_city': scheduleCity,
+      if (scheduleLatitude != null) 'schedule_latitude': scheduleLatitude,
+      if (scheduleLongitude != null) 'schedule_longitude': scheduleLongitude,
+      if (scheduleTimezoneId != null)
+        'schedule_timezone_id': scheduleTimezoneId,
+      if (scheduleMethod != null) 'schedule_method': scheduleMethod,
+      if (scheduleDate != null) 'schedule_date': scheduleDate,
+      if (firstStartUtc != null) 'first_start_utc': firstStartUtc,
+      if (firstEndUtc != null) 'first_end_utc': firstEndUtc,
       if (joinCode != null) 'join_code': joinCode,
       if (pinnedNote != null) 'pinned_note': pinnedNote,
       if (maxMembers != null) 'max_members': maxMembers,
@@ -587,6 +1038,15 @@ class KhatmasTableCompanion extends UpdateCompanion<KhatmasTableData> {
     Value<KhatmaGender>? gender,
     Value<String>? adminId,
     Value<DateTime>? startDate,
+    Value<int?>? scheduleVersion,
+    Value<String?>? scheduleCity,
+    Value<double?>? scheduleLatitude,
+    Value<double?>? scheduleLongitude,
+    Value<String?>? scheduleTimezoneId,
+    Value<String?>? scheduleMethod,
+    Value<DateTime?>? scheduleDate,
+    Value<DateTime?>? firstStartUtc,
+    Value<DateTime?>? firstEndUtc,
     Value<String>? joinCode,
     Value<String?>? pinnedNote,
     Value<int>? maxMembers,
@@ -601,6 +1061,15 @@ class KhatmasTableCompanion extends UpdateCompanion<KhatmasTableData> {
       gender: gender ?? this.gender,
       adminId: adminId ?? this.adminId,
       startDate: startDate ?? this.startDate,
+      scheduleVersion: scheduleVersion ?? this.scheduleVersion,
+      scheduleCity: scheduleCity ?? this.scheduleCity,
+      scheduleLatitude: scheduleLatitude ?? this.scheduleLatitude,
+      scheduleLongitude: scheduleLongitude ?? this.scheduleLongitude,
+      scheduleTimezoneId: scheduleTimezoneId ?? this.scheduleTimezoneId,
+      scheduleMethod: scheduleMethod ?? this.scheduleMethod,
+      scheduleDate: scheduleDate ?? this.scheduleDate,
+      firstStartUtc: firstStartUtc ?? this.firstStartUtc,
+      firstEndUtc: firstEndUtc ?? this.firstEndUtc,
       joinCode: joinCode ?? this.joinCode,
       pinnedNote: pinnedNote ?? this.pinnedNote,
       maxMembers: maxMembers ?? this.maxMembers,
@@ -635,6 +1104,33 @@ class KhatmasTableCompanion extends UpdateCompanion<KhatmasTableData> {
     if (startDate.present) {
       map['start_date'] = Variable<DateTime>(startDate.value);
     }
+    if (scheduleVersion.present) {
+      map['schedule_version'] = Variable<int>(scheduleVersion.value);
+    }
+    if (scheduleCity.present) {
+      map['schedule_city'] = Variable<String>(scheduleCity.value);
+    }
+    if (scheduleLatitude.present) {
+      map['schedule_latitude'] = Variable<double>(scheduleLatitude.value);
+    }
+    if (scheduleLongitude.present) {
+      map['schedule_longitude'] = Variable<double>(scheduleLongitude.value);
+    }
+    if (scheduleTimezoneId.present) {
+      map['schedule_timezone_id'] = Variable<String>(scheduleTimezoneId.value);
+    }
+    if (scheduleMethod.present) {
+      map['schedule_method'] = Variable<String>(scheduleMethod.value);
+    }
+    if (scheduleDate.present) {
+      map['schedule_date'] = Variable<DateTime>(scheduleDate.value);
+    }
+    if (firstStartUtc.present) {
+      map['first_start_utc'] = Variable<DateTime>(firstStartUtc.value);
+    }
+    if (firstEndUtc.present) {
+      map['first_end_utc'] = Variable<DateTime>(firstEndUtc.value);
+    }
     if (joinCode.present) {
       map['join_code'] = Variable<String>(joinCode.value);
     }
@@ -667,6 +1163,15 @@ class KhatmasTableCompanion extends UpdateCompanion<KhatmasTableData> {
           ..write('gender: $gender, ')
           ..write('adminId: $adminId, ')
           ..write('startDate: $startDate, ')
+          ..write('scheduleVersion: $scheduleVersion, ')
+          ..write('scheduleCity: $scheduleCity, ')
+          ..write('scheduleLatitude: $scheduleLatitude, ')
+          ..write('scheduleLongitude: $scheduleLongitude, ')
+          ..write('scheduleTimezoneId: $scheduleTimezoneId, ')
+          ..write('scheduleMethod: $scheduleMethod, ')
+          ..write('scheduleDate: $scheduleDate, ')
+          ..write('firstStartUtc: $firstStartUtc, ')
+          ..write('firstEndUtc: $firstEndUtc, ')
           ..write('joinCode: $joinCode, ')
           ..write('pinnedNote: $pinnedNote, ')
           ..write('maxMembers: $maxMembers, ')
@@ -1649,6 +2154,17 @@ class $HomeReadingsTable extends HomeReadings
       'REFERENCES khatmas_table (id)',
     ),
   );
+  static const VerificationMeta _assignmentIdMeta = const VerificationMeta(
+    'assignmentId',
+  );
+  @override
+  late final GeneratedColumn<String> assignmentId = GeneratedColumn<String>(
+    'assignment_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
   static const VerificationMeta _cycleMeta = const VerificationMeta('cycle');
   @override
   late final GeneratedColumn<int> cycle = GeneratedColumn<int>(
@@ -1663,9 +2179,9 @@ class $HomeReadingsTable extends HomeReadings
   late final GeneratedColumn<String> uid = GeneratedColumn<String>(
     'uid',
     aliasedName,
-    false,
+    true,
     type: DriftSqlType.string,
-    requiredDuringInsert: true,
+    requiredDuringInsert: false,
   );
   static const VerificationMeta _slotMeta = const VerificationMeta('slot');
   @override
@@ -1714,6 +2230,17 @@ class $HomeReadingsTable extends HomeReadings
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _readerUidMeta = const VerificationMeta(
+    'readerUid',
+  );
+  @override
+  late final GeneratedColumn<String> readerUid = GeneratedColumn<String>(
+    'reader_uid',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _pendingSyncMeta = const VerificationMeta(
     'pendingSync',
   );
@@ -1742,6 +2269,7 @@ class $HomeReadingsTable extends HomeReadings
   @override
   List<GeneratedColumn> get $columns => [
     khatmaId,
+    assignmentId,
     cycle,
     uid,
     slot,
@@ -1749,6 +2277,7 @@ class $HomeReadingsTable extends HomeReadings
     doneAt,
     note,
     substituteFor,
+    readerUid,
     pendingSync,
     syncError,
   ];
@@ -1772,6 +2301,17 @@ class $HomeReadingsTable extends HomeReadings
     } else if (isInserting) {
       context.missing(_khatmaIdMeta);
     }
+    if (data.containsKey('assignment_id')) {
+      context.handle(
+        _assignmentIdMeta,
+        assignmentId.isAcceptableOrUnknown(
+          data['assignment_id']!,
+          _assignmentIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_assignmentIdMeta);
+    }
     if (data.containsKey('cycle')) {
       context.handle(
         _cycleMeta,
@@ -1785,8 +2325,6 @@ class $HomeReadingsTable extends HomeReadings
         _uidMeta,
         uid.isAcceptableOrUnknown(data['uid']!, _uidMeta),
       );
-    } else if (isInserting) {
-      context.missing(_uidMeta);
     }
     if (data.containsKey('slot')) {
       context.handle(
@@ -1827,6 +2365,12 @@ class $HomeReadingsTable extends HomeReadings
         ),
       );
     }
+    if (data.containsKey('reader_uid')) {
+      context.handle(
+        _readerUidMeta,
+        readerUid.isAcceptableOrUnknown(data['reader_uid']!, _readerUidMeta),
+      );
+    }
     if (data.containsKey('pending_sync')) {
       context.handle(
         _pendingSyncMeta,
@@ -1848,7 +2392,7 @@ class $HomeReadingsTable extends HomeReadings
   }
 
   @override
-  Set<GeneratedColumn> get $primaryKey => {khatmaId, cycle, uid};
+  Set<GeneratedColumn> get $primaryKey => {khatmaId, assignmentId};
   @override
   HomeReading map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
@@ -1857,6 +2401,10 @@ class $HomeReadingsTable extends HomeReadings
         DriftSqlType.string,
         data['${effectivePrefix}khatma_id'],
       )!,
+      assignmentId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}assignment_id'],
+      )!,
       cycle: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}cycle'],
@@ -1864,7 +2412,7 @@ class $HomeReadingsTable extends HomeReadings
       uid: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}uid'],
-      )!,
+      ),
       slot: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}slot'],
@@ -1885,6 +2433,10 @@ class $HomeReadingsTable extends HomeReadings
         DriftSqlType.string,
         data['${effectivePrefix}substitute_for'],
       ),
+      readerUid: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}reader_uid'],
+      ),
       pendingSync: attachedDatabase.typeMapping.read(
         DriftSqlType.bool,
         data['${effectivePrefix}pending_sync'],
@@ -1904,24 +2456,28 @@ class $HomeReadingsTable extends HomeReadings
 
 class HomeReading extends DataClass implements Insertable<HomeReading> {
   final String khatmaId;
+  final String assignmentId;
   final int cycle;
-  final String uid;
+  final String? uid;
   final int slot;
   final int juz;
   final DateTime doneAt;
   final String? note;
   final String? substituteFor;
+  final String? readerUid;
   final bool pendingSync;
   final String? syncError;
   const HomeReading({
     required this.khatmaId,
+    required this.assignmentId,
     required this.cycle,
-    required this.uid,
+    this.uid,
     required this.slot,
     required this.juz,
     required this.doneAt,
     this.note,
     this.substituteFor,
+    this.readerUid,
     required this.pendingSync,
     this.syncError,
   });
@@ -1929,8 +2485,11 @@ class HomeReading extends DataClass implements Insertable<HomeReading> {
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
     map['khatma_id'] = Variable<String>(khatmaId);
+    map['assignment_id'] = Variable<String>(assignmentId);
     map['cycle'] = Variable<int>(cycle);
-    map['uid'] = Variable<String>(uid);
+    if (!nullToAbsent || uid != null) {
+      map['uid'] = Variable<String>(uid);
+    }
     map['slot'] = Variable<int>(slot);
     map['juz'] = Variable<int>(juz);
     map['done_at'] = Variable<DateTime>(doneAt);
@@ -1939,6 +2498,9 @@ class HomeReading extends DataClass implements Insertable<HomeReading> {
     }
     if (!nullToAbsent || substituteFor != null) {
       map['substitute_for'] = Variable<String>(substituteFor);
+    }
+    if (!nullToAbsent || readerUid != null) {
+      map['reader_uid'] = Variable<String>(readerUid);
     }
     map['pending_sync'] = Variable<bool>(pendingSync);
     if (!nullToAbsent || syncError != null) {
@@ -1950,8 +2512,9 @@ class HomeReading extends DataClass implements Insertable<HomeReading> {
   HomeReadingsCompanion toCompanion(bool nullToAbsent) {
     return HomeReadingsCompanion(
       khatmaId: Value(khatmaId),
+      assignmentId: Value(assignmentId),
       cycle: Value(cycle),
-      uid: Value(uid),
+      uid: uid == null && nullToAbsent ? const Value.absent() : Value(uid),
       slot: Value(slot),
       juz: Value(juz),
       doneAt: Value(doneAt),
@@ -1959,6 +2522,9 @@ class HomeReading extends DataClass implements Insertable<HomeReading> {
       substituteFor: substituteFor == null && nullToAbsent
           ? const Value.absent()
           : Value(substituteFor),
+      readerUid: readerUid == null && nullToAbsent
+          ? const Value.absent()
+          : Value(readerUid),
       pendingSync: Value(pendingSync),
       syncError: syncError == null && nullToAbsent
           ? const Value.absent()
@@ -1973,13 +2539,15 @@ class HomeReading extends DataClass implements Insertable<HomeReading> {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return HomeReading(
       khatmaId: serializer.fromJson<String>(json['khatmaId']),
+      assignmentId: serializer.fromJson<String>(json['assignmentId']),
       cycle: serializer.fromJson<int>(json['cycle']),
-      uid: serializer.fromJson<String>(json['uid']),
+      uid: serializer.fromJson<String?>(json['uid']),
       slot: serializer.fromJson<int>(json['slot']),
       juz: serializer.fromJson<int>(json['juz']),
       doneAt: serializer.fromJson<DateTime>(json['doneAt']),
       note: serializer.fromJson<String?>(json['note']),
       substituteFor: serializer.fromJson<String?>(json['substituteFor']),
+      readerUid: serializer.fromJson<String?>(json['readerUid']),
       pendingSync: serializer.fromJson<bool>(json['pendingSync']),
       syncError: serializer.fromJson<String?>(json['syncError']),
     );
@@ -1989,13 +2557,15 @@ class HomeReading extends DataClass implements Insertable<HomeReading> {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
       'khatmaId': serializer.toJson<String>(khatmaId),
+      'assignmentId': serializer.toJson<String>(assignmentId),
       'cycle': serializer.toJson<int>(cycle),
-      'uid': serializer.toJson<String>(uid),
+      'uid': serializer.toJson<String?>(uid),
       'slot': serializer.toJson<int>(slot),
       'juz': serializer.toJson<int>(juz),
       'doneAt': serializer.toJson<DateTime>(doneAt),
       'note': serializer.toJson<String?>(note),
       'substituteFor': serializer.toJson<String?>(substituteFor),
+      'readerUid': serializer.toJson<String?>(readerUid),
       'pendingSync': serializer.toJson<bool>(pendingSync),
       'syncError': serializer.toJson<String?>(syncError),
     };
@@ -2003,19 +2573,22 @@ class HomeReading extends DataClass implements Insertable<HomeReading> {
 
   HomeReading copyWith({
     String? khatmaId,
+    String? assignmentId,
     int? cycle,
-    String? uid,
+    Value<String?> uid = const Value.absent(),
     int? slot,
     int? juz,
     DateTime? doneAt,
     Value<String?> note = const Value.absent(),
     Value<String?> substituteFor = const Value.absent(),
+    Value<String?> readerUid = const Value.absent(),
     bool? pendingSync,
     Value<String?> syncError = const Value.absent(),
   }) => HomeReading(
     khatmaId: khatmaId ?? this.khatmaId,
+    assignmentId: assignmentId ?? this.assignmentId,
     cycle: cycle ?? this.cycle,
-    uid: uid ?? this.uid,
+    uid: uid.present ? uid.value : this.uid,
     slot: slot ?? this.slot,
     juz: juz ?? this.juz,
     doneAt: doneAt ?? this.doneAt,
@@ -2023,12 +2596,16 @@ class HomeReading extends DataClass implements Insertable<HomeReading> {
     substituteFor: substituteFor.present
         ? substituteFor.value
         : this.substituteFor,
+    readerUid: readerUid.present ? readerUid.value : this.readerUid,
     pendingSync: pendingSync ?? this.pendingSync,
     syncError: syncError.present ? syncError.value : this.syncError,
   );
   HomeReading copyWithCompanion(HomeReadingsCompanion data) {
     return HomeReading(
       khatmaId: data.khatmaId.present ? data.khatmaId.value : this.khatmaId,
+      assignmentId: data.assignmentId.present
+          ? data.assignmentId.value
+          : this.assignmentId,
       cycle: data.cycle.present ? data.cycle.value : this.cycle,
       uid: data.uid.present ? data.uid.value : this.uid,
       slot: data.slot.present ? data.slot.value : this.slot,
@@ -2038,6 +2615,7 @@ class HomeReading extends DataClass implements Insertable<HomeReading> {
       substituteFor: data.substituteFor.present
           ? data.substituteFor.value
           : this.substituteFor,
+      readerUid: data.readerUid.present ? data.readerUid.value : this.readerUid,
       pendingSync: data.pendingSync.present
           ? data.pendingSync.value
           : this.pendingSync,
@@ -2049,6 +2627,7 @@ class HomeReading extends DataClass implements Insertable<HomeReading> {
   String toString() {
     return (StringBuffer('HomeReading(')
           ..write('khatmaId: $khatmaId, ')
+          ..write('assignmentId: $assignmentId, ')
           ..write('cycle: $cycle, ')
           ..write('uid: $uid, ')
           ..write('slot: $slot, ')
@@ -2056,6 +2635,7 @@ class HomeReading extends DataClass implements Insertable<HomeReading> {
           ..write('doneAt: $doneAt, ')
           ..write('note: $note, ')
           ..write('substituteFor: $substituteFor, ')
+          ..write('readerUid: $readerUid, ')
           ..write('pendingSync: $pendingSync, ')
           ..write('syncError: $syncError')
           ..write(')'))
@@ -2065,6 +2645,7 @@ class HomeReading extends DataClass implements Insertable<HomeReading> {
   @override
   int get hashCode => Object.hash(
     khatmaId,
+    assignmentId,
     cycle,
     uid,
     slot,
@@ -2072,6 +2653,7 @@ class HomeReading extends DataClass implements Insertable<HomeReading> {
     doneAt,
     note,
     substituteFor,
+    readerUid,
     pendingSync,
     syncError,
   );
@@ -2080,6 +2662,7 @@ class HomeReading extends DataClass implements Insertable<HomeReading> {
       identical(this, other) ||
       (other is HomeReading &&
           other.khatmaId == this.khatmaId &&
+          other.assignmentId == this.assignmentId &&
           other.cycle == this.cycle &&
           other.uid == this.uid &&
           other.slot == this.slot &&
@@ -2087,24 +2670,28 @@ class HomeReading extends DataClass implements Insertable<HomeReading> {
           other.doneAt == this.doneAt &&
           other.note == this.note &&
           other.substituteFor == this.substituteFor &&
+          other.readerUid == this.readerUid &&
           other.pendingSync == this.pendingSync &&
           other.syncError == this.syncError);
 }
 
 class HomeReadingsCompanion extends UpdateCompanion<HomeReading> {
   final Value<String> khatmaId;
+  final Value<String> assignmentId;
   final Value<int> cycle;
-  final Value<String> uid;
+  final Value<String?> uid;
   final Value<int> slot;
   final Value<int> juz;
   final Value<DateTime> doneAt;
   final Value<String?> note;
   final Value<String?> substituteFor;
+  final Value<String?> readerUid;
   final Value<bool> pendingSync;
   final Value<String?> syncError;
   final Value<int> rowid;
   const HomeReadingsCompanion({
     this.khatmaId = const Value.absent(),
+    this.assignmentId = const Value.absent(),
     this.cycle = const Value.absent(),
     this.uid = const Value.absent(),
     this.slot = const Value.absent(),
@@ -2112,31 +2699,35 @@ class HomeReadingsCompanion extends UpdateCompanion<HomeReading> {
     this.doneAt = const Value.absent(),
     this.note = const Value.absent(),
     this.substituteFor = const Value.absent(),
+    this.readerUid = const Value.absent(),
     this.pendingSync = const Value.absent(),
     this.syncError = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   HomeReadingsCompanion.insert({
     required String khatmaId,
+    required String assignmentId,
     required int cycle,
-    required String uid,
+    this.uid = const Value.absent(),
     required int slot,
     required int juz,
     required DateTime doneAt,
     this.note = const Value.absent(),
     this.substituteFor = const Value.absent(),
+    this.readerUid = const Value.absent(),
     required bool pendingSync,
     this.syncError = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : khatmaId = Value(khatmaId),
+       assignmentId = Value(assignmentId),
        cycle = Value(cycle),
-       uid = Value(uid),
        slot = Value(slot),
        juz = Value(juz),
        doneAt = Value(doneAt),
        pendingSync = Value(pendingSync);
   static Insertable<HomeReading> custom({
     Expression<String>? khatmaId,
+    Expression<String>? assignmentId,
     Expression<int>? cycle,
     Expression<String>? uid,
     Expression<int>? slot,
@@ -2144,12 +2735,14 @@ class HomeReadingsCompanion extends UpdateCompanion<HomeReading> {
     Expression<DateTime>? doneAt,
     Expression<String>? note,
     Expression<String>? substituteFor,
+    Expression<String>? readerUid,
     Expression<bool>? pendingSync,
     Expression<String>? syncError,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
       if (khatmaId != null) 'khatma_id': khatmaId,
+      if (assignmentId != null) 'assignment_id': assignmentId,
       if (cycle != null) 'cycle': cycle,
       if (uid != null) 'uid': uid,
       if (slot != null) 'slot': slot,
@@ -2157,6 +2750,7 @@ class HomeReadingsCompanion extends UpdateCompanion<HomeReading> {
       if (doneAt != null) 'done_at': doneAt,
       if (note != null) 'note': note,
       if (substituteFor != null) 'substitute_for': substituteFor,
+      if (readerUid != null) 'reader_uid': readerUid,
       if (pendingSync != null) 'pending_sync': pendingSync,
       if (syncError != null) 'sync_error': syncError,
       if (rowid != null) 'rowid': rowid,
@@ -2165,19 +2759,22 @@ class HomeReadingsCompanion extends UpdateCompanion<HomeReading> {
 
   HomeReadingsCompanion copyWith({
     Value<String>? khatmaId,
+    Value<String>? assignmentId,
     Value<int>? cycle,
-    Value<String>? uid,
+    Value<String?>? uid,
     Value<int>? slot,
     Value<int>? juz,
     Value<DateTime>? doneAt,
     Value<String?>? note,
     Value<String?>? substituteFor,
+    Value<String?>? readerUid,
     Value<bool>? pendingSync,
     Value<String?>? syncError,
     Value<int>? rowid,
   }) {
     return HomeReadingsCompanion(
       khatmaId: khatmaId ?? this.khatmaId,
+      assignmentId: assignmentId ?? this.assignmentId,
       cycle: cycle ?? this.cycle,
       uid: uid ?? this.uid,
       slot: slot ?? this.slot,
@@ -2185,6 +2782,7 @@ class HomeReadingsCompanion extends UpdateCompanion<HomeReading> {
       doneAt: doneAt ?? this.doneAt,
       note: note ?? this.note,
       substituteFor: substituteFor ?? this.substituteFor,
+      readerUid: readerUid ?? this.readerUid,
       pendingSync: pendingSync ?? this.pendingSync,
       syncError: syncError ?? this.syncError,
       rowid: rowid ?? this.rowid,
@@ -2196,6 +2794,9 @@ class HomeReadingsCompanion extends UpdateCompanion<HomeReading> {
     final map = <String, Expression>{};
     if (khatmaId.present) {
       map['khatma_id'] = Variable<String>(khatmaId.value);
+    }
+    if (assignmentId.present) {
+      map['assignment_id'] = Variable<String>(assignmentId.value);
     }
     if (cycle.present) {
       map['cycle'] = Variable<int>(cycle.value);
@@ -2218,6 +2819,9 @@ class HomeReadingsCompanion extends UpdateCompanion<HomeReading> {
     if (substituteFor.present) {
       map['substitute_for'] = Variable<String>(substituteFor.value);
     }
+    if (readerUid.present) {
+      map['reader_uid'] = Variable<String>(readerUid.value);
+    }
     if (pendingSync.present) {
       map['pending_sync'] = Variable<bool>(pendingSync.value);
     }
@@ -2234,6 +2838,7 @@ class HomeReadingsCompanion extends UpdateCompanion<HomeReading> {
   String toString() {
     return (StringBuffer('HomeReadingsCompanion(')
           ..write('khatmaId: $khatmaId, ')
+          ..write('assignmentId: $assignmentId, ')
           ..write('cycle: $cycle, ')
           ..write('uid: $uid, ')
           ..write('slot: $slot, ')
@@ -2241,8 +2846,380 @@ class HomeReadingsCompanion extends UpdateCompanion<HomeReading> {
           ..write('doneAt: $doneAt, ')
           ..write('note: $note, ')
           ..write('substituteFor: $substituteFor, ')
+          ..write('readerUid: $readerUid, ')
           ..write('pendingSync: $pendingSync, ')
           ..write('syncError: $syncError, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $VacantAssignmentsTable extends VacantAssignments
+    with TableInfo<$VacantAssignmentsTable, VacantAssignment> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $VacantAssignmentsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _khatmaIdMeta = const VerificationMeta(
+    'khatmaId',
+  );
+  @override
+  late final GeneratedColumn<String> khatmaId = GeneratedColumn<String>(
+    'khatma_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES khatmas_table (id)',
+    ),
+  );
+  static const VerificationMeta _cycleMeta = const VerificationMeta('cycle');
+  @override
+  late final GeneratedColumn<int> cycle = GeneratedColumn<int>(
+    'cycle',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _slotMeta = const VerificationMeta('slot');
+  @override
+  late final GeneratedColumn<int> slot = GeneratedColumn<int>(
+    'slot',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _readerUidMeta = const VerificationMeta(
+    'readerUid',
+  );
+  @override
+  late final GeneratedColumn<String> readerUid = GeneratedColumn<String>(
+    'reader_uid',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _isVacantMeta = const VerificationMeta(
+    'isVacant',
+  );
+  @override
+  late final GeneratedColumn<bool> isVacant = GeneratedColumn<bool>(
+    'is_vacant',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_vacant" IN (0, 1))',
+    ),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    khatmaId,
+    cycle,
+    slot,
+    readerUid,
+    isVacant,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'vacant_assignments';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<VacantAssignment> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('khatma_id')) {
+      context.handle(
+        _khatmaIdMeta,
+        khatmaId.isAcceptableOrUnknown(data['khatma_id']!, _khatmaIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_khatmaIdMeta);
+    }
+    if (data.containsKey('cycle')) {
+      context.handle(
+        _cycleMeta,
+        cycle.isAcceptableOrUnknown(data['cycle']!, _cycleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_cycleMeta);
+    }
+    if (data.containsKey('slot')) {
+      context.handle(
+        _slotMeta,
+        slot.isAcceptableOrUnknown(data['slot']!, _slotMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_slotMeta);
+    }
+    if (data.containsKey('reader_uid')) {
+      context.handle(
+        _readerUidMeta,
+        readerUid.isAcceptableOrUnknown(data['reader_uid']!, _readerUidMeta),
+      );
+    }
+    if (data.containsKey('is_vacant')) {
+      context.handle(
+        _isVacantMeta,
+        isVacant.isAcceptableOrUnknown(data['is_vacant']!, _isVacantMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_isVacantMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {khatmaId, cycle, slot};
+  @override
+  VacantAssignment map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return VacantAssignment(
+      khatmaId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}khatma_id'],
+      )!,
+      cycle: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}cycle'],
+      )!,
+      slot: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}slot'],
+      )!,
+      readerUid: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}reader_uid'],
+      ),
+      isVacant: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_vacant'],
+      )!,
+    );
+  }
+
+  @override
+  $VacantAssignmentsTable createAlias(String alias) {
+    return $VacantAssignmentsTable(attachedDatabase, alias);
+  }
+}
+
+class VacantAssignment extends DataClass
+    implements Insertable<VacantAssignment> {
+  final String khatmaId;
+  final int cycle;
+  final int slot;
+  final String? readerUid;
+  final bool isVacant;
+  const VacantAssignment({
+    required this.khatmaId,
+    required this.cycle,
+    required this.slot,
+    this.readerUid,
+    required this.isVacant,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['khatma_id'] = Variable<String>(khatmaId);
+    map['cycle'] = Variable<int>(cycle);
+    map['slot'] = Variable<int>(slot);
+    if (!nullToAbsent || readerUid != null) {
+      map['reader_uid'] = Variable<String>(readerUid);
+    }
+    map['is_vacant'] = Variable<bool>(isVacant);
+    return map;
+  }
+
+  VacantAssignmentsCompanion toCompanion(bool nullToAbsent) {
+    return VacantAssignmentsCompanion(
+      khatmaId: Value(khatmaId),
+      cycle: Value(cycle),
+      slot: Value(slot),
+      readerUid: readerUid == null && nullToAbsent
+          ? const Value.absent()
+          : Value(readerUid),
+      isVacant: Value(isVacant),
+    );
+  }
+
+  factory VacantAssignment.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return VacantAssignment(
+      khatmaId: serializer.fromJson<String>(json['khatmaId']),
+      cycle: serializer.fromJson<int>(json['cycle']),
+      slot: serializer.fromJson<int>(json['slot']),
+      readerUid: serializer.fromJson<String?>(json['readerUid']),
+      isVacant: serializer.fromJson<bool>(json['isVacant']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'khatmaId': serializer.toJson<String>(khatmaId),
+      'cycle': serializer.toJson<int>(cycle),
+      'slot': serializer.toJson<int>(slot),
+      'readerUid': serializer.toJson<String?>(readerUid),
+      'isVacant': serializer.toJson<bool>(isVacant),
+    };
+  }
+
+  VacantAssignment copyWith({
+    String? khatmaId,
+    int? cycle,
+    int? slot,
+    Value<String?> readerUid = const Value.absent(),
+    bool? isVacant,
+  }) => VacantAssignment(
+    khatmaId: khatmaId ?? this.khatmaId,
+    cycle: cycle ?? this.cycle,
+    slot: slot ?? this.slot,
+    readerUid: readerUid.present ? readerUid.value : this.readerUid,
+    isVacant: isVacant ?? this.isVacant,
+  );
+  VacantAssignment copyWithCompanion(VacantAssignmentsCompanion data) {
+    return VacantAssignment(
+      khatmaId: data.khatmaId.present ? data.khatmaId.value : this.khatmaId,
+      cycle: data.cycle.present ? data.cycle.value : this.cycle,
+      slot: data.slot.present ? data.slot.value : this.slot,
+      readerUid: data.readerUid.present ? data.readerUid.value : this.readerUid,
+      isVacant: data.isVacant.present ? data.isVacant.value : this.isVacant,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('VacantAssignment(')
+          ..write('khatmaId: $khatmaId, ')
+          ..write('cycle: $cycle, ')
+          ..write('slot: $slot, ')
+          ..write('readerUid: $readerUid, ')
+          ..write('isVacant: $isVacant')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(khatmaId, cycle, slot, readerUid, isVacant);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is VacantAssignment &&
+          other.khatmaId == this.khatmaId &&
+          other.cycle == this.cycle &&
+          other.slot == this.slot &&
+          other.readerUid == this.readerUid &&
+          other.isVacant == this.isVacant);
+}
+
+class VacantAssignmentsCompanion extends UpdateCompanion<VacantAssignment> {
+  final Value<String> khatmaId;
+  final Value<int> cycle;
+  final Value<int> slot;
+  final Value<String?> readerUid;
+  final Value<bool> isVacant;
+  final Value<int> rowid;
+  const VacantAssignmentsCompanion({
+    this.khatmaId = const Value.absent(),
+    this.cycle = const Value.absent(),
+    this.slot = const Value.absent(),
+    this.readerUid = const Value.absent(),
+    this.isVacant = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  VacantAssignmentsCompanion.insert({
+    required String khatmaId,
+    required int cycle,
+    required int slot,
+    this.readerUid = const Value.absent(),
+    required bool isVacant,
+    this.rowid = const Value.absent(),
+  }) : khatmaId = Value(khatmaId),
+       cycle = Value(cycle),
+       slot = Value(slot),
+       isVacant = Value(isVacant);
+  static Insertable<VacantAssignment> custom({
+    Expression<String>? khatmaId,
+    Expression<int>? cycle,
+    Expression<int>? slot,
+    Expression<String>? readerUid,
+    Expression<bool>? isVacant,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (khatmaId != null) 'khatma_id': khatmaId,
+      if (cycle != null) 'cycle': cycle,
+      if (slot != null) 'slot': slot,
+      if (readerUid != null) 'reader_uid': readerUid,
+      if (isVacant != null) 'is_vacant': isVacant,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  VacantAssignmentsCompanion copyWith({
+    Value<String>? khatmaId,
+    Value<int>? cycle,
+    Value<int>? slot,
+    Value<String?>? readerUid,
+    Value<bool>? isVacant,
+    Value<int>? rowid,
+  }) {
+    return VacantAssignmentsCompanion(
+      khatmaId: khatmaId ?? this.khatmaId,
+      cycle: cycle ?? this.cycle,
+      slot: slot ?? this.slot,
+      readerUid: readerUid ?? this.readerUid,
+      isVacant: isVacant ?? this.isVacant,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (khatmaId.present) {
+      map['khatma_id'] = Variable<String>(khatmaId.value);
+    }
+    if (cycle.present) {
+      map['cycle'] = Variable<int>(cycle.value);
+    }
+    if (slot.present) {
+      map['slot'] = Variable<int>(slot.value);
+    }
+    if (readerUid.present) {
+      map['reader_uid'] = Variable<String>(readerUid.value);
+    }
+    if (isVacant.present) {
+      map['is_vacant'] = Variable<bool>(isVacant.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('VacantAssignmentsCompanion(')
+          ..write('khatmaId: $khatmaId, ')
+          ..write('cycle: $cycle, ')
+          ..write('slot: $slot, ')
+          ..write('readerUid: $readerUid, ')
+          ..write('isVacant: $isVacant, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -3881,6 +4858,1069 @@ class StatsCoverageCompanion extends UpdateCompanion<StatsCoverageData> {
   }
 }
 
+class $MemberRosterHeadersTable extends MemberRosterHeaders
+    with TableInfo<$MemberRosterHeadersTable, MemberRosterHeader> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $MemberRosterHeadersTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _khatmaIdMeta = const VerificationMeta(
+    'khatmaId',
+  );
+  @override
+  late final GeneratedColumn<String> khatmaId = GeneratedColumn<String>(
+    'khatma_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _adminIdMeta = const VerificationMeta(
+    'adminId',
+  );
+  @override
+  late final GeneratedColumn<String> adminId = GeneratedColumn<String>(
+    'admin_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<KhatmaType, String> type =
+      GeneratedColumn<String>(
+        'type',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      ).withConverter<KhatmaType>($MemberRosterHeadersTable.$convertertype);
+  static const VerificationMeta _startDateMeta = const VerificationMeta(
+    'startDate',
+  );
+  @override
+  late final GeneratedColumn<DateTime> startDate = GeneratedColumn<DateTime>(
+    'start_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _cyclesPassedMeta = const VerificationMeta(
+    'cyclesPassed',
+  );
+  @override
+  late final GeneratedColumn<int> cyclesPassed = GeneratedColumn<int>(
+    'cycles_passed',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _activeCountMeta = const VerificationMeta(
+    'activeCount',
+  );
+  @override
+  late final GeneratedColumn<int> activeCount = GeneratedColumn<int>(
+    'active_count',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _waitlistCountMeta = const VerificationMeta(
+    'waitlistCount',
+  );
+  @override
+  late final GeneratedColumn<int> waitlistCount = GeneratedColumn<int>(
+    'waitlist_count',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    khatmaId,
+    adminId,
+    type,
+    startDate,
+    cyclesPassed,
+    activeCount,
+    waitlistCount,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'member_roster_headers';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<MemberRosterHeader> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('khatma_id')) {
+      context.handle(
+        _khatmaIdMeta,
+        khatmaId.isAcceptableOrUnknown(data['khatma_id']!, _khatmaIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_khatmaIdMeta);
+    }
+    if (data.containsKey('admin_id')) {
+      context.handle(
+        _adminIdMeta,
+        adminId.isAcceptableOrUnknown(data['admin_id']!, _adminIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_adminIdMeta);
+    }
+    if (data.containsKey('start_date')) {
+      context.handle(
+        _startDateMeta,
+        startDate.isAcceptableOrUnknown(data['start_date']!, _startDateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_startDateMeta);
+    }
+    if (data.containsKey('cycles_passed')) {
+      context.handle(
+        _cyclesPassedMeta,
+        cyclesPassed.isAcceptableOrUnknown(
+          data['cycles_passed']!,
+          _cyclesPassedMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_cyclesPassedMeta);
+    }
+    if (data.containsKey('active_count')) {
+      context.handle(
+        _activeCountMeta,
+        activeCount.isAcceptableOrUnknown(
+          data['active_count']!,
+          _activeCountMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_activeCountMeta);
+    }
+    if (data.containsKey('waitlist_count')) {
+      context.handle(
+        _waitlistCountMeta,
+        waitlistCount.isAcceptableOrUnknown(
+          data['waitlist_count']!,
+          _waitlistCountMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_waitlistCountMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {adminId, khatmaId};
+  @override
+  MemberRosterHeader map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return MemberRosterHeader(
+      khatmaId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}khatma_id'],
+      )!,
+      adminId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}admin_id'],
+      )!,
+      type: $MemberRosterHeadersTable.$convertertype.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}type'],
+        )!,
+      ),
+      startDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}start_date'],
+      )!,
+      cyclesPassed: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}cycles_passed'],
+      )!,
+      activeCount: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}active_count'],
+      )!,
+      waitlistCount: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}waitlist_count'],
+      )!,
+    );
+  }
+
+  @override
+  $MemberRosterHeadersTable createAlias(String alias) {
+    return $MemberRosterHeadersTable(attachedDatabase, alias);
+  }
+
+  static JsonTypeConverter2<KhatmaType, String, String> $convertertype =
+      const EnumNameConverter<KhatmaType>(KhatmaType.values);
+}
+
+class MemberRosterHeader extends DataClass
+    implements Insertable<MemberRosterHeader> {
+  final String khatmaId;
+  final String adminId;
+  final KhatmaType type;
+  final DateTime startDate;
+  final int cyclesPassed;
+  final int activeCount;
+  final int waitlistCount;
+  const MemberRosterHeader({
+    required this.khatmaId,
+    required this.adminId,
+    required this.type,
+    required this.startDate,
+    required this.cyclesPassed,
+    required this.activeCount,
+    required this.waitlistCount,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['khatma_id'] = Variable<String>(khatmaId);
+    map['admin_id'] = Variable<String>(adminId);
+    {
+      map['type'] = Variable<String>(
+        $MemberRosterHeadersTable.$convertertype.toSql(type),
+      );
+    }
+    map['start_date'] = Variable<DateTime>(startDate);
+    map['cycles_passed'] = Variable<int>(cyclesPassed);
+    map['active_count'] = Variable<int>(activeCount);
+    map['waitlist_count'] = Variable<int>(waitlistCount);
+    return map;
+  }
+
+  MemberRosterHeadersCompanion toCompanion(bool nullToAbsent) {
+    return MemberRosterHeadersCompanion(
+      khatmaId: Value(khatmaId),
+      adminId: Value(adminId),
+      type: Value(type),
+      startDate: Value(startDate),
+      cyclesPassed: Value(cyclesPassed),
+      activeCount: Value(activeCount),
+      waitlistCount: Value(waitlistCount),
+    );
+  }
+
+  factory MemberRosterHeader.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return MemberRosterHeader(
+      khatmaId: serializer.fromJson<String>(json['khatmaId']),
+      adminId: serializer.fromJson<String>(json['adminId']),
+      type: $MemberRosterHeadersTable.$convertertype.fromJson(
+        serializer.fromJson<String>(json['type']),
+      ),
+      startDate: serializer.fromJson<DateTime>(json['startDate']),
+      cyclesPassed: serializer.fromJson<int>(json['cyclesPassed']),
+      activeCount: serializer.fromJson<int>(json['activeCount']),
+      waitlistCount: serializer.fromJson<int>(json['waitlistCount']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'khatmaId': serializer.toJson<String>(khatmaId),
+      'adminId': serializer.toJson<String>(adminId),
+      'type': serializer.toJson<String>(
+        $MemberRosterHeadersTable.$convertertype.toJson(type),
+      ),
+      'startDate': serializer.toJson<DateTime>(startDate),
+      'cyclesPassed': serializer.toJson<int>(cyclesPassed),
+      'activeCount': serializer.toJson<int>(activeCount),
+      'waitlistCount': serializer.toJson<int>(waitlistCount),
+    };
+  }
+
+  MemberRosterHeader copyWith({
+    String? khatmaId,
+    String? adminId,
+    KhatmaType? type,
+    DateTime? startDate,
+    int? cyclesPassed,
+    int? activeCount,
+    int? waitlistCount,
+  }) => MemberRosterHeader(
+    khatmaId: khatmaId ?? this.khatmaId,
+    adminId: adminId ?? this.adminId,
+    type: type ?? this.type,
+    startDate: startDate ?? this.startDate,
+    cyclesPassed: cyclesPassed ?? this.cyclesPassed,
+    activeCount: activeCount ?? this.activeCount,
+    waitlistCount: waitlistCount ?? this.waitlistCount,
+  );
+  MemberRosterHeader copyWithCompanion(MemberRosterHeadersCompanion data) {
+    return MemberRosterHeader(
+      khatmaId: data.khatmaId.present ? data.khatmaId.value : this.khatmaId,
+      adminId: data.adminId.present ? data.adminId.value : this.adminId,
+      type: data.type.present ? data.type.value : this.type,
+      startDate: data.startDate.present ? data.startDate.value : this.startDate,
+      cyclesPassed: data.cyclesPassed.present
+          ? data.cyclesPassed.value
+          : this.cyclesPassed,
+      activeCount: data.activeCount.present
+          ? data.activeCount.value
+          : this.activeCount,
+      waitlistCount: data.waitlistCount.present
+          ? data.waitlistCount.value
+          : this.waitlistCount,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MemberRosterHeader(')
+          ..write('khatmaId: $khatmaId, ')
+          ..write('adminId: $adminId, ')
+          ..write('type: $type, ')
+          ..write('startDate: $startDate, ')
+          ..write('cyclesPassed: $cyclesPassed, ')
+          ..write('activeCount: $activeCount, ')
+          ..write('waitlistCount: $waitlistCount')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    khatmaId,
+    adminId,
+    type,
+    startDate,
+    cyclesPassed,
+    activeCount,
+    waitlistCount,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is MemberRosterHeader &&
+          other.khatmaId == this.khatmaId &&
+          other.adminId == this.adminId &&
+          other.type == this.type &&
+          other.startDate == this.startDate &&
+          other.cyclesPassed == this.cyclesPassed &&
+          other.activeCount == this.activeCount &&
+          other.waitlistCount == this.waitlistCount);
+}
+
+class MemberRosterHeadersCompanion extends UpdateCompanion<MemberRosterHeader> {
+  final Value<String> khatmaId;
+  final Value<String> adminId;
+  final Value<KhatmaType> type;
+  final Value<DateTime> startDate;
+  final Value<int> cyclesPassed;
+  final Value<int> activeCount;
+  final Value<int> waitlistCount;
+  final Value<int> rowid;
+  const MemberRosterHeadersCompanion({
+    this.khatmaId = const Value.absent(),
+    this.adminId = const Value.absent(),
+    this.type = const Value.absent(),
+    this.startDate = const Value.absent(),
+    this.cyclesPassed = const Value.absent(),
+    this.activeCount = const Value.absent(),
+    this.waitlistCount = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  MemberRosterHeadersCompanion.insert({
+    required String khatmaId,
+    required String adminId,
+    required KhatmaType type,
+    required DateTime startDate,
+    required int cyclesPassed,
+    required int activeCount,
+    required int waitlistCount,
+    this.rowid = const Value.absent(),
+  }) : khatmaId = Value(khatmaId),
+       adminId = Value(adminId),
+       type = Value(type),
+       startDate = Value(startDate),
+       cyclesPassed = Value(cyclesPassed),
+       activeCount = Value(activeCount),
+       waitlistCount = Value(waitlistCount);
+  static Insertable<MemberRosterHeader> custom({
+    Expression<String>? khatmaId,
+    Expression<String>? adminId,
+    Expression<String>? type,
+    Expression<DateTime>? startDate,
+    Expression<int>? cyclesPassed,
+    Expression<int>? activeCount,
+    Expression<int>? waitlistCount,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (khatmaId != null) 'khatma_id': khatmaId,
+      if (adminId != null) 'admin_id': adminId,
+      if (type != null) 'type': type,
+      if (startDate != null) 'start_date': startDate,
+      if (cyclesPassed != null) 'cycles_passed': cyclesPassed,
+      if (activeCount != null) 'active_count': activeCount,
+      if (waitlistCount != null) 'waitlist_count': waitlistCount,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  MemberRosterHeadersCompanion copyWith({
+    Value<String>? khatmaId,
+    Value<String>? adminId,
+    Value<KhatmaType>? type,
+    Value<DateTime>? startDate,
+    Value<int>? cyclesPassed,
+    Value<int>? activeCount,
+    Value<int>? waitlistCount,
+    Value<int>? rowid,
+  }) {
+    return MemberRosterHeadersCompanion(
+      khatmaId: khatmaId ?? this.khatmaId,
+      adminId: adminId ?? this.adminId,
+      type: type ?? this.type,
+      startDate: startDate ?? this.startDate,
+      cyclesPassed: cyclesPassed ?? this.cyclesPassed,
+      activeCount: activeCount ?? this.activeCount,
+      waitlistCount: waitlistCount ?? this.waitlistCount,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (khatmaId.present) {
+      map['khatma_id'] = Variable<String>(khatmaId.value);
+    }
+    if (adminId.present) {
+      map['admin_id'] = Variable<String>(adminId.value);
+    }
+    if (type.present) {
+      map['type'] = Variable<String>(
+        $MemberRosterHeadersTable.$convertertype.toSql(type.value),
+      );
+    }
+    if (startDate.present) {
+      map['start_date'] = Variable<DateTime>(startDate.value);
+    }
+    if (cyclesPassed.present) {
+      map['cycles_passed'] = Variable<int>(cyclesPassed.value);
+    }
+    if (activeCount.present) {
+      map['active_count'] = Variable<int>(activeCount.value);
+    }
+    if (waitlistCount.present) {
+      map['waitlist_count'] = Variable<int>(waitlistCount.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MemberRosterHeadersCompanion(')
+          ..write('khatmaId: $khatmaId, ')
+          ..write('adminId: $adminId, ')
+          ..write('type: $type, ')
+          ..write('startDate: $startDate, ')
+          ..write('cyclesPassed: $cyclesPassed, ')
+          ..write('activeCount: $activeCount, ')
+          ..write('waitlistCount: $waitlistCount, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $MemberRosterEntriesTable extends MemberRosterEntries
+    with TableInfo<$MemberRosterEntriesTable, MemberRosterEntry> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $MemberRosterEntriesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _khatmaIdMeta = const VerificationMeta(
+    'khatmaId',
+  );
+  @override
+  late final GeneratedColumn<String> khatmaId = GeneratedColumn<String>(
+    'khatma_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _adminIdMeta = const VerificationMeta(
+    'adminId',
+  );
+  @override
+  late final GeneratedColumn<String> adminId = GeneratedColumn<String>(
+    'admin_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _uidMeta = const VerificationMeta('uid');
+  @override
+  late final GeneratedColumn<String> uid = GeneratedColumn<String>(
+    'uid',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _displayNameMeta = const VerificationMeta(
+    'displayName',
+  );
+  @override
+  late final GeneratedColumn<String> displayName = GeneratedColumn<String>(
+    'display_name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _roleMeta = const VerificationMeta('role');
+  @override
+  late final GeneratedColumn<String> role = GeneratedColumn<String>(
+    'role',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _standbyMeta = const VerificationMeta(
+    'standby',
+  );
+  @override
+  late final GeneratedColumn<bool> standby = GeneratedColumn<bool>(
+    'standby',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("standby" IN (0, 1))',
+    ),
+  );
+  static const VerificationMeta _slotMeta = const VerificationMeta('slot');
+  @override
+  late final GeneratedColumn<int> slot = GeneratedColumn<int>(
+    'slot',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _joinedAtMeta = const VerificationMeta(
+    'joinedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> joinedAt = GeneratedColumn<DateTime>(
+    'joined_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _completedReadingsMeta = const VerificationMeta(
+    'completedReadings',
+  );
+  @override
+  late final GeneratedColumn<int> completedReadings = GeneratedColumn<int>(
+    'completed_readings',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    khatmaId,
+    adminId,
+    uid,
+    displayName,
+    role,
+    standby,
+    slot,
+    joinedAt,
+    completedReadings,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'member_roster_entries';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<MemberRosterEntry> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('khatma_id')) {
+      context.handle(
+        _khatmaIdMeta,
+        khatmaId.isAcceptableOrUnknown(data['khatma_id']!, _khatmaIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_khatmaIdMeta);
+    }
+    if (data.containsKey('admin_id')) {
+      context.handle(
+        _adminIdMeta,
+        adminId.isAcceptableOrUnknown(data['admin_id']!, _adminIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_adminIdMeta);
+    }
+    if (data.containsKey('uid')) {
+      context.handle(
+        _uidMeta,
+        uid.isAcceptableOrUnknown(data['uid']!, _uidMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_uidMeta);
+    }
+    if (data.containsKey('display_name')) {
+      context.handle(
+        _displayNameMeta,
+        displayName.isAcceptableOrUnknown(
+          data['display_name']!,
+          _displayNameMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_displayNameMeta);
+    }
+    if (data.containsKey('role')) {
+      context.handle(
+        _roleMeta,
+        role.isAcceptableOrUnknown(data['role']!, _roleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_roleMeta);
+    }
+    if (data.containsKey('standby')) {
+      context.handle(
+        _standbyMeta,
+        standby.isAcceptableOrUnknown(data['standby']!, _standbyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_standbyMeta);
+    }
+    if (data.containsKey('slot')) {
+      context.handle(
+        _slotMeta,
+        slot.isAcceptableOrUnknown(data['slot']!, _slotMeta),
+      );
+    }
+    if (data.containsKey('joined_at')) {
+      context.handle(
+        _joinedAtMeta,
+        joinedAt.isAcceptableOrUnknown(data['joined_at']!, _joinedAtMeta),
+      );
+    }
+    if (data.containsKey('completed_readings')) {
+      context.handle(
+        _completedReadingsMeta,
+        completedReadings.isAcceptableOrUnknown(
+          data['completed_readings']!,
+          _completedReadingsMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_completedReadingsMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {adminId, khatmaId, uid};
+  @override
+  MemberRosterEntry map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return MemberRosterEntry(
+      khatmaId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}khatma_id'],
+      )!,
+      adminId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}admin_id'],
+      )!,
+      uid: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}uid'],
+      )!,
+      displayName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}display_name'],
+      )!,
+      role: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}role'],
+      )!,
+      standby: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}standby'],
+      )!,
+      slot: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}slot'],
+      ),
+      joinedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}joined_at'],
+      ),
+      completedReadings: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}completed_readings'],
+      )!,
+    );
+  }
+
+  @override
+  $MemberRosterEntriesTable createAlias(String alias) {
+    return $MemberRosterEntriesTable(attachedDatabase, alias);
+  }
+}
+
+class MemberRosterEntry extends DataClass
+    implements Insertable<MemberRosterEntry> {
+  final String khatmaId;
+  final String adminId;
+  final String uid;
+  final String displayName;
+  final String role;
+  final bool standby;
+  final int? slot;
+  final DateTime? joinedAt;
+  final int completedReadings;
+  const MemberRosterEntry({
+    required this.khatmaId,
+    required this.adminId,
+    required this.uid,
+    required this.displayName,
+    required this.role,
+    required this.standby,
+    this.slot,
+    this.joinedAt,
+    required this.completedReadings,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['khatma_id'] = Variable<String>(khatmaId);
+    map['admin_id'] = Variable<String>(adminId);
+    map['uid'] = Variable<String>(uid);
+    map['display_name'] = Variable<String>(displayName);
+    map['role'] = Variable<String>(role);
+    map['standby'] = Variable<bool>(standby);
+    if (!nullToAbsent || slot != null) {
+      map['slot'] = Variable<int>(slot);
+    }
+    if (!nullToAbsent || joinedAt != null) {
+      map['joined_at'] = Variable<DateTime>(joinedAt);
+    }
+    map['completed_readings'] = Variable<int>(completedReadings);
+    return map;
+  }
+
+  MemberRosterEntriesCompanion toCompanion(bool nullToAbsent) {
+    return MemberRosterEntriesCompanion(
+      khatmaId: Value(khatmaId),
+      adminId: Value(adminId),
+      uid: Value(uid),
+      displayName: Value(displayName),
+      role: Value(role),
+      standby: Value(standby),
+      slot: slot == null && nullToAbsent ? const Value.absent() : Value(slot),
+      joinedAt: joinedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(joinedAt),
+      completedReadings: Value(completedReadings),
+    );
+  }
+
+  factory MemberRosterEntry.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return MemberRosterEntry(
+      khatmaId: serializer.fromJson<String>(json['khatmaId']),
+      adminId: serializer.fromJson<String>(json['adminId']),
+      uid: serializer.fromJson<String>(json['uid']),
+      displayName: serializer.fromJson<String>(json['displayName']),
+      role: serializer.fromJson<String>(json['role']),
+      standby: serializer.fromJson<bool>(json['standby']),
+      slot: serializer.fromJson<int?>(json['slot']),
+      joinedAt: serializer.fromJson<DateTime?>(json['joinedAt']),
+      completedReadings: serializer.fromJson<int>(json['completedReadings']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'khatmaId': serializer.toJson<String>(khatmaId),
+      'adminId': serializer.toJson<String>(adminId),
+      'uid': serializer.toJson<String>(uid),
+      'displayName': serializer.toJson<String>(displayName),
+      'role': serializer.toJson<String>(role),
+      'standby': serializer.toJson<bool>(standby),
+      'slot': serializer.toJson<int?>(slot),
+      'joinedAt': serializer.toJson<DateTime?>(joinedAt),
+      'completedReadings': serializer.toJson<int>(completedReadings),
+    };
+  }
+
+  MemberRosterEntry copyWith({
+    String? khatmaId,
+    String? adminId,
+    String? uid,
+    String? displayName,
+    String? role,
+    bool? standby,
+    Value<int?> slot = const Value.absent(),
+    Value<DateTime?> joinedAt = const Value.absent(),
+    int? completedReadings,
+  }) => MemberRosterEntry(
+    khatmaId: khatmaId ?? this.khatmaId,
+    adminId: adminId ?? this.adminId,
+    uid: uid ?? this.uid,
+    displayName: displayName ?? this.displayName,
+    role: role ?? this.role,
+    standby: standby ?? this.standby,
+    slot: slot.present ? slot.value : this.slot,
+    joinedAt: joinedAt.present ? joinedAt.value : this.joinedAt,
+    completedReadings: completedReadings ?? this.completedReadings,
+  );
+  MemberRosterEntry copyWithCompanion(MemberRosterEntriesCompanion data) {
+    return MemberRosterEntry(
+      khatmaId: data.khatmaId.present ? data.khatmaId.value : this.khatmaId,
+      adminId: data.adminId.present ? data.adminId.value : this.adminId,
+      uid: data.uid.present ? data.uid.value : this.uid,
+      displayName: data.displayName.present
+          ? data.displayName.value
+          : this.displayName,
+      role: data.role.present ? data.role.value : this.role,
+      standby: data.standby.present ? data.standby.value : this.standby,
+      slot: data.slot.present ? data.slot.value : this.slot,
+      joinedAt: data.joinedAt.present ? data.joinedAt.value : this.joinedAt,
+      completedReadings: data.completedReadings.present
+          ? data.completedReadings.value
+          : this.completedReadings,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MemberRosterEntry(')
+          ..write('khatmaId: $khatmaId, ')
+          ..write('adminId: $adminId, ')
+          ..write('uid: $uid, ')
+          ..write('displayName: $displayName, ')
+          ..write('role: $role, ')
+          ..write('standby: $standby, ')
+          ..write('slot: $slot, ')
+          ..write('joinedAt: $joinedAt, ')
+          ..write('completedReadings: $completedReadings')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    khatmaId,
+    adminId,
+    uid,
+    displayName,
+    role,
+    standby,
+    slot,
+    joinedAt,
+    completedReadings,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is MemberRosterEntry &&
+          other.khatmaId == this.khatmaId &&
+          other.adminId == this.adminId &&
+          other.uid == this.uid &&
+          other.displayName == this.displayName &&
+          other.role == this.role &&
+          other.standby == this.standby &&
+          other.slot == this.slot &&
+          other.joinedAt == this.joinedAt &&
+          other.completedReadings == this.completedReadings);
+}
+
+class MemberRosterEntriesCompanion extends UpdateCompanion<MemberRosterEntry> {
+  final Value<String> khatmaId;
+  final Value<String> adminId;
+  final Value<String> uid;
+  final Value<String> displayName;
+  final Value<String> role;
+  final Value<bool> standby;
+  final Value<int?> slot;
+  final Value<DateTime?> joinedAt;
+  final Value<int> completedReadings;
+  final Value<int> rowid;
+  const MemberRosterEntriesCompanion({
+    this.khatmaId = const Value.absent(),
+    this.adminId = const Value.absent(),
+    this.uid = const Value.absent(),
+    this.displayName = const Value.absent(),
+    this.role = const Value.absent(),
+    this.standby = const Value.absent(),
+    this.slot = const Value.absent(),
+    this.joinedAt = const Value.absent(),
+    this.completedReadings = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  MemberRosterEntriesCompanion.insert({
+    required String khatmaId,
+    required String adminId,
+    required String uid,
+    required String displayName,
+    required String role,
+    required bool standby,
+    this.slot = const Value.absent(),
+    this.joinedAt = const Value.absent(),
+    required int completedReadings,
+    this.rowid = const Value.absent(),
+  }) : khatmaId = Value(khatmaId),
+       adminId = Value(adminId),
+       uid = Value(uid),
+       displayName = Value(displayName),
+       role = Value(role),
+       standby = Value(standby),
+       completedReadings = Value(completedReadings);
+  static Insertable<MemberRosterEntry> custom({
+    Expression<String>? khatmaId,
+    Expression<String>? adminId,
+    Expression<String>? uid,
+    Expression<String>? displayName,
+    Expression<String>? role,
+    Expression<bool>? standby,
+    Expression<int>? slot,
+    Expression<DateTime>? joinedAt,
+    Expression<int>? completedReadings,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (khatmaId != null) 'khatma_id': khatmaId,
+      if (adminId != null) 'admin_id': adminId,
+      if (uid != null) 'uid': uid,
+      if (displayName != null) 'display_name': displayName,
+      if (role != null) 'role': role,
+      if (standby != null) 'standby': standby,
+      if (slot != null) 'slot': slot,
+      if (joinedAt != null) 'joined_at': joinedAt,
+      if (completedReadings != null) 'completed_readings': completedReadings,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  MemberRosterEntriesCompanion copyWith({
+    Value<String>? khatmaId,
+    Value<String>? adminId,
+    Value<String>? uid,
+    Value<String>? displayName,
+    Value<String>? role,
+    Value<bool>? standby,
+    Value<int?>? slot,
+    Value<DateTime?>? joinedAt,
+    Value<int>? completedReadings,
+    Value<int>? rowid,
+  }) {
+    return MemberRosterEntriesCompanion(
+      khatmaId: khatmaId ?? this.khatmaId,
+      adminId: adminId ?? this.adminId,
+      uid: uid ?? this.uid,
+      displayName: displayName ?? this.displayName,
+      role: role ?? this.role,
+      standby: standby ?? this.standby,
+      slot: slot ?? this.slot,
+      joinedAt: joinedAt ?? this.joinedAt,
+      completedReadings: completedReadings ?? this.completedReadings,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (khatmaId.present) {
+      map['khatma_id'] = Variable<String>(khatmaId.value);
+    }
+    if (adminId.present) {
+      map['admin_id'] = Variable<String>(adminId.value);
+    }
+    if (uid.present) {
+      map['uid'] = Variable<String>(uid.value);
+    }
+    if (displayName.present) {
+      map['display_name'] = Variable<String>(displayName.value);
+    }
+    if (role.present) {
+      map['role'] = Variable<String>(role.value);
+    }
+    if (standby.present) {
+      map['standby'] = Variable<bool>(standby.value);
+    }
+    if (slot.present) {
+      map['slot'] = Variable<int>(slot.value);
+    }
+    if (joinedAt.present) {
+      map['joined_at'] = Variable<DateTime>(joinedAt.value);
+    }
+    if (completedReadings.present) {
+      map['completed_readings'] = Variable<int>(completedReadings.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MemberRosterEntriesCompanion(')
+          ..write('khatmaId: $khatmaId, ')
+          ..write('adminId: $adminId, ')
+          ..write('uid: $uid, ')
+          ..write('displayName: $displayName, ')
+          ..write('role: $role, ')
+          ..write('standby: $standby, ')
+          ..write('slot: $slot, ')
+          ..write('joinedAt: $joinedAt, ')
+          ..write('completedReadings: $completedReadings, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class $AppSettingsTable extends AppSettings
     with TableInfo<$AppSettingsTable, AppSetting> {
   @override
@@ -4089,6 +6129,329 @@ class AppSettingsCompanion extends UpdateCompanion<AppSetting> {
   }
 }
 
+class $DuaAcknowledgementsTable extends DuaAcknowledgements
+    with TableInfo<$DuaAcknowledgementsTable, DuaAcknowledgement> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $DuaAcknowledgementsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _uidMeta = const VerificationMeta('uid');
+  @override
+  late final GeneratedColumn<String> uid = GeneratedColumn<String>(
+    'uid',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _khatmaIdMeta = const VerificationMeta(
+    'khatmaId',
+  );
+  @override
+  late final GeneratedColumn<String> khatmaId = GeneratedColumn<String>(
+    'khatma_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _cycleMeta = const VerificationMeta('cycle');
+  @override
+  late final GeneratedColumn<int> cycle = GeneratedColumn<int>(
+    'cycle',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<DuaTrigger, String> triggerType =
+      GeneratedColumn<String>(
+        'trigger_type',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      ).withConverter<DuaTrigger>(
+        $DuaAcknowledgementsTable.$convertertriggerType,
+      );
+  @override
+  List<GeneratedColumn> get $columns => [uid, khatmaId, cycle, triggerType];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'dua_acknowledgements';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<DuaAcknowledgement> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('uid')) {
+      context.handle(
+        _uidMeta,
+        uid.isAcceptableOrUnknown(data['uid']!, _uidMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_uidMeta);
+    }
+    if (data.containsKey('khatma_id')) {
+      context.handle(
+        _khatmaIdMeta,
+        khatmaId.isAcceptableOrUnknown(data['khatma_id']!, _khatmaIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_khatmaIdMeta);
+    }
+    if (data.containsKey('cycle')) {
+      context.handle(
+        _cycleMeta,
+        cycle.isAcceptableOrUnknown(data['cycle']!, _cycleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_cycleMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {uid, khatmaId, cycle, triggerType};
+  @override
+  DuaAcknowledgement map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return DuaAcknowledgement(
+      uid: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}uid'],
+      )!,
+      khatmaId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}khatma_id'],
+      )!,
+      cycle: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}cycle'],
+      )!,
+      triggerType: $DuaAcknowledgementsTable.$convertertriggerType.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}trigger_type'],
+        )!,
+      ),
+    );
+  }
+
+  @override
+  $DuaAcknowledgementsTable createAlias(String alias) {
+    return $DuaAcknowledgementsTable(attachedDatabase, alias);
+  }
+
+  static JsonTypeConverter2<DuaTrigger, String, String> $convertertriggerType =
+      const EnumNameConverter<DuaTrigger>(DuaTrigger.values);
+}
+
+class DuaAcknowledgement extends DataClass
+    implements Insertable<DuaAcknowledgement> {
+  final String uid;
+  final String khatmaId;
+  final int cycle;
+  final DuaTrigger triggerType;
+  const DuaAcknowledgement({
+    required this.uid,
+    required this.khatmaId,
+    required this.cycle,
+    required this.triggerType,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['uid'] = Variable<String>(uid);
+    map['khatma_id'] = Variable<String>(khatmaId);
+    map['cycle'] = Variable<int>(cycle);
+    {
+      map['trigger_type'] = Variable<String>(
+        $DuaAcknowledgementsTable.$convertertriggerType.toSql(triggerType),
+      );
+    }
+    return map;
+  }
+
+  DuaAcknowledgementsCompanion toCompanion(bool nullToAbsent) {
+    return DuaAcknowledgementsCompanion(
+      uid: Value(uid),
+      khatmaId: Value(khatmaId),
+      cycle: Value(cycle),
+      triggerType: Value(triggerType),
+    );
+  }
+
+  factory DuaAcknowledgement.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return DuaAcknowledgement(
+      uid: serializer.fromJson<String>(json['uid']),
+      khatmaId: serializer.fromJson<String>(json['khatmaId']),
+      cycle: serializer.fromJson<int>(json['cycle']),
+      triggerType: $DuaAcknowledgementsTable.$convertertriggerType.fromJson(
+        serializer.fromJson<String>(json['triggerType']),
+      ),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'uid': serializer.toJson<String>(uid),
+      'khatmaId': serializer.toJson<String>(khatmaId),
+      'cycle': serializer.toJson<int>(cycle),
+      'triggerType': serializer.toJson<String>(
+        $DuaAcknowledgementsTable.$convertertriggerType.toJson(triggerType),
+      ),
+    };
+  }
+
+  DuaAcknowledgement copyWith({
+    String? uid,
+    String? khatmaId,
+    int? cycle,
+    DuaTrigger? triggerType,
+  }) => DuaAcknowledgement(
+    uid: uid ?? this.uid,
+    khatmaId: khatmaId ?? this.khatmaId,
+    cycle: cycle ?? this.cycle,
+    triggerType: triggerType ?? this.triggerType,
+  );
+  DuaAcknowledgement copyWithCompanion(DuaAcknowledgementsCompanion data) {
+    return DuaAcknowledgement(
+      uid: data.uid.present ? data.uid.value : this.uid,
+      khatmaId: data.khatmaId.present ? data.khatmaId.value : this.khatmaId,
+      cycle: data.cycle.present ? data.cycle.value : this.cycle,
+      triggerType: data.triggerType.present
+          ? data.triggerType.value
+          : this.triggerType,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DuaAcknowledgement(')
+          ..write('uid: $uid, ')
+          ..write('khatmaId: $khatmaId, ')
+          ..write('cycle: $cycle, ')
+          ..write('triggerType: $triggerType')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(uid, khatmaId, cycle, triggerType);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is DuaAcknowledgement &&
+          other.uid == this.uid &&
+          other.khatmaId == this.khatmaId &&
+          other.cycle == this.cycle &&
+          other.triggerType == this.triggerType);
+}
+
+class DuaAcknowledgementsCompanion extends UpdateCompanion<DuaAcknowledgement> {
+  final Value<String> uid;
+  final Value<String> khatmaId;
+  final Value<int> cycle;
+  final Value<DuaTrigger> triggerType;
+  final Value<int> rowid;
+  const DuaAcknowledgementsCompanion({
+    this.uid = const Value.absent(),
+    this.khatmaId = const Value.absent(),
+    this.cycle = const Value.absent(),
+    this.triggerType = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  DuaAcknowledgementsCompanion.insert({
+    required String uid,
+    required String khatmaId,
+    required int cycle,
+    required DuaTrigger triggerType,
+    this.rowid = const Value.absent(),
+  }) : uid = Value(uid),
+       khatmaId = Value(khatmaId),
+       cycle = Value(cycle),
+       triggerType = Value(triggerType);
+  static Insertable<DuaAcknowledgement> custom({
+    Expression<String>? uid,
+    Expression<String>? khatmaId,
+    Expression<int>? cycle,
+    Expression<String>? triggerType,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (uid != null) 'uid': uid,
+      if (khatmaId != null) 'khatma_id': khatmaId,
+      if (cycle != null) 'cycle': cycle,
+      if (triggerType != null) 'trigger_type': triggerType,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  DuaAcknowledgementsCompanion copyWith({
+    Value<String>? uid,
+    Value<String>? khatmaId,
+    Value<int>? cycle,
+    Value<DuaTrigger>? triggerType,
+    Value<int>? rowid,
+  }) {
+    return DuaAcknowledgementsCompanion(
+      uid: uid ?? this.uid,
+      khatmaId: khatmaId ?? this.khatmaId,
+      cycle: cycle ?? this.cycle,
+      triggerType: triggerType ?? this.triggerType,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (uid.present) {
+      map['uid'] = Variable<String>(uid.value);
+    }
+    if (khatmaId.present) {
+      map['khatma_id'] = Variable<String>(khatmaId.value);
+    }
+    if (cycle.present) {
+      map['cycle'] = Variable<int>(cycle.value);
+    }
+    if (triggerType.present) {
+      map['trigger_type'] = Variable<String>(
+        $DuaAcknowledgementsTable.$convertertriggerType.toSql(
+          triggerType.value,
+        ),
+      );
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DuaAcknowledgementsCompanion(')
+          ..write('uid: $uid, ')
+          ..write('khatmaId: $khatmaId, ')
+          ..write('cycle: $cycle, ')
+          ..write('triggerType: $triggerType, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$KhatmaDatabase extends GeneratedDatabase {
   _$KhatmaDatabase(QueryExecutor e) : super(e);
   $KhatmaDatabaseManager get managers => $KhatmaDatabaseManager(this);
@@ -4097,6 +6460,8 @@ abstract class _$KhatmaDatabase extends GeneratedDatabase {
   late final $KhatmaMembersTable khatmaMembers = $KhatmaMembersTable(this);
   late final $KhatmaProfilesTable khatmaProfiles = $KhatmaProfilesTable(this);
   late final $HomeReadingsTable homeReadings = $HomeReadingsTable(this);
+  late final $VacantAssignmentsTable vacantAssignments =
+      $VacantAssignmentsTable(this);
   late final $WirdJournalsTable wirdJournals = $WirdJournalsTable(this);
   late final $AccountProfilesTable accountProfiles = $AccountProfilesTable(
     this,
@@ -4106,7 +6471,13 @@ abstract class _$KhatmaDatabase extends GeneratedDatabase {
   );
   late final $StatsReadingsTable statsReadings = $StatsReadingsTable(this);
   late final $StatsCoverageTable statsCoverage = $StatsCoverageTable(this);
+  late final $MemberRosterHeadersTable memberRosterHeaders =
+      $MemberRosterHeadersTable(this);
+  late final $MemberRosterEntriesTable memberRosterEntries =
+      $MemberRosterEntriesTable(this);
   late final $AppSettingsTable appSettings = $AppSettingsTable(this);
+  late final $DuaAcknowledgementsTable duaAcknowledgements =
+      $DuaAcknowledgementsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -4117,12 +6488,16 @@ abstract class _$KhatmaDatabase extends GeneratedDatabase {
     khatmaMembers,
     khatmaProfiles,
     homeReadings,
+    vacantAssignments,
     wirdJournals,
     accountProfiles,
     statsAssignments,
     statsReadings,
     statsCoverage,
+    memberRosterHeaders,
+    memberRosterEntries,
     appSettings,
+    duaAcknowledgements,
   ];
 }
 
@@ -4134,6 +6509,15 @@ typedef $$KhatmasTableTableCreateCompanionBuilder =
       required KhatmaGender gender,
       required String adminId,
       required DateTime startDate,
+      Value<int?> scheduleVersion,
+      Value<String?> scheduleCity,
+      Value<double?> scheduleLatitude,
+      Value<double?> scheduleLongitude,
+      Value<String?> scheduleTimezoneId,
+      Value<String?> scheduleMethod,
+      Value<DateTime?> scheduleDate,
+      Value<DateTime?> firstStartUtc,
+      Value<DateTime?> firstEndUtc,
       required String joinCode,
       Value<String?> pinnedNote,
       required int maxMembers,
@@ -4149,6 +6533,15 @@ typedef $$KhatmasTableTableUpdateCompanionBuilder =
       Value<KhatmaGender> gender,
       Value<String> adminId,
       Value<DateTime> startDate,
+      Value<int?> scheduleVersion,
+      Value<String?> scheduleCity,
+      Value<double?> scheduleLatitude,
+      Value<double?> scheduleLongitude,
+      Value<String?> scheduleTimezoneId,
+      Value<String?> scheduleMethod,
+      Value<DateTime?> scheduleDate,
+      Value<DateTime?> firstStartUtc,
+      Value<DateTime?> firstEndUtc,
       Value<String> joinCode,
       Value<String?> pinnedNote,
       Value<int> maxMembers,
@@ -4215,6 +6608,27 @@ final class $$KhatmasTableTableReferences
       manager.$state.copyWith(prefetchedData: cache),
     );
   }
+
+  static MultiTypedResultKey<$VacantAssignmentsTable, List<VacantAssignment>>
+  _vacantAssignmentsRefsTable(_$KhatmaDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.vacantAssignments,
+        aliasName: 'khatmas_table__id__vacant_assignments__khatma_id',
+      );
+
+  $$VacantAssignmentsTableProcessedTableManager get vacantAssignmentsRefs {
+    final manager = $$VacantAssignmentsTableTableManager(
+      $_db,
+      $_db.vacantAssignments,
+    ).filter((f) => f.khatmaId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _vacantAssignmentsRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
 }
 
 class $$KhatmasTableTableFilterComposer
@@ -4255,6 +6669,51 @@ class $$KhatmasTableTableFilterComposer
 
   ColumnFilters<DateTime> get startDate => $composableBuilder(
     column: $table.startDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get scheduleVersion => $composableBuilder(
+    column: $table.scheduleVersion,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get scheduleCity => $composableBuilder(
+    column: $table.scheduleCity,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get scheduleLatitude => $composableBuilder(
+    column: $table.scheduleLatitude,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get scheduleLongitude => $composableBuilder(
+    column: $table.scheduleLongitude,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get scheduleTimezoneId => $composableBuilder(
+    column: $table.scheduleTimezoneId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get scheduleMethod => $composableBuilder(
+    column: $table.scheduleMethod,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get scheduleDate => $composableBuilder(
+    column: $table.scheduleDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get firstStartUtc => $composableBuilder(
+    column: $table.firstStartUtc,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get firstEndUtc => $composableBuilder(
+    column: $table.firstEndUtc,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -4358,6 +6817,31 @@ class $$KhatmasTableTableFilterComposer
     );
     return f(composer);
   }
+
+  Expression<bool> vacantAssignmentsRefs(
+    Expression<bool> Function($$VacantAssignmentsTableFilterComposer f) f,
+  ) {
+    final $$VacantAssignmentsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.vacantAssignments,
+      getReferencedColumn: (t) => t.khatmaId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$VacantAssignmentsTableFilterComposer(
+            $db: $db,
+            $table: $db.vacantAssignments,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$KhatmasTableTableOrderingComposer
@@ -4396,6 +6880,51 @@ class $$KhatmasTableTableOrderingComposer
 
   ColumnOrderings<DateTime> get startDate => $composableBuilder(
     column: $table.startDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get scheduleVersion => $composableBuilder(
+    column: $table.scheduleVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get scheduleCity => $composableBuilder(
+    column: $table.scheduleCity,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get scheduleLatitude => $composableBuilder(
+    column: $table.scheduleLatitude,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get scheduleLongitude => $composableBuilder(
+    column: $table.scheduleLongitude,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get scheduleTimezoneId => $composableBuilder(
+    column: $table.scheduleTimezoneId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get scheduleMethod => $composableBuilder(
+    column: $table.scheduleMethod,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get scheduleDate => $composableBuilder(
+    column: $table.scheduleDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get firstStartUtc => $composableBuilder(
+    column: $table.firstStartUtc,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get firstEndUtc => $composableBuilder(
+    column: $table.firstEndUtc,
     builder: (column) => ColumnOrderings(column),
   );
 
@@ -4451,6 +6980,51 @@ class $$KhatmasTableTableAnnotationComposer
 
   GeneratedColumn<DateTime> get startDate =>
       $composableBuilder(column: $table.startDate, builder: (column) => column);
+
+  GeneratedColumn<int> get scheduleVersion => $composableBuilder(
+    column: $table.scheduleVersion,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get scheduleCity => $composableBuilder(
+    column: $table.scheduleCity,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get scheduleLatitude => $composableBuilder(
+    column: $table.scheduleLatitude,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get scheduleLongitude => $composableBuilder(
+    column: $table.scheduleLongitude,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get scheduleTimezoneId => $composableBuilder(
+    column: $table.scheduleTimezoneId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get scheduleMethod => $composableBuilder(
+    column: $table.scheduleMethod,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get scheduleDate => $composableBuilder(
+    column: $table.scheduleDate,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get firstStartUtc => $composableBuilder(
+    column: $table.firstStartUtc,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get firstEndUtc => $composableBuilder(
+    column: $table.firstEndUtc,
+    builder: (column) => column,
+  );
 
   GeneratedColumn<String> get joinCode =>
       $composableBuilder(column: $table.joinCode, builder: (column) => column);
@@ -4545,6 +7119,32 @@ class $$KhatmasTableTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> vacantAssignmentsRefs<T extends Object>(
+    Expression<T> Function($$VacantAssignmentsTableAnnotationComposer a) f,
+  ) {
+    final $$VacantAssignmentsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.vacantAssignments,
+          getReferencedColumn: (t) => t.khatmaId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$VacantAssignmentsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.vacantAssignments,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
 }
 
 class $$KhatmasTableTableTableManager
@@ -4564,6 +7164,7 @@ class $$KhatmasTableTableTableManager
             bool khatmaSlotsRefs,
             bool khatmaMembersRefs,
             bool homeReadingsRefs,
+            bool vacantAssignmentsRefs,
           })
         > {
   $$KhatmasTableTableTableManager(_$KhatmaDatabase db, $KhatmasTableTable table)
@@ -4585,6 +7186,15 @@ class $$KhatmasTableTableTableManager
                 Value<KhatmaGender> gender = const Value.absent(),
                 Value<String> adminId = const Value.absent(),
                 Value<DateTime> startDate = const Value.absent(),
+                Value<int?> scheduleVersion = const Value.absent(),
+                Value<String?> scheduleCity = const Value.absent(),
+                Value<double?> scheduleLatitude = const Value.absent(),
+                Value<double?> scheduleLongitude = const Value.absent(),
+                Value<String?> scheduleTimezoneId = const Value.absent(),
+                Value<String?> scheduleMethod = const Value.absent(),
+                Value<DateTime?> scheduleDate = const Value.absent(),
+                Value<DateTime?> firstStartUtc = const Value.absent(),
+                Value<DateTime?> firstEndUtc = const Value.absent(),
                 Value<String> joinCode = const Value.absent(),
                 Value<String?> pinnedNote = const Value.absent(),
                 Value<int> maxMembers = const Value.absent(),
@@ -4598,6 +7208,15 @@ class $$KhatmasTableTableTableManager
                 gender: gender,
                 adminId: adminId,
                 startDate: startDate,
+                scheduleVersion: scheduleVersion,
+                scheduleCity: scheduleCity,
+                scheduleLatitude: scheduleLatitude,
+                scheduleLongitude: scheduleLongitude,
+                scheduleTimezoneId: scheduleTimezoneId,
+                scheduleMethod: scheduleMethod,
+                scheduleDate: scheduleDate,
+                firstStartUtc: firstStartUtc,
+                firstEndUtc: firstEndUtc,
                 joinCode: joinCode,
                 pinnedNote: pinnedNote,
                 maxMembers: maxMembers,
@@ -4613,6 +7232,15 @@ class $$KhatmasTableTableTableManager
                 required KhatmaGender gender,
                 required String adminId,
                 required DateTime startDate,
+                Value<int?> scheduleVersion = const Value.absent(),
+                Value<String?> scheduleCity = const Value.absent(),
+                Value<double?> scheduleLatitude = const Value.absent(),
+                Value<double?> scheduleLongitude = const Value.absent(),
+                Value<String?> scheduleTimezoneId = const Value.absent(),
+                Value<String?> scheduleMethod = const Value.absent(),
+                Value<DateTime?> scheduleDate = const Value.absent(),
+                Value<DateTime?> firstStartUtc = const Value.absent(),
+                Value<DateTime?> firstEndUtc = const Value.absent(),
                 required String joinCode,
                 Value<String?> pinnedNote = const Value.absent(),
                 required int maxMembers,
@@ -4626,6 +7254,15 @@ class $$KhatmasTableTableTableManager
                 gender: gender,
                 adminId: adminId,
                 startDate: startDate,
+                scheduleVersion: scheduleVersion,
+                scheduleCity: scheduleCity,
+                scheduleLatitude: scheduleLatitude,
+                scheduleLongitude: scheduleLongitude,
+                scheduleTimezoneId: scheduleTimezoneId,
+                scheduleMethod: scheduleMethod,
+                scheduleDate: scheduleDate,
+                firstStartUtc: firstStartUtc,
+                firstEndUtc: firstEndUtc,
                 joinCode: joinCode,
                 pinnedNote: pinnedNote,
                 maxMembers: maxMembers,
@@ -4646,6 +7283,7 @@ class $$KhatmasTableTableTableManager
                 khatmaSlotsRefs = false,
                 khatmaMembersRefs = false,
                 homeReadingsRefs = false,
+                vacantAssignmentsRefs = false,
               }) {
                 return PrefetchHooks(
                   db: db,
@@ -4653,6 +7291,7 @@ class $$KhatmasTableTableTableManager
                     if (khatmaSlotsRefs) db.khatmaSlots,
                     if (khatmaMembersRefs) db.khatmaMembers,
                     if (homeReadingsRefs) db.homeReadings,
+                    if (vacantAssignmentsRefs) db.vacantAssignments,
                   ],
                   addJoins: null,
                   getPrefetchedDataCallback: (items) async {
@@ -4717,6 +7356,26 @@ class $$KhatmasTableTableTableManager
                           referencedColumn: 'khatma_id',
                           typedResults: items,
                         ),
+                      if (vacantAssignmentsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          KhatmasTableData,
+                          $KhatmasTableTable,
+                          VacantAssignment,
+                          $VacantAssignmentsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$KhatmasTableTableReferences
+                              ._vacantAssignmentsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$KhatmasTableTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).vacantAssignmentsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'khatma_id',
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -4741,6 +7400,7 @@ typedef $$KhatmasTableTableProcessedTableManager =
         bool khatmaSlotsRefs,
         bool khatmaMembersRefs,
         bool homeReadingsRefs,
+        bool vacantAssignmentsRefs,
       })
     >;
 typedef $$KhatmaSlotsTableCreateCompanionBuilder =
@@ -5545,13 +8205,15 @@ typedef $$KhatmaProfilesTableProcessedTableManager =
 typedef $$HomeReadingsTableCreateCompanionBuilder =
     HomeReadingsCompanion Function({
       required String khatmaId,
+      required String assignmentId,
       required int cycle,
-      required String uid,
+      Value<String?> uid,
       required int slot,
       required int juz,
       required DateTime doneAt,
       Value<String?> note,
       Value<String?> substituteFor,
+      Value<String?> readerUid,
       required bool pendingSync,
       Value<String?> syncError,
       Value<int> rowid,
@@ -5559,13 +8221,15 @@ typedef $$HomeReadingsTableCreateCompanionBuilder =
 typedef $$HomeReadingsTableUpdateCompanionBuilder =
     HomeReadingsCompanion Function({
       Value<String> khatmaId,
+      Value<String> assignmentId,
       Value<int> cycle,
-      Value<String> uid,
+      Value<String?> uid,
       Value<int> slot,
       Value<int> juz,
       Value<DateTime> doneAt,
       Value<String?> note,
       Value<String?> substituteFor,
+      Value<String?> readerUid,
       Value<bool> pendingSync,
       Value<String?> syncError,
       Value<int> rowid,
@@ -5603,6 +8267,11 @@ class $$HomeReadingsTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  ColumnFilters<String> get assignmentId => $composableBuilder(
+    column: $table.assignmentId,
+    builder: (column) => ColumnFilters(column),
+  );
+
   ColumnFilters<int> get cycle => $composableBuilder(
     column: $table.cycle,
     builder: (column) => ColumnFilters(column),
@@ -5635,6 +8304,11 @@ class $$HomeReadingsTableFilterComposer
 
   ColumnFilters<String> get substituteFor => $composableBuilder(
     column: $table.substituteFor,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get readerUid => $composableBuilder(
+    column: $table.readerUid,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -5681,6 +8355,11 @@ class $$HomeReadingsTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  ColumnOrderings<String> get assignmentId => $composableBuilder(
+    column: $table.assignmentId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<int> get cycle => $composableBuilder(
     column: $table.cycle,
     builder: (column) => ColumnOrderings(column),
@@ -5713,6 +8392,11 @@ class $$HomeReadingsTableOrderingComposer
 
   ColumnOrderings<String> get substituteFor => $composableBuilder(
     column: $table.substituteFor,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get readerUid => $composableBuilder(
+    column: $table.readerUid,
     builder: (column) => ColumnOrderings(column),
   );
 
@@ -5759,6 +8443,11 @@ class $$HomeReadingsTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  GeneratedColumn<String> get assignmentId => $composableBuilder(
+    column: $table.assignmentId,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<int> get cycle =>
       $composableBuilder(column: $table.cycle, builder: (column) => column);
 
@@ -5781,6 +8470,9 @@ class $$HomeReadingsTableAnnotationComposer
     column: $table.substituteFor,
     builder: (column) => column,
   );
+
+  GeneratedColumn<String> get readerUid =>
+      $composableBuilder(column: $table.readerUid, builder: (column) => column);
 
   GeneratedColumn<bool> get pendingSync => $composableBuilder(
     column: $table.pendingSync,
@@ -5843,18 +8535,21 @@ class $$HomeReadingsTableTableManager
           updateCompanionCallback:
               ({
                 Value<String> khatmaId = const Value.absent(),
+                Value<String> assignmentId = const Value.absent(),
                 Value<int> cycle = const Value.absent(),
-                Value<String> uid = const Value.absent(),
+                Value<String?> uid = const Value.absent(),
                 Value<int> slot = const Value.absent(),
                 Value<int> juz = const Value.absent(),
                 Value<DateTime> doneAt = const Value.absent(),
                 Value<String?> note = const Value.absent(),
                 Value<String?> substituteFor = const Value.absent(),
+                Value<String?> readerUid = const Value.absent(),
                 Value<bool> pendingSync = const Value.absent(),
                 Value<String?> syncError = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => HomeReadingsCompanion(
                 khatmaId: khatmaId,
+                assignmentId: assignmentId,
                 cycle: cycle,
                 uid: uid,
                 slot: slot,
@@ -5862,6 +8557,7 @@ class $$HomeReadingsTableTableManager
                 doneAt: doneAt,
                 note: note,
                 substituteFor: substituteFor,
+                readerUid: readerUid,
                 pendingSync: pendingSync,
                 syncError: syncError,
                 rowid: rowid,
@@ -5869,18 +8565,21 @@ class $$HomeReadingsTableTableManager
           createCompanionCallback:
               ({
                 required String khatmaId,
+                required String assignmentId,
                 required int cycle,
-                required String uid,
+                Value<String?> uid = const Value.absent(),
                 required int slot,
                 required int juz,
                 required DateTime doneAt,
                 Value<String?> note = const Value.absent(),
                 Value<String?> substituteFor = const Value.absent(),
+                Value<String?> readerUid = const Value.absent(),
                 required bool pendingSync,
                 Value<String?> syncError = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => HomeReadingsCompanion.insert(
                 khatmaId: khatmaId,
+                assignmentId: assignmentId,
                 cycle: cycle,
                 uid: uid,
                 slot: slot,
@@ -5888,6 +8587,7 @@ class $$HomeReadingsTableTableManager
                 doneAt: doneAt,
                 note: note,
                 substituteFor: substituteFor,
+                readerUid: readerUid,
                 pendingSync: pendingSync,
                 syncError: syncError,
                 rowid: rowid,
@@ -5955,6 +8655,336 @@ typedef $$HomeReadingsTableProcessedTableManager =
       $$HomeReadingsTableUpdateCompanionBuilder,
       (HomeReading, $$HomeReadingsTableReferences),
       HomeReading,
+      PrefetchHooks Function({bool khatmaId})
+    >;
+typedef $$VacantAssignmentsTableCreateCompanionBuilder =
+    VacantAssignmentsCompanion Function({
+      required String khatmaId,
+      required int cycle,
+      required int slot,
+      Value<String?> readerUid,
+      required bool isVacant,
+      Value<int> rowid,
+    });
+typedef $$VacantAssignmentsTableUpdateCompanionBuilder =
+    VacantAssignmentsCompanion Function({
+      Value<String> khatmaId,
+      Value<int> cycle,
+      Value<int> slot,
+      Value<String?> readerUid,
+      Value<bool> isVacant,
+      Value<int> rowid,
+    });
+
+final class $$VacantAssignmentsTableReferences
+    extends
+        BaseReferences<
+          _$KhatmaDatabase,
+          $VacantAssignmentsTable,
+          VacantAssignment
+        > {
+  $$VacantAssignmentsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $KhatmasTableTable _khatmaIdTable(_$KhatmaDatabase db) => db
+      .khatmasTable
+      .createAlias('vacant_assignments__khatma_id__khatmas_table__id');
+
+  $$KhatmasTableTableProcessedTableManager get khatmaId {
+    final $_column = $_itemColumn<String>('khatma_id')!;
+
+    final manager = $$KhatmasTableTableTableManager(
+      $_db,
+      $_db.khatmasTable,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_khatmaIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$VacantAssignmentsTableFilterComposer
+    extends Composer<_$KhatmaDatabase, $VacantAssignmentsTable> {
+  $$VacantAssignmentsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get cycle => $composableBuilder(
+    column: $table.cycle,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get slot => $composableBuilder(
+    column: $table.slot,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get readerUid => $composableBuilder(
+    column: $table.readerUid,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isVacant => $composableBuilder(
+    column: $table.isVacant,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$KhatmasTableTableFilterComposer get khatmaId {
+    final $$KhatmasTableTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.khatmaId,
+      referencedTable: $db.khatmasTable,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$KhatmasTableTableFilterComposer(
+            $db: $db,
+            $table: $db.khatmasTable,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$VacantAssignmentsTableOrderingComposer
+    extends Composer<_$KhatmaDatabase, $VacantAssignmentsTable> {
+  $$VacantAssignmentsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get cycle => $composableBuilder(
+    column: $table.cycle,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get slot => $composableBuilder(
+    column: $table.slot,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get readerUid => $composableBuilder(
+    column: $table.readerUid,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isVacant => $composableBuilder(
+    column: $table.isVacant,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$KhatmasTableTableOrderingComposer get khatmaId {
+    final $$KhatmasTableTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.khatmaId,
+      referencedTable: $db.khatmasTable,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$KhatmasTableTableOrderingComposer(
+            $db: $db,
+            $table: $db.khatmasTable,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$VacantAssignmentsTableAnnotationComposer
+    extends Composer<_$KhatmaDatabase, $VacantAssignmentsTable> {
+  $$VacantAssignmentsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get cycle =>
+      $composableBuilder(column: $table.cycle, builder: (column) => column);
+
+  GeneratedColumn<int> get slot =>
+      $composableBuilder(column: $table.slot, builder: (column) => column);
+
+  GeneratedColumn<String> get readerUid =>
+      $composableBuilder(column: $table.readerUid, builder: (column) => column);
+
+  GeneratedColumn<bool> get isVacant =>
+      $composableBuilder(column: $table.isVacant, builder: (column) => column);
+
+  $$KhatmasTableTableAnnotationComposer get khatmaId {
+    final $$KhatmasTableTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.khatmaId,
+      referencedTable: $db.khatmasTable,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$KhatmasTableTableAnnotationComposer(
+            $db: $db,
+            $table: $db.khatmasTable,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$VacantAssignmentsTableTableManager
+    extends
+        RootTableManager<
+          _$KhatmaDatabase,
+          $VacantAssignmentsTable,
+          VacantAssignment,
+          $$VacantAssignmentsTableFilterComposer,
+          $$VacantAssignmentsTableOrderingComposer,
+          $$VacantAssignmentsTableAnnotationComposer,
+          $$VacantAssignmentsTableCreateCompanionBuilder,
+          $$VacantAssignmentsTableUpdateCompanionBuilder,
+          (VacantAssignment, $$VacantAssignmentsTableReferences),
+          VacantAssignment,
+          PrefetchHooks Function({bool khatmaId})
+        > {
+  $$VacantAssignmentsTableTableManager(
+    _$KhatmaDatabase db,
+    $VacantAssignmentsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$VacantAssignmentsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$VacantAssignmentsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$VacantAssignmentsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> khatmaId = const Value.absent(),
+                Value<int> cycle = const Value.absent(),
+                Value<int> slot = const Value.absent(),
+                Value<String?> readerUid = const Value.absent(),
+                Value<bool> isVacant = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => VacantAssignmentsCompanion(
+                khatmaId: khatmaId,
+                cycle: cycle,
+                slot: slot,
+                readerUid: readerUid,
+                isVacant: isVacant,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String khatmaId,
+                required int cycle,
+                required int slot,
+                Value<String?> readerUid = const Value.absent(),
+                required bool isVacant,
+                Value<int> rowid = const Value.absent(),
+              }) => VacantAssignmentsCompanion.insert(
+                khatmaId: khatmaId,
+                cycle: cycle,
+                slot: slot,
+                readerUid: readerUid,
+                isVacant: isVacant,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$VacantAssignmentsTable, VacantAssignment>(table),
+                  $$VacantAssignmentsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({khatmaId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (khatmaId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.khatmaId,
+                        referencedTable: $$VacantAssignmentsTableReferences
+                            ._khatmaIdTable(db),
+                        referencedColumn: $$VacantAssignmentsTableReferences
+                            ._khatmaIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$VacantAssignmentsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$KhatmaDatabase,
+      $VacantAssignmentsTable,
+      VacantAssignment,
+      $$VacantAssignmentsTableFilterComposer,
+      $$VacantAssignmentsTableOrderingComposer,
+      $$VacantAssignmentsTableAnnotationComposer,
+      $$VacantAssignmentsTableCreateCompanionBuilder,
+      $$VacantAssignmentsTableUpdateCompanionBuilder,
+      (VacantAssignment, $$VacantAssignmentsTableReferences),
+      VacantAssignment,
       PrefetchHooks Function({bool khatmaId})
     >;
 typedef $$WirdJournalsTableCreateCompanionBuilder =
@@ -6967,6 +9997,585 @@ typedef $$StatsCoverageTableProcessedTableManager =
       StatsCoverageData,
       PrefetchHooks Function()
     >;
+typedef $$MemberRosterHeadersTableCreateCompanionBuilder =
+    MemberRosterHeadersCompanion Function({
+      required String khatmaId,
+      required String adminId,
+      required KhatmaType type,
+      required DateTime startDate,
+      required int cyclesPassed,
+      required int activeCount,
+      required int waitlistCount,
+      Value<int> rowid,
+    });
+typedef $$MemberRosterHeadersTableUpdateCompanionBuilder =
+    MemberRosterHeadersCompanion Function({
+      Value<String> khatmaId,
+      Value<String> adminId,
+      Value<KhatmaType> type,
+      Value<DateTime> startDate,
+      Value<int> cyclesPassed,
+      Value<int> activeCount,
+      Value<int> waitlistCount,
+      Value<int> rowid,
+    });
+
+class $$MemberRosterHeadersTableFilterComposer
+    extends Composer<_$KhatmaDatabase, $MemberRosterHeadersTable> {
+  $$MemberRosterHeadersTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get khatmaId => $composableBuilder(
+    column: $table.khatmaId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get adminId => $composableBuilder(
+    column: $table.adminId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<KhatmaType, KhatmaType, String> get type =>
+      $composableBuilder(
+        column: $table.type,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnFilters<DateTime> get startDate => $composableBuilder(
+    column: $table.startDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get cyclesPassed => $composableBuilder(
+    column: $table.cyclesPassed,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get activeCount => $composableBuilder(
+    column: $table.activeCount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get waitlistCount => $composableBuilder(
+    column: $table.waitlistCount,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$MemberRosterHeadersTableOrderingComposer
+    extends Composer<_$KhatmaDatabase, $MemberRosterHeadersTable> {
+  $$MemberRosterHeadersTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get khatmaId => $composableBuilder(
+    column: $table.khatmaId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get adminId => $composableBuilder(
+    column: $table.adminId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get type => $composableBuilder(
+    column: $table.type,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get startDate => $composableBuilder(
+    column: $table.startDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get cyclesPassed => $composableBuilder(
+    column: $table.cyclesPassed,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get activeCount => $composableBuilder(
+    column: $table.activeCount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get waitlistCount => $composableBuilder(
+    column: $table.waitlistCount,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$MemberRosterHeadersTableAnnotationComposer
+    extends Composer<_$KhatmaDatabase, $MemberRosterHeadersTable> {
+  $$MemberRosterHeadersTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get khatmaId =>
+      $composableBuilder(column: $table.khatmaId, builder: (column) => column);
+
+  GeneratedColumn<String> get adminId =>
+      $composableBuilder(column: $table.adminId, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<KhatmaType, String> get type =>
+      $composableBuilder(column: $table.type, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get startDate =>
+      $composableBuilder(column: $table.startDate, builder: (column) => column);
+
+  GeneratedColumn<int> get cyclesPassed => $composableBuilder(
+    column: $table.cyclesPassed,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get activeCount => $composableBuilder(
+    column: $table.activeCount,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get waitlistCount => $composableBuilder(
+    column: $table.waitlistCount,
+    builder: (column) => column,
+  );
+}
+
+class $$MemberRosterHeadersTableTableManager
+    extends
+        RootTableManager<
+          _$KhatmaDatabase,
+          $MemberRosterHeadersTable,
+          MemberRosterHeader,
+          $$MemberRosterHeadersTableFilterComposer,
+          $$MemberRosterHeadersTableOrderingComposer,
+          $$MemberRosterHeadersTableAnnotationComposer,
+          $$MemberRosterHeadersTableCreateCompanionBuilder,
+          $$MemberRosterHeadersTableUpdateCompanionBuilder,
+          (
+            MemberRosterHeader,
+            BaseReferences<
+              _$KhatmaDatabase,
+              $MemberRosterHeadersTable,
+              MemberRosterHeader
+            >,
+          ),
+          MemberRosterHeader,
+          PrefetchHooks Function()
+        > {
+  $$MemberRosterHeadersTableTableManager(
+    _$KhatmaDatabase db,
+    $MemberRosterHeadersTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$MemberRosterHeadersTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$MemberRosterHeadersTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$MemberRosterHeadersTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> khatmaId = const Value.absent(),
+                Value<String> adminId = const Value.absent(),
+                Value<KhatmaType> type = const Value.absent(),
+                Value<DateTime> startDate = const Value.absent(),
+                Value<int> cyclesPassed = const Value.absent(),
+                Value<int> activeCount = const Value.absent(),
+                Value<int> waitlistCount = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => MemberRosterHeadersCompanion(
+                khatmaId: khatmaId,
+                adminId: adminId,
+                type: type,
+                startDate: startDate,
+                cyclesPassed: cyclesPassed,
+                activeCount: activeCount,
+                waitlistCount: waitlistCount,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String khatmaId,
+                required String adminId,
+                required KhatmaType type,
+                required DateTime startDate,
+                required int cyclesPassed,
+                required int activeCount,
+                required int waitlistCount,
+                Value<int> rowid = const Value.absent(),
+              }) => MemberRosterHeadersCompanion.insert(
+                khatmaId: khatmaId,
+                adminId: adminId,
+                type: type,
+                startDate: startDate,
+                cyclesPassed: cyclesPassed,
+                activeCount: activeCount,
+                waitlistCount: waitlistCount,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$MemberRosterHeadersTable, MemberRosterHeader>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$KhatmaDatabase,
+                    $MemberRosterHeadersTable,
+                    MemberRosterHeader
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$MemberRosterHeadersTableProcessedTableManager =
+    ProcessedTableManager<
+      _$KhatmaDatabase,
+      $MemberRosterHeadersTable,
+      MemberRosterHeader,
+      $$MemberRosterHeadersTableFilterComposer,
+      $$MemberRosterHeadersTableOrderingComposer,
+      $$MemberRosterHeadersTableAnnotationComposer,
+      $$MemberRosterHeadersTableCreateCompanionBuilder,
+      $$MemberRosterHeadersTableUpdateCompanionBuilder,
+      (
+        MemberRosterHeader,
+        BaseReferences<
+          _$KhatmaDatabase,
+          $MemberRosterHeadersTable,
+          MemberRosterHeader
+        >,
+      ),
+      MemberRosterHeader,
+      PrefetchHooks Function()
+    >;
+typedef $$MemberRosterEntriesTableCreateCompanionBuilder =
+    MemberRosterEntriesCompanion Function({
+      required String khatmaId,
+      required String adminId,
+      required String uid,
+      required String displayName,
+      required String role,
+      required bool standby,
+      Value<int?> slot,
+      Value<DateTime?> joinedAt,
+      required int completedReadings,
+      Value<int> rowid,
+    });
+typedef $$MemberRosterEntriesTableUpdateCompanionBuilder =
+    MemberRosterEntriesCompanion Function({
+      Value<String> khatmaId,
+      Value<String> adminId,
+      Value<String> uid,
+      Value<String> displayName,
+      Value<String> role,
+      Value<bool> standby,
+      Value<int?> slot,
+      Value<DateTime?> joinedAt,
+      Value<int> completedReadings,
+      Value<int> rowid,
+    });
+
+class $$MemberRosterEntriesTableFilterComposer
+    extends Composer<_$KhatmaDatabase, $MemberRosterEntriesTable> {
+  $$MemberRosterEntriesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get khatmaId => $composableBuilder(
+    column: $table.khatmaId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get adminId => $composableBuilder(
+    column: $table.adminId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get uid => $composableBuilder(
+    column: $table.uid,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get displayName => $composableBuilder(
+    column: $table.displayName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get role => $composableBuilder(
+    column: $table.role,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get standby => $composableBuilder(
+    column: $table.standby,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get slot => $composableBuilder(
+    column: $table.slot,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get joinedAt => $composableBuilder(
+    column: $table.joinedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get completedReadings => $composableBuilder(
+    column: $table.completedReadings,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$MemberRosterEntriesTableOrderingComposer
+    extends Composer<_$KhatmaDatabase, $MemberRosterEntriesTable> {
+  $$MemberRosterEntriesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get khatmaId => $composableBuilder(
+    column: $table.khatmaId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get adminId => $composableBuilder(
+    column: $table.adminId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get uid => $composableBuilder(
+    column: $table.uid,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get displayName => $composableBuilder(
+    column: $table.displayName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get role => $composableBuilder(
+    column: $table.role,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get standby => $composableBuilder(
+    column: $table.standby,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get slot => $composableBuilder(
+    column: $table.slot,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get joinedAt => $composableBuilder(
+    column: $table.joinedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get completedReadings => $composableBuilder(
+    column: $table.completedReadings,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$MemberRosterEntriesTableAnnotationComposer
+    extends Composer<_$KhatmaDatabase, $MemberRosterEntriesTable> {
+  $$MemberRosterEntriesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get khatmaId =>
+      $composableBuilder(column: $table.khatmaId, builder: (column) => column);
+
+  GeneratedColumn<String> get adminId =>
+      $composableBuilder(column: $table.adminId, builder: (column) => column);
+
+  GeneratedColumn<String> get uid =>
+      $composableBuilder(column: $table.uid, builder: (column) => column);
+
+  GeneratedColumn<String> get displayName => $composableBuilder(
+    column: $table.displayName,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get role =>
+      $composableBuilder(column: $table.role, builder: (column) => column);
+
+  GeneratedColumn<bool> get standby =>
+      $composableBuilder(column: $table.standby, builder: (column) => column);
+
+  GeneratedColumn<int> get slot =>
+      $composableBuilder(column: $table.slot, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get joinedAt =>
+      $composableBuilder(column: $table.joinedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get completedReadings => $composableBuilder(
+    column: $table.completedReadings,
+    builder: (column) => column,
+  );
+}
+
+class $$MemberRosterEntriesTableTableManager
+    extends
+        RootTableManager<
+          _$KhatmaDatabase,
+          $MemberRosterEntriesTable,
+          MemberRosterEntry,
+          $$MemberRosterEntriesTableFilterComposer,
+          $$MemberRosterEntriesTableOrderingComposer,
+          $$MemberRosterEntriesTableAnnotationComposer,
+          $$MemberRosterEntriesTableCreateCompanionBuilder,
+          $$MemberRosterEntriesTableUpdateCompanionBuilder,
+          (
+            MemberRosterEntry,
+            BaseReferences<
+              _$KhatmaDatabase,
+              $MemberRosterEntriesTable,
+              MemberRosterEntry
+            >,
+          ),
+          MemberRosterEntry,
+          PrefetchHooks Function()
+        > {
+  $$MemberRosterEntriesTableTableManager(
+    _$KhatmaDatabase db,
+    $MemberRosterEntriesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$MemberRosterEntriesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$MemberRosterEntriesTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$MemberRosterEntriesTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> khatmaId = const Value.absent(),
+                Value<String> adminId = const Value.absent(),
+                Value<String> uid = const Value.absent(),
+                Value<String> displayName = const Value.absent(),
+                Value<String> role = const Value.absent(),
+                Value<bool> standby = const Value.absent(),
+                Value<int?> slot = const Value.absent(),
+                Value<DateTime?> joinedAt = const Value.absent(),
+                Value<int> completedReadings = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => MemberRosterEntriesCompanion(
+                khatmaId: khatmaId,
+                adminId: adminId,
+                uid: uid,
+                displayName: displayName,
+                role: role,
+                standby: standby,
+                slot: slot,
+                joinedAt: joinedAt,
+                completedReadings: completedReadings,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String khatmaId,
+                required String adminId,
+                required String uid,
+                required String displayName,
+                required String role,
+                required bool standby,
+                Value<int?> slot = const Value.absent(),
+                Value<DateTime?> joinedAt = const Value.absent(),
+                required int completedReadings,
+                Value<int> rowid = const Value.absent(),
+              }) => MemberRosterEntriesCompanion.insert(
+                khatmaId: khatmaId,
+                adminId: adminId,
+                uid: uid,
+                displayName: displayName,
+                role: role,
+                standby: standby,
+                slot: slot,
+                joinedAt: joinedAt,
+                completedReadings: completedReadings,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$MemberRosterEntriesTable, MemberRosterEntry>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$KhatmaDatabase,
+                    $MemberRosterEntriesTable,
+                    MemberRosterEntry
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$MemberRosterEntriesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$KhatmaDatabase,
+      $MemberRosterEntriesTable,
+      MemberRosterEntry,
+      $$MemberRosterEntriesTableFilterComposer,
+      $$MemberRosterEntriesTableOrderingComposer,
+      $$MemberRosterEntriesTableAnnotationComposer,
+      $$MemberRosterEntriesTableCreateCompanionBuilder,
+      $$MemberRosterEntriesTableUpdateCompanionBuilder,
+      (
+        MemberRosterEntry,
+        BaseReferences<
+          _$KhatmaDatabase,
+          $MemberRosterEntriesTable,
+          MemberRosterEntry
+        >,
+      ),
+      MemberRosterEntry,
+      PrefetchHooks Function()
+    >;
 typedef $$AppSettingsTableCreateCompanionBuilder =
     AppSettingsCompanion Function({
       required String key,
@@ -7114,6 +10723,218 @@ typedef $$AppSettingsTableProcessedTableManager =
       AppSetting,
       PrefetchHooks Function()
     >;
+typedef $$DuaAcknowledgementsTableCreateCompanionBuilder =
+    DuaAcknowledgementsCompanion Function({
+      required String uid,
+      required String khatmaId,
+      required int cycle,
+      required DuaTrigger triggerType,
+      Value<int> rowid,
+    });
+typedef $$DuaAcknowledgementsTableUpdateCompanionBuilder =
+    DuaAcknowledgementsCompanion Function({
+      Value<String> uid,
+      Value<String> khatmaId,
+      Value<int> cycle,
+      Value<DuaTrigger> triggerType,
+      Value<int> rowid,
+    });
+
+class $$DuaAcknowledgementsTableFilterComposer
+    extends Composer<_$KhatmaDatabase, $DuaAcknowledgementsTable> {
+  $$DuaAcknowledgementsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get uid => $composableBuilder(
+    column: $table.uid,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get khatmaId => $composableBuilder(
+    column: $table.khatmaId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get cycle => $composableBuilder(
+    column: $table.cycle,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<DuaTrigger, DuaTrigger, String>
+  get triggerType => $composableBuilder(
+    column: $table.triggerType,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+}
+
+class $$DuaAcknowledgementsTableOrderingComposer
+    extends Composer<_$KhatmaDatabase, $DuaAcknowledgementsTable> {
+  $$DuaAcknowledgementsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get uid => $composableBuilder(
+    column: $table.uid,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get khatmaId => $composableBuilder(
+    column: $table.khatmaId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get cycle => $composableBuilder(
+    column: $table.cycle,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get triggerType => $composableBuilder(
+    column: $table.triggerType,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$DuaAcknowledgementsTableAnnotationComposer
+    extends Composer<_$KhatmaDatabase, $DuaAcknowledgementsTable> {
+  $$DuaAcknowledgementsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get uid =>
+      $composableBuilder(column: $table.uid, builder: (column) => column);
+
+  GeneratedColumn<String> get khatmaId =>
+      $composableBuilder(column: $table.khatmaId, builder: (column) => column);
+
+  GeneratedColumn<int> get cycle =>
+      $composableBuilder(column: $table.cycle, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<DuaTrigger, String> get triggerType =>
+      $composableBuilder(
+        column: $table.triggerType,
+        builder: (column) => column,
+      );
+}
+
+class $$DuaAcknowledgementsTableTableManager
+    extends
+        RootTableManager<
+          _$KhatmaDatabase,
+          $DuaAcknowledgementsTable,
+          DuaAcknowledgement,
+          $$DuaAcknowledgementsTableFilterComposer,
+          $$DuaAcknowledgementsTableOrderingComposer,
+          $$DuaAcknowledgementsTableAnnotationComposer,
+          $$DuaAcknowledgementsTableCreateCompanionBuilder,
+          $$DuaAcknowledgementsTableUpdateCompanionBuilder,
+          (
+            DuaAcknowledgement,
+            BaseReferences<
+              _$KhatmaDatabase,
+              $DuaAcknowledgementsTable,
+              DuaAcknowledgement
+            >,
+          ),
+          DuaAcknowledgement,
+          PrefetchHooks Function()
+        > {
+  $$DuaAcknowledgementsTableTableManager(
+    _$KhatmaDatabase db,
+    $DuaAcknowledgementsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$DuaAcknowledgementsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$DuaAcknowledgementsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$DuaAcknowledgementsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> uid = const Value.absent(),
+                Value<String> khatmaId = const Value.absent(),
+                Value<int> cycle = const Value.absent(),
+                Value<DuaTrigger> triggerType = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => DuaAcknowledgementsCompanion(
+                uid: uid,
+                khatmaId: khatmaId,
+                cycle: cycle,
+                triggerType: triggerType,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String uid,
+                required String khatmaId,
+                required int cycle,
+                required DuaTrigger triggerType,
+                Value<int> rowid = const Value.absent(),
+              }) => DuaAcknowledgementsCompanion.insert(
+                uid: uid,
+                khatmaId: khatmaId,
+                cycle: cycle,
+                triggerType: triggerType,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$DuaAcknowledgementsTable, DuaAcknowledgement>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$KhatmaDatabase,
+                    $DuaAcknowledgementsTable,
+                    DuaAcknowledgement
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$DuaAcknowledgementsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$KhatmaDatabase,
+      $DuaAcknowledgementsTable,
+      DuaAcknowledgement,
+      $$DuaAcknowledgementsTableFilterComposer,
+      $$DuaAcknowledgementsTableOrderingComposer,
+      $$DuaAcknowledgementsTableAnnotationComposer,
+      $$DuaAcknowledgementsTableCreateCompanionBuilder,
+      $$DuaAcknowledgementsTableUpdateCompanionBuilder,
+      (
+        DuaAcknowledgement,
+        BaseReferences<
+          _$KhatmaDatabase,
+          $DuaAcknowledgementsTable,
+          DuaAcknowledgement
+        >,
+      ),
+      DuaAcknowledgement,
+      PrefetchHooks Function()
+    >;
 
 class $KhatmaDatabaseManager {
   final _$KhatmaDatabase _db;
@@ -7128,6 +10949,8 @@ class $KhatmaDatabaseManager {
       $$KhatmaProfilesTableTableManager(_db, _db.khatmaProfiles);
   $$HomeReadingsTableTableManager get homeReadings =>
       $$HomeReadingsTableTableManager(_db, _db.homeReadings);
+  $$VacantAssignmentsTableTableManager get vacantAssignments =>
+      $$VacantAssignmentsTableTableManager(_db, _db.vacantAssignments);
   $$WirdJournalsTableTableManager get wirdJournals =>
       $$WirdJournalsTableTableManager(_db, _db.wirdJournals);
   $$AccountProfilesTableTableManager get accountProfiles =>
@@ -7138,6 +10961,12 @@ class $KhatmaDatabaseManager {
       $$StatsReadingsTableTableManager(_db, _db.statsReadings);
   $$StatsCoverageTableTableManager get statsCoverage =>
       $$StatsCoverageTableTableManager(_db, _db.statsCoverage);
+  $$MemberRosterHeadersTableTableManager get memberRosterHeaders =>
+      $$MemberRosterHeadersTableTableManager(_db, _db.memberRosterHeaders);
+  $$MemberRosterEntriesTableTableManager get memberRosterEntries =>
+      $$MemberRosterEntriesTableTableManager(_db, _db.memberRosterEntries);
   $$AppSettingsTableTableManager get appSettings =>
       $$AppSettingsTableTableManager(_db, _db.appSettings);
+  $$DuaAcknowledgementsTableTableManager get duaAcknowledgements =>
+      $$DuaAcknowledgementsTableTableManager(_db, _db.duaAcknowledgements);
 }

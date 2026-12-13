@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
+import '../../../core/auth/session_coordinator.dart';
 import '../../../core/errors/failure.dart';
 import '../../../core/utils/app_logger.dart';
 import '../domain/khatma.dart';
@@ -13,7 +14,11 @@ abstract interface class KhatmaRemoteDataSource {
   String? get uid;
   Stream<String?> get accountChanges;
   Future<KhatmaProfile> profile(String uid, {required bool cached});
-  Future<void> create(KhatmaModel khatma, KhatmaMember creator);
+  Future<void> create(
+    KhatmaModel khatma,
+    KhatmaMember creator, {
+    required void Function() validateSession,
+  });
 }
 
 class FirestoreKhatmaDataSource implements KhatmaRemoteDataSource {
@@ -61,13 +66,28 @@ class FirestoreKhatmaDataSource implements KhatmaRemoteDataSource {
   }
 
   @override
-  Future<void> create(KhatmaModel khatma, KhatmaMember creator) async {
+  Future<void> create(
+    KhatmaModel khatma,
+    KhatmaMember creator, {
+    required void Function() validateSession,
+  }) async {
+    validateSession();
+    if (uid != khatma.adminId ||
+        creator.uid != khatma.adminId ||
+        creator.khatmaId != khatma.id) {
+      AppLogger.log(
+        'FirestoreKhatmaDataSource.create: rejected session or creator mismatch',
+      );
+      throw const StaleSession();
+    }
     final ref = _firestore.collection('khatmas').doc(khatma.id);
-    final profileRef = _user(creator.uid);
+    final profileRef = _user(khatma.adminId);
 
     try {
       await _firestore.runTransaction((transaction) async {
+        validateSession();
         final existing = await transaction.get(ref);
+        validateSession();
         if (existing.exists) {
           final persisted = KhatmaModel.fromFirestore(ref.id, existing.data()!);
           if (persisted.adminId != creator.uid ||
@@ -77,10 +97,9 @@ class FirestoreKhatmaDataSource implements KhatmaRemoteDataSource {
           return;
         }
 
-        final profile = _parseProfile(
-          creator.uid,
-          (await transaction.get(profileRef)).data(),
-        );
+        final profileSnapshot = await transaction.get(profileRef);
+        validateSession();
+        final profile = _parseProfile(khatma.adminId, profileSnapshot.data());
         if (profile.gender != khatma.gender) throw genderMismatch;
 
         transaction.set(ref, khatma.toFirestore());

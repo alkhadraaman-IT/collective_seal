@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../core/errors/failure.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../dua/presentation/dua_presenter.dart';
 import '../domain/home_state.dart';
 import 'home_notifier.dart';
 import 'widgets/home_content.dart';
@@ -18,7 +19,10 @@ class HomePage extends ConsumerWidget {
   final void Function(BuildContext, String) onOpenKhatma;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context, WidgetRef ref) =>
+      DuaPresenter(child: _buildHome(context, ref));
+
+  Widget _buildHome(BuildContext context, WidgetRef ref) {
     final state = ref.watch(homeProvider);
     final colors = context.colors;
     return Scaffold(
