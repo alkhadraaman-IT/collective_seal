@@ -59,9 +59,9 @@ class StatsChart extends StatelessWidget {
                             decoration: BoxDecoration(
                               color: switch (index) {
                                 0 => colors.gold,
-                                1 => colors.primary,
+                                1 => colors.statsChartNavy,
                                 3 => colors.statsChartBlue,
-                                _ => colors.selected,
+                                _ => colors.statsChartQuiet,
                               },
                               borderRadius: BorderRadius.vertical(
                                 top: Radius.circular(8.r),

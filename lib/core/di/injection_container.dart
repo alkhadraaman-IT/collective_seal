@@ -22,6 +22,8 @@ import '../../features/khatma/domain/khatma_use_cases.dart';
 import '../../features/wird/data/drift_wird_repository.dart';
 import '../../features/wird/domain/wird_use_cases.dart';
 import '../auth/sign_in_for_khatma.dart';
+import '../theme/data/drift_theme_preference.dart';
+import '../theme/domain/theme_preference.dart';
 import '../utils/app_logger.dart';
 import 'prayer_dependencies.dart';
 import 'stats_dependencies.dart';
@@ -43,6 +45,14 @@ Future<void> configureDependencies() async {
     ),
     dispose: (db) => db.close(),
   );
+  services.registerLazySingleton(
+    () => ThemePreferenceLocalDataSource(services()),
+  );
+  services.registerLazySingleton<ThemePreferenceRepository>(
+    () => DriftThemePreferenceRepository(services()),
+  );
+  services.registerLazySingleton(() => LoadThemePreference(services()));
+  services.registerLazySingleton(() => SaveThemePreference(services()));
   services.registerLazySingleton(() => KhatmaLocalDataSource(services()));
   if (Firebase.apps.isNotEmpty) {
     services.registerLazySingleton(

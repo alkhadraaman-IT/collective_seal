@@ -11,13 +11,26 @@ class StatsIcon extends StatelessWidget {
   final double size;
 
   @override
-  Widget build(BuildContext context) => SizedBox.square(
-    dimension: size.r,
-    child: SvgPicture.asset(
-      'assets/stats/$name.svg',
-      excludeFromSemantics: true,
-    ),
-  );
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final color = switch (name) {
+      'menu' || 'bell' => colors.onHeader,
+      'book' || 'selected_stats' => colors.primary,
+      'silver' => colors.statsSilver,
+      'bronze' => colors.readingDueInk,
+      'gold' || 'trophy' => colors.gold,
+      'group' => colors.readingDone,
+      _ => colors.muted,
+    };
+    return SizedBox.square(
+      dimension: size.r,
+      child: SvgPicture.asset(
+        'assets/stats/$name.svg',
+        colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
+        excludeFromSemantics: true,
+      ),
+    );
+  }
 }
 
 class StatsPanel extends StatelessWidget {

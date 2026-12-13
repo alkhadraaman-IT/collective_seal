@@ -12,13 +12,27 @@ class AccountIcon extends StatelessWidget {
   final double size;
 
   @override
-  Widget build(BuildContext context) => SizedBox.square(
-    dimension: size.r,
-    child: SvgPicture.asset(
-      'assets/account/$name.svg',
-      excludeFromSemantics: true,
-    ),
-  );
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final color = switch (name) {
+      'header_menu' || 'header_bell' => colors.onHeader,
+      'exit' || 'exit_chevron' => colors.accountSignOut,
+      'chevron' ||
+      'muted_chevron' ||
+      'nav_home' ||
+      'nav_stats' ||
+      'nav_prayer' => colors.muted,
+      _ => colors.primary,
+    };
+    return SizedBox.square(
+      dimension: size.r,
+      child: SvgPicture.asset(
+        'assets/account/$name.svg',
+        colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
+        excludeFromSemantics: true,
+      ),
+    );
+  }
 }
 
 class AccountMenuRow extends StatelessWidget {

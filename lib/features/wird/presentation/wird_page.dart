@@ -31,8 +31,8 @@ class WirdPage extends ConsumerWidget {
         centerTitle: true,
         toolbarHeight: 64.h,
         leadingWidth: 72.w,
-        backgroundColor: colors.primary,
-        foregroundColor: colors.surface,
+        backgroundColor: colors.header,
+        foregroundColor: colors.onHeader,
         leading: IconButton(
           tooltip: 'رجوع',
           onPressed: () => Navigator.maybePop(context),
@@ -42,7 +42,7 @@ class WirdPage extends ConsumerWidget {
           assignment == null || assignment.cycle.number == 0
               ? 'وردي'
               : 'الجزء ${homeNumber(assignment.cycle.juzFor(assignment.slot))}',
-          style: homeText(18, 28, colors.surface, strong: true),
+          style: homeText(18, 28, colors.onHeader, strong: true),
         ),
       ),
       body: SafeArea(

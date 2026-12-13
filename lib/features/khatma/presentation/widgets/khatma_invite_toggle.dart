@@ -44,7 +44,7 @@ class KhatmaInviteToggle extends StatelessWidget {
                     value: value,
                     onChanged: onChanged,
                     activeTrackColor: colors.primary,
-                    activeThumbColor: colors.surface,
+                    activeThumbColor: colors.onPrimary,
                     materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
                   ),
                 ),

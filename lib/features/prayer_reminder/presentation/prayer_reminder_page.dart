@@ -58,8 +58,8 @@ class _PrayerReminderPageState extends ConsumerState<PrayerReminderPage> {
     final colors = context.colors;
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: colors.primary,
-        foregroundColor: colors.surface,
+        backgroundColor: colors.header,
+        foregroundColor: colors.onHeader,
         centerTitle: true,
         title: const Text('مذكرة الصلاة'),
       ),
@@ -77,6 +77,7 @@ class _PrayerReminderPageState extends ConsumerState<PrayerReminderPage> {
   }
 
   Widget _content(PrayerSettings settings, AsyncValue<void> action) {
+    final colors = context.colors;
     final controller = ref.read(prayerActionsProvider.notifier);
     final schedule = settings.place == null
         ? null
@@ -91,7 +92,13 @@ class _PrayerReminderPageState extends ConsumerState<PrayerReminderPage> {
                 onPressed: action.isLoading
                     ? null
                     : () => _selectCity(settings),
-                icon: SvgPicture.asset('assets/prayer_reminder/location.svg'),
+                icon: SvgPicture.asset(
+                  'assets/prayer_reminder/location.svg',
+                  colorFilter: ColorFilter.mode(
+                    colors.primary,
+                    BlendMode.srcIn,
+                  ),
+                ),
                 label: Text(settings.cityName ?? 'اختر مدينتك'),
               ),
             ),
@@ -136,7 +143,7 @@ class _PrayerReminderPageState extends ConsumerState<PrayerReminderPage> {
             padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 4.h),
             child: Text(
               'المواقيت متاحة دون اتصال',
-              style: TextStyle(color: context.colors.muted, fontSize: 12.sp),
+              style: TextStyle(color: colors.muted, fontSize: 12.sp),
             ),
           ),
         ],

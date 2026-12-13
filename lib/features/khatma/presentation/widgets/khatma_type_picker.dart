@@ -54,7 +54,7 @@ class KhatmaTypePicker extends StatelessWidget {
                             textAlign: TextAlign.center,
                             style: TextStyle(
                               color: value == option.key
-                                  ? colors.surface
+                                  ? colors.onPrimary
                                   : colors.muted,
                               fontSize: 12.sp,
                               height: 16 / 12,

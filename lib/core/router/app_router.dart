@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../features/account/presentation/account_page.dart';
+import '../../features/account/presentation/appearance_page.dart';
 import '../../features/home/presentation/home_page.dart';
 import '../../features/home/presentation/widgets/home_navigation.dart';
 import '../../features/khatma/presentation/create_khatma_page.dart';
@@ -9,7 +10,7 @@ import '../../features/stats/presentation/stats_page.dart';
 import '../../features/wird/presentation/wird_page.dart';
 import '../auth/sign_in_for_khatma.dart';
 import '../di/injection_container.dart';
-import '../widgets/khatma_sign_in_dialog.dart';
+import 'route_session.dart';
 
 abstract final class AppRouter {
   static const createKhatma = '/khatmas/create';
@@ -19,7 +20,11 @@ abstract final class AppRouter {
   static const appearance = '/account/appearance';
   static const help = '/account/help';
 
-  static final routes = <String, WidgetBuilder>{
+  static final routes = routesWithAppearance();
+
+  static Map<String, WidgetBuilder> routesWithAppearance({
+    WidgetBuilder? appearanceBuilder,
+  }) => <String, WidgetBuilder>{
     '/': (_) => const HomePage(
       onOpen: _openHomeDestination,
       onOpenKhatma: _openKhatmaDetails,
@@ -47,7 +52,7 @@ abstract final class AppRouter {
         }
       },
     ),
-    appearance: (_) => const _AccountPlaceholder('المظهر'),
+    appearance: appearanceBuilder ?? (_) => const AppearancePage(),
     help: (_) => const _AccountPlaceholder('المساعدة'),
   };
 
@@ -90,7 +95,7 @@ abstract final class AppRouter {
   ).showSnackBar(const SnackBar(content: Text('هذه الصفحة غير متاحة حالياً.')));
 
   static Future<void> _openCreation(BuildContext context) async {
-    if (!await _requireSession(context) || !context.mounted) return;
+    if (!await requireRouteSession(context) || !context.mounted) return;
     await Navigator.pushNamed(context, createKhatma);
   }
 
@@ -99,7 +104,7 @@ abstract final class AppRouter {
       _unavailable(context);
       return;
     }
-    if (!await _requireSession(context) || !context.mounted) return;
+    if (!await requireRouteSession(context) || !context.mounted) return;
     await Navigator.pushNamed(context, account);
   }
 
@@ -123,23 +128,12 @@ abstract final class AppRouter {
     BuildContext context, {
     bool fromAccount = false,
   }) async {
-    if (!await _requireSession(context) || !context.mounted) return;
+    if (!await requireRouteSession(context) || !context.mounted) return;
     await Navigator.pushNamed(
       context,
       stats,
       arguments: fromAccount ? account : null,
     );
-  }
-
-  static Future<bool> _requireSession(BuildContext context) async {
-    if (!services.isRegistered<SignInForKhatma>()) return true;
-    final signIn = services<SignInForKhatma>();
-    if (signIn.hasSession) return true;
-    return await showDialog<bool>(
-          context: context,
-          builder: (_) => KhatmaSignInDialog(signIn: signIn),
-        ) ==
-        true;
   }
 }
 

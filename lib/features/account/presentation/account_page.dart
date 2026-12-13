@@ -8,8 +8,8 @@ import '../../../core/errors/failure.dart';
 import '../../home/presentation/widgets/home_navigation.dart';
 import '../domain/account_profile.dart';
 import 'account_notifier.dart';
-import 'account_profile_card.dart';
 import 'account_menu.dart';
+import 'account_profile_section.dart';
 import 'account_widgets.dart';
 
 class AccountPage extends ConsumerStatefulWidget {
@@ -84,7 +84,6 @@ class _AccountPageState extends ConsumerState<AccountPage> {
 
   @override
   Widget build(BuildContext context) {
-    final profile = ref.watch(accountProvider);
     return Scaffold(
       drawer: Drawer(
         child: SafeArea(
@@ -122,31 +121,7 @@ class _AccountPageState extends ConsumerState<AccountPage> {
             child: ListView(
               padding: EdgeInsets.all(16.r),
               children: [
-                profile.when(
-                  loading: () => const AccountProfileCard(),
-                  error: (error, _) => Column(
-                    children: [
-                      Text(
-                        error is Failure
-                            ? error.message
-                            : 'تعذّر تحميل بيانات الحساب.',
-                      ),
-                      TextButton(
-                        onPressed: () => ref.invalidate(accountProvider),
-                        child: const Text('إعادة المحاولة'),
-                      ),
-                    ],
-                  ),
-                  data: (profile) => Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    spacing: 8.h,
-                    children: [
-                      AccountProfileCard(profile: profile),
-                      if (profile.isOffline)
-                        const Text('أنت غير متصل بالإنترنت.'),
-                    ],
-                  ),
-                ),
+                const AccountProfileSection(),
                 SizedBox(height: 16.h),
                 AccountMenu(
                   onOpen: _signingOut ? null : _open,

@@ -31,7 +31,7 @@ class AccountProfileCard extends StatelessWidget {
                   ? null
                   : Text(
                       name.characters.first,
-                      style: homeText(22, 32, colors.surface, strong: true),
+                      style: homeText(22, 32, colors.onPrimary, strong: true),
                     ),
             ),
             Expanded(

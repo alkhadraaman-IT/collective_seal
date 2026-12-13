@@ -25,13 +25,13 @@ class PrayerScheduleView extends StatelessWidget {
       children: [
         if (next != null)
           PrayerPanel(
-            background: colors.primary,
+            background: colors.header,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   'الصلاة القادمة',
-                  style: TextStyle(color: colors.surface, fontSize: 14.sp),
+                  style: TextStyle(color: colors.onHeader, fontSize: 14.sp),
                 ),
                 SizedBox(height: 4.h),
                 Text(
@@ -46,7 +46,7 @@ class PrayerScheduleView extends StatelessWidget {
                       child: Text(
                         'الوقت المتبقي',
                         style: TextStyle(
-                          color: colors.surface,
+                          color: colors.onHeader,
                           fontSize: 14.sp,
                         ),
                       ),
@@ -55,7 +55,7 @@ class PrayerScheduleView extends StatelessWidget {
                     Text(
                       _countdown(next.at.difference(now)),
                       textDirection: TextDirection.ltr,
-                      style: TextStyle(color: colors.surface, fontSize: 20.sp),
+                      style: TextStyle(color: colors.onHeader, fontSize: 20.sp),
                     ),
                   ],
                 ),
@@ -69,6 +69,10 @@ class PrayerScheduleView extends StatelessWidget {
               children: [
                 SvgPicture.asset(
                   'assets/prayer_reminder/${prayer.name.name}.svg',
+                  colorFilter: ColorFilter.mode(
+                    prayer.name == PrayerName.asr ? colors.gold : colors.muted,
+                    BlendMode.srcIn,
+                  ),
                 ),
                 SizedBox(width: 12.w),
                 Expanded(

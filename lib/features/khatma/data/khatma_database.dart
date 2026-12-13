@@ -1,5 +1,6 @@
 import 'package:drift/drift.dart';
 
+import '../../../core/theme/data/theme_settings.dart';
 import '../../account/data/account_local_data_source.dart';
 import '../../home/data/home_readings.dart';
 import '../../stats/data/stats_tables.dart';
@@ -68,13 +69,14 @@ class KhatmaProfiles extends Table {
     StatsAssignments,
     StatsReadings,
     StatsCoverage,
+    AppSettings,
   ],
 )
 class KhatmaDatabase extends _$KhatmaDatabase {
   KhatmaDatabase(super.executor);
 
   @override
-  int get schemaVersion => 5;
+  int get schemaVersion => 6;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -87,6 +89,7 @@ class KhatmaDatabase extends _$KhatmaDatabase {
         await migrator.createTable(statsReadings);
         await migrator.createTable(statsCoverage);
       }
+      if (from < 6) await migrator.createTable(appSettings);
     },
   );
 }

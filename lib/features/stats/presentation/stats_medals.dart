@@ -38,7 +38,7 @@ class StatsMedals extends StatelessWidget {
         colors.readingDueSurface,
         colors.readingHelpOutline,
       ),
-      StatsMedal.silver => ('الفضي', colors.selected, colors.primary),
+      StatsMedal.silver => ('الفضي', colors.selected, colors.statsSilver),
       StatsMedal.gold => ('الذهبي', colors.homeGoldTint, colors.gold),
       StatsMedal.platinum => ('البلاتيني', colors.control, colors.muted),
     };

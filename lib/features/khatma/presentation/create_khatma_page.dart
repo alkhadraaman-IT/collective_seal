@@ -76,13 +76,14 @@ class _CreateKhatmaPageState extends ConsumerState<CreateKhatmaPage> {
       appBar: AppBar(
         centerTitle: true,
         toolbarHeight: 64.h,
-        backgroundColor: colors.primary,
-        foregroundColor: colors.surface,
+        backgroundColor: colors.header,
+        foregroundColor: colors.onHeader,
         leading: IconButton(
           tooltip: 'رجوع',
           onPressed: () => Navigator.maybePop(context),
           icon: SvgPicture.asset(
             'assets/create_khatma/back.svg',
+            colorFilter: ColorFilter.mode(colors.onHeader, BlendMode.srcIn),
             width: 24.r,
             height: 24.r,
           ),

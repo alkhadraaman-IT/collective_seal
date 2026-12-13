@@ -33,12 +33,26 @@ class HomeIcon extends StatelessWidget {
   final double size;
 
   @override
-  Widget build(BuildContext context) => SvgPicture.asset(
-    'assets/home/$name.svg',
-    width: size.r,
-    height: size.r,
-    excludeFromSemantics: true,
-  );
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final color = switch (name) {
+      'menu' || 'bell' => colors.onHeader,
+      'create' => colors.onPrimary,
+      'done' => colors.onReadingDone,
+      'home' || 'active' || 'join' => colors.primary,
+      'completed' => colors.readingDone,
+      'complete_badge' => colors.readingDoneInk,
+      'clock' => colors.readingDueInk,
+      _ => colors.muted,
+    };
+    return SvgPicture.asset(
+      'assets/home/$name.svg',
+      width: size.r,
+      height: size.r,
+      colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
+      excludeFromSemantics: true,
+    );
+  }
 }
 
 class HomeAction extends StatelessWidget {
@@ -74,7 +88,11 @@ class HomeAction extends StatelessWidget {
             style: homeText(
               15,
               20,
-              outlined ? colors.primary : colors.surface,
+              outlined
+                  ? colors.primary
+                  : reading
+                  ? colors.onReadingDone
+                  : colors.onPrimary,
               strong: true,
             ),
           ),
