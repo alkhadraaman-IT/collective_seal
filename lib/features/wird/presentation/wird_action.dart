@@ -34,7 +34,7 @@ class WirdAction extends StatelessWidget {
             style: homeText(
               15,
               20,
-              help ? colors.readingDueInk : colors.surface,
+              help ? colors.readingDueInk : colors.onReadingDone,
               strong: true,
             ),
           ),

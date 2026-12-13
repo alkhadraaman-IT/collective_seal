@@ -12,12 +12,22 @@ class WirdIcon extends StatelessWidget {
   final double size;
 
   @override
-  Widget build(BuildContext context) => SvgPicture.asset(
-    'assets/wird/$name.svg',
-    width: size.r,
-    height: size.r,
-    excludeFromSemantics: true,
-  );
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final color = switch (name) {
+      'back' => colors.onHeader,
+      'book' => colors.gold,
+      'done' => colors.onReadingDone,
+      _ => colors.readingDueInk,
+    };
+    return SvgPicture.asset(
+      'assets/wird/$name.svg',
+      width: size.r,
+      height: size.r,
+      colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
+      excludeFromSemantics: true,
+    );
+  }
 }
 
 class WirdPanel extends StatelessWidget {

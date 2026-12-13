@@ -57,7 +57,13 @@ class KhatmaGenderPicker extends StatelessWidget {
                     ),
                   ),
                   child: selected
-                      ? SvgPicture.asset('assets/create_khatma/selected.svg')
+                      ? SvgPicture.asset(
+                          'assets/create_khatma/selected.svg',
+                          colorFilter: ColorFilter.mode(
+                            colors.onPrimary,
+                            BlendMode.srcIn,
+                          ),
+                        )
                       : null,
                 ),
                 SizedBox(width: 8.w),

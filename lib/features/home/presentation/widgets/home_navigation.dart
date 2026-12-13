@@ -4,6 +4,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/theme/app_colors.dart';
 import 'home_ui.dart';
 
+part 'home_header.dart';
+
 enum HomeDestination {
   home('الرئيسية', 'home'),
   stats('الإحصاءات', 'stats'),
@@ -19,72 +21,6 @@ enum HomeDestination {
 
   final String label;
   final String icon;
-}
-
-class HomeHeader extends StatelessWidget {
-  const HomeHeader({
-    super.key,
-    required this.onOpen,
-    this.title = 'ختماتي',
-    this.menuIcon,
-    this.notificationIcon,
-  });
-
-  final ValueChanged<HomeDestination> onOpen;
-  final String title;
-  final Widget? menuIcon;
-  final Widget? notificationIcon;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    return Material(
-      color: colors.primary,
-      child: SafeArea(
-        bottom: false,
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              _button(
-                context,
-                'القائمة',
-                menuIcon ?? const HomeIcon('menu', 24),
-                () => Scaffold.of(context).openDrawer(),
-              ),
-              Text(
-                title,
-                style: homeText(18, 28, colors.surface, strong: true),
-              ),
-              _button(
-                context,
-                'الإشعارات',
-                notificationIcon ?? const HomeIcon('bell', 24),
-                () => onOpen(HomeDestination.notifications),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _button(
-    BuildContext context,
-    String label,
-    Widget icon,
-    VoidCallback onTap,
-  ) => SizedBox(
-    width: 40.r,
-    height: 40.r,
-    child: IconButton(
-      padding: EdgeInsets.zero,
-      tooltip: label,
-      onPressed: onTap,
-      icon: icon,
-    ),
-  );
 }
 
 class HomeBottomBar extends StatelessWidget {

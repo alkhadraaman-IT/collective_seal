@@ -1,6 +1,9 @@
 import 'dart:io';
 
+import 'package:collective_seal/core/theme/data/drift_theme_preference.dart';
+import 'package:collective_seal/core/theme/domain/theme_preference.dart';
 import 'package:collective_seal/features/khatma/data/khatma_database.dart';
+import 'package:dartz/dartz.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -188,6 +191,26 @@ void main() {
       expect(
         setting?.value,
         variant.featureTables.contains('app_settings') ? 'dark' : isNull,
+      );
+
+      final theme = DriftThemePreferenceRepository(
+        ThemePreferenceLocalDataSource(upgraded),
+      );
+      expect(
+        await LoadThemePreference(theme)(),
+        Right(
+          variant.featureTables.contains('app_settings')
+              ? ThemePreference.dark
+              : ThemePreference.system,
+        ),
+      );
+      expect(
+        await SaveThemePreference(theme)(ThemePreference.light),
+        const Right(unit),
+      );
+      expect(
+        await LoadThemePreference(theme)(),
+        const Right(ThemePreference.light),
       );
     });
   }

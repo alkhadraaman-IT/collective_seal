@@ -15,7 +15,13 @@ abstract interface class AccountRemoteDataSource {
 }
 
 class FirebaseAccountDataSource implements AccountRemoteDataSource {
-  const FirebaseAccountDataSource(this._auth, this._firestore);
+  const FirebaseAccountDataSource(
+    this._auth,
+    this._firestore, {
+    this.unregisterPush,
+  });
+
+  final Future<void> Function(String uid)? unregisterPush;
 
   final FirebaseAuth _auth;
   final FirebaseFirestore _firestore;
@@ -48,5 +54,9 @@ class FirebaseAccountDataSource implements AccountRemoteDataSource {
   }
 
   @override
-  Future<void> signOut() => _auth.signOut();
+  Future<void> signOut() async {
+    final uid = _auth.currentUser?.uid;
+    if (uid != null) await unregisterPush?.call(uid);
+    if (_auth.currentUser?.uid == uid) await _auth.signOut();
+  }
 }
